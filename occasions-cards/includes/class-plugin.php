@@ -1,0 +1,22 @@
+<?php
+namespace Wajhat\Cards;
+
+defined( 'ABSPATH' ) || exit;
+
+final class Plugin {
+	public static function register() {
+		if ( ! class_exists( 'WooCommerce' ) ) {
+			return;
+		}
+
+		require_once __DIR__ . '/class-design.php';
+		require_once __DIR__ . '/class-admin.php';
+		require_once __DIR__ . '/class-card-fields.php';
+		require_once __DIR__ . '/class-customizer.php';
+		require_once __DIR__ . '/class-cart-order.php';
+
+		Admin::register();
+		Customizer::register();
+		Cart_Order::register();
+	}
+}

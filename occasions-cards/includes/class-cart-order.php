@@ -1,0 +1,119 @@
+<?php
+namespace Wajhat\Cards;
+
+defined( 'ABSPATH' ) || exit;
+
+final class Cart_Order {
+	public const META = '_wajhat_card';
+
+	public static function register() {
+		add_filter( 'woocommerce_add_to_cart_validation', [ self::class, 'validate_classic_add' ], 10, 3 );
+		add_action( 'woocommerce_store_api_validate_add_to_cart', [ self::class, 'validate_store_api_add' ], 10, 1 );
+		add_filter( 'woocommerce_add_cart_item_data', [ self::class, 'add_data' ], 10, 2 );
+		add_filter( 'woocommerce_is_sold_individually', [ self::class, 'one_per_line' ], 10, 2 );
+		add_filter( 'woocommerce_get_item_data', [ self::class, 'display' ], 10, 2 );
+		add_action( 'woocommerce_checkout_create_order_line_item', [ self::class, 'save_order_item' ], 10, 3 );
+		add_action( 'woocommerce_after_checkout_validation', [ self::class, 'block_checkout' ], 10, 2 );
+		add_action( 'woocommerce_store_api_checkout_order_processed', [ self::class, 'block_store_api_checkout' ] );
+	}
+
+	public static function one_per_line( $sold_individually, $product ) {
+		return $sold_individually || Design::matches( $product );
+	}
+
+	public static function validate_classic_add( $valid, $product_id, $quantity ) {
+		if ( ! $valid || ! Design::matches( wc_get_product( $product_id ) ) ) {
+			return $valid;
+		}
+		$nonce = $_POST['wajhat_nonce'] ?? null;
+		if ( ! is_string( $nonce ) || ! wp_verify_nonce( wp_unslash( $nonce ), 'wajhat_card_' . $product_id ) ) {
+			wc_add_notice( 'افتح صفحة التصميم وخصّص البطاقة أولًا.', 'error' );
+			return false;
+		}
+
+		$fields = Card_Fields::from_request();
+		if ( is_wp_error( $fields ) ) {
+			wc_add_notice( $fields->get_error_message(), 'error' );
+			return false;
+		}
+		return true;
+	}
+
+	public static function validate_store_api_add( $product ) {
+		if ( Design::matches( $product ) ) {
+			throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException(
+				'wajhat_customization_required',
+				'افتح صفحة التصميم وخصّص البطاقة أولًا.',
+				400
+			);
+		}
+	}
+
+	public static function add_data( $data, $product_id ) {
+		if ( ! Design::matches( wc_get_product( $product_id ) ) ) {
+			return $data;
+		}
+		$fields = Card_Fields::from_request();
+		if ( is_wp_error( $fields ) ) {
+			throw new \Exception( $fields->get_error_message() );
+		}
+
+		$data[ self::META ] = [
+			'id'             => wp_generate_uuid4(),
+			'design'         => Design::ID,
+			'design_version' => Design::VERSION,
+			'fields'         => $fields,
+		];
+		return $data;
+	}
+
+	public static function display( $item_data, $cart_item ) {
+		$fields = $cart_item[ self::META ]['fields'] ?? [];
+		foreach ( Card_Fields::schema() as $key => $field ) {
+			if ( isset( $fields[ $key ] ) && '' !== $fields[ $key ] ) {
+				$item_data[] = [ 'key' => $field['label'], 'value' => $fields[ $key ] ];
+			}
+		}
+		return $item_data;
+	}
+
+	public static function save_order_item( $item, $cart_key, $values ) {
+		if ( isset( $values[ self::META ] ) ) {
+			$item->add_meta_data( self::META, $values[ self::META ], true );
+		}
+	}
+
+	private static function checkout_message() {
+		return 'تخصيص البطاقات متاح للتجربة. شراء البطاقات يتفعّل بعد تجهيز الاستلام.';
+	}
+
+	private static function has_cards() {
+		if ( ! WC()->cart ) {
+			return false;
+		}
+		foreach ( WC()->cart->get_cart() as $entry ) {
+			if ( isset( $entry[ self::META ] ) || Design::matches( $entry['data'] ?? null ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	public static function block_checkout( $data, $errors ) {
+		if ( self::has_cards() ) {
+			$errors->add( 'wajhat_cards_delivery_pending', self::checkout_message() );
+		}
+	}
+
+	public static function block_store_api_checkout( $order ) {
+		foreach ( $order->get_items() as $item ) {
+			if ( $item->get_meta( self::META ) || Design::matches( $item->get_product() ) ) {
+				throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException(
+					'wajhat_cards_delivery_pending',
+					self::checkout_message(),
+					400
+				);
+			}
+		}
+	}
+}

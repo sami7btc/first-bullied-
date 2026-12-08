@@ -1,0 +1,31 @@
+.wajhat-customizer {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	align-items: start;
+	gap: 1.25rem;
+	margin-block: 1.5rem;
+}
+.wajhat-card-fields { min-width: 0; padding: 0; border: 0; }
+.wajhat-card-fields legend { font-weight: 700; margin-bottom: .75rem; }
+.wajhat-card-fields label { display: grid; gap: .25rem; margin-block-end: .75rem; }
+.wajhat-card-fields :is(input, textarea) { width: 100%; }
+.wajhat-card-fields button { margin-top: .5rem; }
+.wajhat-card-preview {
+	position: relative;
+	display: grid;
+	place-content: center;
+	min-height: 17rem;
+	padding: 1.25rem;
+	border: 4px double #a58065;
+	background: #f4e9da;
+	color: #392925;
+	text-align: center;
+}
+.wajhat-card-preview__content { min-width: 0; overflow-wrap: anywhere; }
+.wajhat-card-preview__content strong { display: block; font-size: clamp(1.5rem, 4vw, 2.25rem); }
+.wajhat-card-preview__content p { margin: .5rem 0; white-space: pre-wrap; }
+.wajhat-card-preview__content span { display: block; }
+.wajhat-card-preview__mark { position: absolute; inset-block-start: .375rem; inset-inline-start: .5rem; font-size: .75rem; }
+@media (max-width: 960px) {
+	.wajhat-customizer { grid-template-columns: minmax(0, 1fr); }
+}
