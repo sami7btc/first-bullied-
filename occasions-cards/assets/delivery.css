@@ -1,0 +1,17 @@
+@font-face {
+	font-family: "Wajhat Naskh v1";
+	src: url("../templates/cards/wedding-noor/v1/fonts/NotoNaskhArabic.ttf") format("truetype");
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+}
+.wajhat-delivery { margin-block: 2rem; }
+.wajhat-delivery-card {
+	padding: 1rem;
+	border: 1px solid var(--wajhat-border, #e4d7cb);
+	margin-block: 1rem;
+	border-radius: .5rem;
+}
+.wajhat-download-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.wajhat-download-actions button:disabled { cursor: wait; opacity: .7; }
+.wajhat-delivery [data-download-status]:empty { display: none; }

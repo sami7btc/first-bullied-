@@ -83,37 +83,54 @@ final class Cart_Order {
 		}
 	}
 
-	private static function checkout_message() {
-		return 'تخصيص البطاقات متاح للتجربة. شراء البطاقات يتفعّل بعد تجهيز الاستلام.';
+	private static function checkout_enabled() {
+		return defined( 'WAJHAT_CARDS_ENABLE_CHECKOUT' ) && true === WAJHAT_CARDS_ENABLE_CHECKOUT;
 	}
 
-	private static function has_cards() {
-		if ( ! WC()->cart ) {
-			return false;
-		}
-		foreach ( WC()->cart->get_cart() as $entry ) {
-			if ( isset( $entry[ self::META ] ) || Design::matches( $entry['data'] ?? null ) ) {
-				return true;
-			}
-		}
-		return false;
+	private static function checkout_message() {
+		return 'دفع البطاقات غير مفعّل على هذا المتجر.';
 	}
 
 	public static function block_checkout( $data, $errors ) {
-		if ( self::has_cards() ) {
-			$errors->add( 'wajhat_cards_delivery_pending', self::checkout_message() );
+		if ( ! WC()->cart ) {
+			return;
+		}
+
+		foreach ( WC()->cart->get_cart() as $entry ) {
+			if ( ! isset( $entry[ self::META ] ) && ! Design::matches( $entry['data'] ?? null ) ) {
+				continue;
+			}
+			if ( ! self::checkout_enabled() ) {
+				$errors->add( 'wajhat_cards_checkout_disabled', self::checkout_message() );
+				return;
+			}
+			if ( empty( $entry[ self::META ]['fields'] ) ) {
+				$errors->add( 'wajhat_card_data_missing', 'أعد تخصيص البطاقة من صفحة التصميم قبل الدفع.' );
+				return;
+			}
+			if ( ! is_user_logged_in() && empty( $data['createaccount'] ) && ! WC()->checkout()->is_registration_required() ) {
+				$errors->add( 'wajhat_customer_required', 'سجّل الدخول أو أنشئ حسابًا لحفظ بطاقتك.' );
+				return;
+			}
 		}
 	}
 
 	public static function block_store_api_checkout( $order ) {
 		foreach ( $order->get_items() as $item ) {
-			if ( $item->get_meta( self::META ) || Design::matches( $item->get_product() ) ) {
-				throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException(
-					'wajhat_cards_delivery_pending',
-					self::checkout_message(),
-					400
-				);
+			$card = $item->get_meta( self::META );
+			if ( ! $card && ! Design::matches( $item->get_product() ) ) {
+				continue;
 			}
+			if ( ! self::checkout_enabled() ) {
+				$message = self::checkout_message();
+			} elseif ( empty( $card['fields'] ) ) {
+				$message = 'أعد تخصيص البطاقة من صفحة التصميم قبل الدفع.';
+			} elseif ( ! $order->get_customer_id() ) {
+				$message = 'سجّل الدخول أو أنشئ حسابًا لحفظ بطاقتك.';
+			} else {
+				continue;
+			}
+			throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException( 'wajhat_cards_checkout', $message, 400 );
 		}
 	}
 }

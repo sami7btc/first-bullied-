@@ -14,9 +14,11 @@ final class Plugin {
 		require_once __DIR__ . '/class-card-fields.php';
 		require_once __DIR__ . '/class-customizer.php';
 		require_once __DIR__ . '/class-cart-order.php';
+		require_once __DIR__ . '/class-delivery.php';
 
 		Admin::register();
 		Customizer::register();
 		Cart_Order::register();
+		Delivery::register();
 	}
 }
