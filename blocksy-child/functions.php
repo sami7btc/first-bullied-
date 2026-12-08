@@ -1,7 +1,7 @@
 <?php
-if (! defined('WP_DEBUG')) {
-	die( 'Direct access forbidden.' );
-}
-add_action( 'wp_enqueue_scripts', function () {
-	wp_enqueue_style( 'parent-style', get_template_directory_uri() . '/style.css' );
-});
+defined( 'ABSPATH' ) || exit;
+
+require_once __DIR__ . '/inc/setup.php';
+require_once __DIR__ . '/inc/assets.php';
+require_once __DIR__ . '/inc/blocksy-layout.php';
+require_once __DIR__ . '/inc/home.php';

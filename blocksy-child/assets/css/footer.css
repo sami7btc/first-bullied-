@@ -1,0 +1,4 @@
+.wajhat-footer { background: var(--wajhat-paper); padding: 2rem 0; border-top: 1px solid var(--wajhat-border); }
+.wajhat-footer__row { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+.wajhat-footer .wajhat-mobile nav { margin-top: 1rem; }
+.wajhat-footer .wajhat-mobile ul { flex-direction: column; }

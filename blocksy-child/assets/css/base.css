@@ -1,0 +1,11 @@
+.wajhat-container { width: min(100% - 2rem, var(--wajhat-width)); margin-inline: auto; }
+.wajhat-brand { color: var(--wajhat-ink); font-size: 1.25rem; font-weight: 700; }
+.wajhat-header a:focus-visible,
+.wajhat-footer a:focus-visible,
+.wajhat-home a:focus-visible,
+.wajhat-mobile-menu summary:focus-visible { outline: 2px solid var(--wajhat-accent); outline-offset: 4px; }
+.wajhat-mobile { display: none; }
+@media (max-width: 767px) {
+	.wajhat-desktop { display: none !important; }
+	.wajhat-mobile { display: block; }
+}

@@ -1,0 +1,20 @@
+.wajhat-home { background: #fffdf9; color: var(--wajhat-ink); }
+.wajhat-hero { background: var(--wajhat-paper); padding-block: clamp(2rem, 6vw, 6rem); }
+.wajhat-hero__grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 3rem; }
+.wajhat-hero__copy h1 { color: var(--wajhat-ink); font-size: clamp(2.1rem, 5vw, 4.5rem); line-height: 1.25; }
+.wajhat-hero__copy p { color: var(--wajhat-muted); font-size: 1.125rem; margin-block: 1rem 1.5rem; }
+.wajhat-button { display: inline-block; padding: .8rem 1.35rem; background: var(--wajhat-accent); color: white; border-radius: .4rem; }
+.wajhat-button:hover { background: var(--wajhat-ink); color: white; }
+.wajhat-sample { display: grid; place-content: center; justify-items: center; gap: .9rem; text-align: center; min-height: 17rem; max-width: 23rem; width: 100%; margin-inline: auto; background: #eddfcf; border: 5px double #9f7963; color: var(--wajhat-ink); padding: 2rem 1rem; }
+.wajhat-sample strong { font-size: clamp(2rem, 4vw, 3.2rem); font-family: Georgia, serif; }
+.wajhat-section { padding-block: clamp(2rem, 5vw, 4rem); }
+.wajhat-occasions, .wajhat-steps { padding: 0; display: grid; gap: 1rem; }
+.wajhat-occasions { grid-template-columns: repeat(4, 1fr); list-style: none; }
+.wajhat-steps { grid-template-columns: repeat(3, 1fr); list-style-position: inside; }
+.wajhat-occasions li, .wajhat-steps li { padding: 1rem; border: 1px solid var(--wajhat-border); border-radius: .5rem; }
+.wajhat-occasions a { display: block; }
+@media (max-width: 767px) {
+	.wajhat-hero__stack .wajhat-sample { margin-top: 2rem; }
+	.wajhat-occasions { grid-template-columns: repeat(2, 1fr); }
+	.wajhat-steps { grid-template-columns: 1fr; }
+}
