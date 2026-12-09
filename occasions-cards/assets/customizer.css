@@ -1,31 +1,79 @@
-.wajhat-customizer {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-	align-items: start;
-	gap: 1.25rem;
-	margin-block: 1.5rem;
+@font-face {
+	font-family: "Wajhat Naskh v1";
+	src: url("../templates/cards/wedding-noor/v1/fonts/NotoNaskhArabic.ttf") format("truetype");
+	font-weight: 400;
+	font-display: swap;
 }
-.wajhat-card-fields { min-width: 0; padding: 0; border: 0; }
-.wajhat-card-fields legend { font-weight: 700; margin-bottom: .75rem; }
-.wajhat-card-fields label { display: grid; gap: .25rem; margin-block-end: .75rem; }
-.wajhat-card-fields :is(input, textarea) { width: 100%; }
-.wajhat-card-fields button { margin-top: .5rem; }
+.wajhat-customizer {
+	--card-accent: var(--wajhat-accent, #702f43);
+	--card-border: var(--wajhat-border, #e6d8d3);
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: start;
+	gap: 1.2rem;
+	margin-block: 1.2rem;
+	width: 100%;
+	min-width: 0;
+}
+.wajhat-customizer--demo, .wajhat-card-product .wajhat-customizer { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.wajhat-customizer--demo { background: #fffaf8; padding: clamp(1rem, 3vw, 2rem); border-radius: .85rem; }
+.wajhat-preview-panel { grid-column: 2; grid-row: 1; min-width: 0; padding: clamp(.8rem, 2vw, 1.35rem); border-radius: .8rem; background: var(--wajhat-ivory, #f5efea); text-align: center; }
+.wajhat-editor, .wajhat-customizer--demo > .wajhat-card-fields { grid-column: 1; grid-row: 1; min-width: 0; }
+.wajhat-customizer:not(.wajhat-customizer--demo) .wajhat-preview-panel { position: sticky; top: 1.25rem; }
+.admin-bar .wajhat-customizer:not(.wajhat-customizer--demo) .wajhat-preview-panel { top: 3.25rem; }
+.wajhat-card-fields { min-width: 0; padding: 1.05rem; margin: 0; border: 1px solid var(--card-border); border-radius: .65rem; background: #fff; }
+.wajhat-card-fields legend { padding-inline: .35rem; font-weight: 700; }
+.wajhat-card-fields__note { margin: 0 0 .85rem; color: var(--wajhat-muted, #6d575b); }
+.wajhat-card-fields label { display: grid; gap: .25rem; margin-block-end: .8rem; }
+.wajhat-card-fields label span { font-weight: 700; }
+.wajhat-card-fields :is(input, textarea) { width: 100%; max-width: 100%; min-width: 0; font-size: 1rem; }
+.wajhat-card-fields input { min-height: 44px; }
+.wajhat-card-fields input[type="date"] { direction: ltr; text-align: end; }
+.wajhat-customizer button:focus-visible { outline: 2px solid var(--card-accent); outline-offset: 3px; }
+.wajhat-customizer :is(.wajhat-clear-draft, [data-preview-open], [data-preview-close]) { background: #fff; color: var(--card-accent); border: 1px solid var(--card-border); border-radius: .45rem; padding: .45rem .75rem; min-height: 44px; cursor: pointer; }
+.wajhat-customizer [hidden] { display: none !important; }
 .wajhat-card-preview {
 	position: relative;
 	display: grid;
 	place-content: center;
-	min-height: 17rem;
-	padding: 1.25rem;
-	border: 4px double #a58065;
+	aspect-ratio: 5 / 7;
+	width: min(100%, 18rem);
+	margin-inline: auto;
+	padding: 1.4rem .8rem;
+	border: 5px double #a58065;
 	background: #f4e9da;
 	color: #392925;
 	text-align: center;
+	font-family: "Wajhat Naskh v1", serif;
+	box-shadow: 0 6px 18px #35282b16;
 }
 .wajhat-card-preview__content { min-width: 0; overflow-wrap: anywhere; }
-.wajhat-card-preview__content strong { display: block; font-size: clamp(1.5rem, 4vw, 2.25rem); }
+.wajhat-card-preview__content strong { display: block; font-size: clamp(1.4rem, 4vw, 2.05rem); line-height: 1.2; }
 .wajhat-card-preview__content p { margin: .5rem 0; white-space: pre-wrap; }
 .wajhat-card-preview__content span { display: block; }
-.wajhat-card-preview__mark { position: absolute; inset-block-start: .375rem; inset-inline-start: .5rem; font-size: .75rem; }
-@media (max-width: 960px) {
-	.wajhat-customizer { grid-template-columns: minmax(0, 1fr); }
+.wajhat-card-preview__mark { position: absolute; inset-block-start: .3rem; inset-inline-start: .5rem; font-size: .75rem; }
+.wajhat-preview-open { margin-top: .8rem; }
+.wajhat-preview-strip { display: none; }
+.wajhat-preview-dialog { width: min(calc(100% - 1.5rem), 32rem); max-height: 92vh; padding: 1rem; border: 1px solid var(--card-border); border-radius: .75rem; background: #fffaf8; }
+.wajhat-preview-dialog::backdrop { background: #25191bb3; }
+.wajhat-preview-dialog [data-preview-large] { margin-top: 1rem; }
+.wajhat-preview-dialog .wajhat-card-preview { width: min(100%, 24rem); }
+.wajhat-purchase-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem; width: 100%; padding: .7rem; background: #fff; border: 1px solid var(--wajhat-border, #e6d8d3); border-radius: .6rem; }
+.wajhat-purchase-bar__price { color: var(--wajhat-accent, #702f43); font-weight: 700; }
+.wajhat-purchase-bar .single_add_to_cart_button { flex: 1; min-height: 44px; margin: 0; background: var(--wajhat-accent, #702f43); color: white; }
+@media (max-width: 767px) {
+	.wajhat-customizer--demo, .wajhat-card-product .wajhat-customizer { grid-template-columns: minmax(0, 1fr); }
+	.wajhat-editor, .wajhat-preview-panel, .wajhat-customizer--demo > .wajhat-card-fields { grid-column: 1; grid-row: auto; }
+	.wajhat-customizer:not(.wajhat-customizer--demo) .wajhat-preview-panel { position: static; }
+	.wajhat-preview-panel > .wajhat-card-preview { width: min(100%, 13rem); padding: .9rem .6rem; }
+	.wajhat-preview-panel .wajhat-card-preview__content p { margin-block: .2rem; }
+	.wajhat-preview-strip { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .5rem; padding: .35rem .6rem; border: 1px solid var(--card-border); border-radius: .55rem; background: #faf4f3; }
+	.wajhat-preview-strip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.wajhat-preview-strip button { flex-shrink: 0; }
+	.wajhat-purchase-bar { position: sticky; bottom: 0; z-index: 4; padding-bottom: max(.7rem, env(safe-area-inset-bottom)); }
+	.wajhat-keyboard-open .wajhat-preview-strip { position: static; }
+	.wajhat-keyboard-open .wajhat-purchase-bar { position: static; }
+}
+@media (min-width: 768px) {
+	body:not(.wajhat-card-product) .wajhat-customizer:not(.wajhat-customizer--demo) :is(.wajhat-preview-panel, .wajhat-editor) { grid-column: 1; grid-row: auto; position: static; }
 }

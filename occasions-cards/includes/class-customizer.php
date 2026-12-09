@@ -6,25 +6,63 @@ defined( 'ABSPATH' ) || exit;
 final class Customizer {
 	public static function register() {
 		add_action( 'woocommerce_before_add_to_cart_button', [ self::class, 'render' ] );
+		add_action( 'woocommerce_after_add_to_cart_button', [ self::class, 'close_purchase_bar' ] );
 		add_action( 'wp_enqueue_scripts', [ self::class, 'assets' ] );
+		add_filter( 'body_class', [ self::class, 'body_class' ] );
 		add_filter( 'woocommerce_product_single_add_to_cart_text', [ self::class, 'button' ], 10, 2 );
 		add_filter( 'woocommerce_loop_add_to_cart_link', [ self::class, 'catalog_link' ], 10, 2 );
+		add_shortcode( 'wajhat_card_demo', [ self::class, 'demo' ] );
+	}
+
+	private static function on_card_product() {
+		return is_product() && Design::matches( wc_get_product( get_queried_object_id() ) );
+	}
+
+	private static function enqueue_editor() {
+		wp_enqueue_style( 'wajhat-cards', plugins_url( 'assets/customizer.css', WAJHAT_CARDS_FILE ), [], WAJHAT_CARDS_VERSION );
+		wp_enqueue_script( 'wajhat-cards-preview', plugins_url( 'assets/live-preview.js', WAJHAT_CARDS_FILE ), [], WAJHAT_CARDS_VERSION, true );
 	}
 
 	public static function assets() {
-		if ( ! is_product() || ! Design::matches( wc_get_product( get_queried_object_id() ) ) ) {
-			return;
+		if ( self::on_card_product() ) {
+			self::enqueue_editor();
+			wp_enqueue_script( 'wajhat-cards-draft', plugins_url( 'assets/draft.js', WAJHAT_CARDS_FILE ), [ 'wajhat-cards-preview' ], WAJHAT_CARDS_VERSION, true );
+		} elseif ( is_front_page() ) {
+			self::enqueue_editor();
 		}
-		wp_enqueue_style( 'wajhat-cards', plugins_url( 'assets/customizer.css', WAJHAT_CARDS_FILE ), [], WAJHAT_CARDS_VERSION );
-		wp_enqueue_script( 'wajhat-cards-preview', plugins_url( 'assets/live-preview.js', WAJHAT_CARDS_FILE ), [], WAJHAT_CARDS_VERSION, true );
-		wp_enqueue_script( 'wajhat-cards-draft', plugins_url( 'assets/draft.js', WAJHAT_CARDS_FILE ), [ 'wajhat-cards-preview' ], WAJHAT_CARDS_VERSION, true );
+	}
+
+	public static function body_class( $classes ) {
+		if ( self::on_card_product() ) {
+			$product = wc_get_product( get_queried_object_id() );
+			if ( $product->is_purchasable() && $product->is_in_stock() ) {
+				$classes[] = 'wajhat-card-product';
+			}
+		}
+		return $classes;
 	}
 
 	public static function render() {
 		global $product;
 		if ( Design::matches( $product ) ) {
 			require dirname( __DIR__ ) . '/templates/customize.php';
+			echo '<div class="wajhat-purchase-bar" dir="rtl">';
+			echo '<span class="wajhat-purchase-bar__price">' . wp_kses_post( $product->get_price_html() ) . '</span>';
 		}
+	}
+
+	public static function close_purchase_bar() {
+		global $product;
+		if ( Design::matches( $product ) ) {
+			echo '</div>';
+		}
+	}
+
+	public static function demo() {
+		self::enqueue_editor();
+		ob_start();
+		require dirname( __DIR__ ) . '/templates/demo.php';
+		return ob_get_clean();
 	}
 
 	public static function button( $text, $product ) {
@@ -35,6 +73,6 @@ final class Customizer {
 		if ( ! Design::matches( $product ) ) {
 			return $html;
 		}
-		return sprintf( '<a class="button" href="%s">%s</a>', esc_url( $product->get_permalink() ), esc_html( 'خصّصها الحين' ) );
+		return sprintf( '<a class="button" href="%s">%s</a>', esc_url( $product->get_permalink() ), esc_html( 'خصّصها الآن' ) );
 	}
 }

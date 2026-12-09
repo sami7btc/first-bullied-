@@ -1,4 +1,7 @@
-.wajhat-footer { background: var(--wajhat-paper); padding: 2rem 0; border-top: 1px solid var(--wajhat-border); }
-.wajhat-footer__row { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+.wajhat-footer { background: var(--wajhat-accent); padding-block: clamp(2rem, 5vw, 4rem); color: #fff7f5; }
+.wajhat-footer__row { display: flex; justify-content: space-between; align-items: start; gap: 1.5rem; }
+.wajhat-footer a, .wajhat-footer .wajhat-brand { color: #fff7f5; }
+.wajhat-footer a:hover { text-decoration: underline; }
+.wajhat-footer p { margin: .5rem 0 0; color: #f4e3e5; }
 .wajhat-footer .wajhat-mobile nav { margin-top: 1rem; }
-.wajhat-footer .wajhat-mobile ul { flex-direction: column; }
+.wajhat-footer .wajhat-mobile ul { gap: .7rem 1.2rem; }

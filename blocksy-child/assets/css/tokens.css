@@ -1,8 +1,25 @@
+@font-face {
+	font-family: Tajawal;
+	src: url('../fonts/Tajawal-Regular.ttf') format('truetype');
+	font-weight: 400;
+	font-display: swap;
+}
+@font-face {
+	font-family: Tajawal;
+	src: url('../fonts/Tajawal-Bold.ttf') format('truetype');
+	font-weight: 700;
+	font-display: swap;
+}
 :root {
-	--wajhat-ink: #322725;
-	--wajhat-muted: #60544f;
-	--wajhat-paper: #fbf7f0;
-	--wajhat-accent: #754238;
-	--wajhat-border: #e4d7cb;
-	--wajhat-width: 72rem;
+	--wajhat-ink: #35282b;
+	--wajhat-muted: #6d575b;
+	--wajhat-paper: #faf8f5;
+	--wajhat-ivory: #f5efea;
+	--wajhat-accent: #702f43;
+	--wajhat-accent-hover: #542132;
+	--wajhat-rose: #c99598;
+	--wajhat-blush: #f1dfdf;
+	--wajhat-border: #e6d8d3;
+	--wajhat-width: 76rem;
+	--wajhat-font: Tajawal, Tahoma, Arial, sans-serif;
 }

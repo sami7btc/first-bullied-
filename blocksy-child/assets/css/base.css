@@ -1,9 +1,27 @@
-.wajhat-container { width: min(100% - 2rem, var(--wajhat-width)); margin-inline: auto; }
-.wajhat-brand { color: var(--wajhat-ink); font-size: 1.25rem; font-weight: 700; }
-.wajhat-header a:focus-visible,
+.wajhat-container { width: min(calc(100% - 2rem), var(--wajhat-width)); margin-inline: auto; }
+.wajhat-header, .wajhat-footer, .wajhat-home, .wajhat-card-product { font-family: var(--wajhat-font); }
+.wajhat-header :is(a, summary):focus-visible,
 .wajhat-footer a:focus-visible,
-.wajhat-home a:focus-visible,
-.wajhat-mobile-menu summary:focus-visible { outline: 2px solid var(--wajhat-accent); outline-offset: 4px; }
+.wajhat-home :is(a, summary):focus-visible {
+	outline: 2px solid var(--wajhat-accent);
+	outline-offset: 4px;
+}
+.wajhat-footer a:focus-visible { outline-color: white; }
+.wajhat-brand { color: var(--wajhat-accent); font-size: clamp(1.18rem, 2vw, 1.65rem); font-weight: 700; }
+.wajhat-button {
+	display: inline-flex;
+	min-height: 46px;
+	align-items: center;
+	justify-content: center;
+	padding: .65rem 1.3rem;
+	background: var(--wajhat-accent);
+	color: white;
+	border: 1px solid var(--wajhat-accent);
+	border-radius: .55rem;
+	font-weight: 700;
+}
+.wajhat-button:hover { background: var(--wajhat-accent-hover); border-color: var(--wajhat-accent-hover); color: white; }
+.wajhat-button--outline { background: transparent; color: var(--wajhat-accent); }
 .wajhat-mobile { display: none; }
 @media (max-width: 767px) {
 	.wajhat-desktop { display: none !important; }

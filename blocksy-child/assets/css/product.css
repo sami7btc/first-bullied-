@@ -1,0 +1,30 @@
+.wajhat-card-product #main {
+	background: var(--wajhat-paper);
+	--theme-link-initial-color: var(--wajhat-accent);
+	--theme-link-hover-color: var(--wajhat-accent-hover);
+	--theme-text-color: var(--wajhat-ink);
+}
+.wajhat-card-product .product-entry-wrapper {
+	display: block;
+	max-width: 72rem;
+	direction: rtl;
+}
+.wajhat-card-product .product-entry-wrapper .woocommerce-product-gallery { display: none; }
+.wajhat-card-product .product-entry-wrapper .entry-summary {
+	width: 100%;
+	margin-inline: 0;
+}
+.wajhat-card-product .entry-summary :is(.product_title, .price) {
+	font-family: var(--wajhat-font);
+	color: var(--wajhat-accent);
+}
+.wajhat-card-product .entry-summary form.cart {
+	display: block;
+	width: 100%;
+}
+.wajhat-card-product .entry-summary .wajhat-purchase-bar button {
+	background: var(--wajhat-accent);
+}
+.wajhat-card-product .entry-summary .wajhat-purchase-bar button:hover {
+	background: var(--wajhat-accent-hover);
+}

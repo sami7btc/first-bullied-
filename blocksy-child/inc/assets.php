@@ -7,6 +7,14 @@ add_action( 'wp_enqueue_scripts', function () {
 		$styles[] = 'home';
 	}
 
+	if ( function_exists( 'is_product' ) && is_product() ) {
+		$styles[] = 'product';
+	}
+
+	if ( wp_script_is( 'wc-cart-fragments', 'registered' ) ) {
+		wp_enqueue_script( 'wc-cart-fragments' );
+	}
+
 	$dependencies = [];
 	foreach ( $styles as $style ) {
 		$file = '/assets/css/' . $style . '.css';

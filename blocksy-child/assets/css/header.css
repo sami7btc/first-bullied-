@@ -1,7 +1,19 @@
-.wajhat-header { background: var(--wajhat-paper); border-bottom: 1px solid var(--wajhat-border); }
-.wajhat-header__row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 4.5rem; }
+.wajhat-header { background: var(--wajhat-paper); border-bottom: 1px solid var(--wajhat-border); color: var(--wajhat-ink); }
+.wajhat-header__row { display: flex; justify-content: space-between; align-items: center; gap: .75rem; min-height: 4.5rem; }
 .wajhat-header ul, .wajhat-footer ul { display: flex; gap: 1.25rem; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
-.wajhat-mobile-menu { position: relative; }
-.wajhat-mobile-menu summary { cursor: pointer; padding: .6rem; }
-.wajhat-mobile-menu nav { position: absolute; z-index: 5; inset-inline-end: 0; min-width: 12rem; padding: 1rem; background: var(--wajhat-paper); border: 1px solid var(--wajhat-border); }
-.wajhat-mobile-menu ul { flex-direction: column; }
+.wajhat-header nav a { color: var(--wajhat-ink); }
+.wajhat-header__actions { display: flex; align-items: center; gap: 1rem; }
+.wajhat-header__actions a { color: var(--wajhat-accent); }
+.wajhat-header__cart { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; white-space: nowrap; }
+.wajhat-header__count { display: grid; place-items: center; min-width: 1.4rem; padding-inline: .2rem; border-radius: 50%; background: var(--wajhat-blush); font-size: .8rem; }
+.wajhat-mobile-menu { position: static; }
+.wajhat-mobile-menu summary { cursor: pointer; padding-block: .7rem; }
+.wajhat-header__row { position: relative; }
+.wajhat-mobile-menu__panel { position: absolute; z-index: 20; inset-block-start: 100%; inset-inline-start: 0; min-width: min(16rem, 100%); padding: 1rem; background: var(--wajhat-paper); border: 1px solid var(--wajhat-border); border-radius: 0 0 .6rem .6rem; box-shadow: 0 10px 24px #35282b16; }
+.wajhat-mobile-menu ul { flex-direction: column; gap: 0; }
+.wajhat-mobile-menu nav a { display: block; padding: .6rem .25rem; }
+@media (max-width: 767px) {
+	.wajhat-header__row { min-height: 3.8rem; gap: .4rem; }
+	.wajhat-header__actions { font-size: .9rem; }
+	.wajhat-mobile-menu__account { display: block; padding: .6rem .25rem; }
+}

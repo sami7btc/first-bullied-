@@ -1,20 +1,70 @@
-.wajhat-home { background: #fffdf9; color: var(--wajhat-ink); }
-.wajhat-hero { background: var(--wajhat-paper); padding-block: clamp(2rem, 6vw, 6rem); }
-.wajhat-hero__grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 3rem; }
-.wajhat-hero__copy h1 { color: var(--wajhat-ink); font-size: clamp(2.1rem, 5vw, 4.5rem); line-height: 1.25; }
-.wajhat-hero__copy p { color: var(--wajhat-muted); font-size: 1.125rem; margin-block: 1rem 1.5rem; }
-.wajhat-button { display: inline-block; padding: .8rem 1.35rem; background: var(--wajhat-accent); color: white; border-radius: .4rem; }
-.wajhat-button:hover { background: var(--wajhat-ink); color: white; }
-.wajhat-sample { display: grid; place-content: center; justify-items: center; gap: .9rem; text-align: center; min-height: 17rem; max-width: 23rem; width: 100%; margin-inline: auto; background: #eddfcf; border: 5px double #9f7963; color: var(--wajhat-ink); padding: 2rem 1rem; }
-.wajhat-sample strong { font-size: clamp(2rem, 4vw, 3.2rem); font-family: Georgia, serif; }
-.wajhat-section { padding-block: clamp(2rem, 5vw, 4rem); }
-.wajhat-occasions, .wajhat-steps { padding: 0; display: grid; gap: 1rem; }
-.wajhat-occasions { grid-template-columns: repeat(4, 1fr); list-style: none; }
-.wajhat-steps { grid-template-columns: repeat(3, 1fr); list-style-position: inside; }
-.wajhat-occasions li, .wajhat-steps li { padding: 1rem; border: 1px solid var(--wajhat-border); border-radius: .5rem; }
-.wajhat-occasions a { display: block; }
+.wajhat-home { background: var(--wajhat-paper); color: var(--wajhat-ink); }
+.wajhat-home :is(h1, h2, strong) { font-family: var(--wajhat-font); }
+.wajhat-hero { padding-block: clamp(1.5rem, 5vw, 4.5rem) clamp(1rem, 4vw, 3rem); }
+.wajhat-hero__grid { display: grid; grid-template-columns: 1fr 1.12fr; align-items: center; gap: clamp(1.5rem, 5vw, 5rem); }
+.wajhat-hero__copy h1 { color: var(--wajhat-ink); font-size: clamp(2.35rem, 4.9vw, 4.85rem); line-height: 1.1; margin: 0; }
+.wajhat-hero__copy p { color: var(--wajhat-muted); font-size: clamp(1rem, 1.6vw, 1.3rem); max-width: 29rem; margin-block: 1rem 1.3rem; }
+.wajhat-hero__actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+.wajhat-hero__photo {
+	aspect-ratio: 3 / 2;
+	border-radius: .85rem;
+	background: var(--wajhat-ivory) url('../images/stationery-hero.jpg') center / cover no-repeat;
+	box-shadow: 0 12px 30px #35282b12;
+}
+.wajhat-section { padding-block: clamp(1.9rem, 4vw, 3.9rem); }
+.wajhat-section__title { margin-block: 0 1.15rem; color: var(--wajhat-ink); font-size: clamp(1.55rem, 2.8vw, 2.4rem); }
+.wajhat-section__title--center { text-align: center; }
+.wajhat-occasions, .wajhat-steps { padding: 0; margin: 0; display: grid; gap: clamp(.65rem, 2vw, 1.35rem); }
+.wajhat-occasions { grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; }
+.wajhat-occasions li { overflow: hidden; border-radius: .65rem; border: 1px solid var(--wajhat-border); background: #fff; }
+.wajhat-occasions a { display: block; color: var(--wajhat-ink); }
+.wajhat-occasions a:focus-visible { outline-offset: -3px; }
+.wajhat-occasions a:hover .wajhat-occasion__label { color: var(--wajhat-accent); text-decoration: underline; }
+.wajhat-occasion__image {
+	display: block;
+	aspect-ratio: 1;
+	background: var(--wajhat-ivory) url('../images/occasion-stationery.jpg') no-repeat;
+	background-size: 200% 200%;
+}
+.wajhat-occasion__image--wedding { background-position: left top; }
+.wajhat-occasion__image--graduation { background-position: right top; }
+.wajhat-occasion__image--newborn { background-position: left bottom; }
+.wajhat-occasion__image--eid { background-position: right bottom; }
+.wajhat-occasion__label { display: block; text-align: center; padding: .7rem .35rem; font-weight: 700; }
+.wajhat-featured ul.products {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: clamp(.65rem, 2vw, 1.35rem);
+}
+.wajhat-featured ul.products::before, .wajhat-featured ul.products::after { display: none; }
+.wajhat-featured ul.products li.product {
+	width: auto;
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	gap: .5rem;
+	padding: .65rem;
+	background: #fff;
+	border: 1px solid var(--wajhat-border);
+	border-radius: .65rem;
+}
+.wajhat-featured .product img { aspect-ratio: 5 / 7; object-fit: cover; width: 100%; border-radius: .35rem; }
+.wajhat-featured .product .price { color: var(--wajhat-accent); font-weight: 700; }
+.wajhat-featured .product .button { margin-top: auto; min-height: 44px; background: var(--wajhat-accent); color: #fff; text-align: center; }
+.wajhat-featured__more { text-align: center; margin-top: 1.25rem; }
+.wajhat-home-demo { background: var(--wajhat-blush); }
+.wajhat-home-demo > div > p { text-align: center; color: var(--wajhat-muted); }
+.wajhat-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); list-style-position: inside; }
+.wajhat-steps li { padding: 1.2rem; border: 1px solid var(--wajhat-border); border-radius: .75rem; background: #fff; }
+.wajhat-steps li::marker { color: var(--wajhat-accent); font-weight: 700; }
+.wajhat-steps p { margin: .3rem 0 0; color: var(--wajhat-muted); }
+.wajhat-faq { max-width: 46rem; }
+.wajhat-faq details { border-block-start: 1px solid var(--wajhat-border); padding: .8rem 0; }
+.wajhat-faq details:last-child { border-block-end: 1px solid var(--wajhat-border); }
+.wajhat-faq summary { cursor: pointer; font-weight: 700; }
+.wajhat-faq p { margin: .6rem 0 0; color: var(--wajhat-muted); }
 @media (max-width: 767px) {
-	.wajhat-hero__stack .wajhat-sample { margin-top: 2rem; }
-	.wajhat-occasions { grid-template-columns: repeat(2, 1fr); }
+	.wajhat-hero__stack .wajhat-hero__photo { margin-top: 1.25rem; }
+	.wajhat-occasions, .wajhat-featured ul.products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.wajhat-steps { grid-template-columns: 1fr; }
 }
