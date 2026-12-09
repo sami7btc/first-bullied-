@@ -2,7 +2,7 @@
 /**
  * Plugin Name: واجهة المناسبات — البطاقات
  * Description: تخصيص بطاقات الدعوة واستلامها بعد الدفع.
- * Version: 0.5.0
+ * Version: 0.6.0
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
  * Text Domain: occasions-cards
@@ -11,7 +11,7 @@
 defined( 'ABSPATH' ) || exit;
 
 define( 'WAJHAT_CARDS_FILE', __FILE__ );
-define( 'WAJHAT_CARDS_VERSION', '0.5.0' );
+define( 'WAJHAT_CARDS_VERSION', '0.6.0' );
 
 define( 'WAJHAT_CARDS_PDF_VERSION', '4.2.1' );
 

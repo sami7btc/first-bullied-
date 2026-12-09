@@ -4,7 +4,7 @@
 .wajhat-header nav a { color: var(--wajhat-ink); }
 .wajhat-header__actions { display: flex; align-items: center; gap: 1rem; }
 .wajhat-header__actions a { color: var(--wajhat-accent); }
-.wajhat-header__cart { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; white-space: nowrap; }
+.wajhat-header__cart, .wajhat-header__favorites { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; white-space: nowrap; }
 .wajhat-header__count { display: grid; place-items: center; min-width: 1.4rem; padding-inline: .2rem; border-radius: 50%; background: var(--wajhat-blush); font-size: .8rem; }
 .wajhat-mobile-menu { position: static; }
 .wajhat-mobile-menu summary { cursor: pointer; padding-block: .7rem; }

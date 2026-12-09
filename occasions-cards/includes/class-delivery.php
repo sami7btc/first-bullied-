@@ -4,8 +4,12 @@ namespace Wajhat\Cards;
 defined( 'ABSPATH' ) || exit;
 
 final class Delivery {
+	private static $confirmation_order = 0;
+
 	public static function register() {
 		add_action( 'wp_enqueue_scripts', [ self::class, 'assets' ] );
+		add_action( 'woocommerce_before_thankyou', [ self::class, 'confirmation' ] );
+		add_action( 'woocommerce_thankyou', [ self::class, 'continue_shopping' ], 80 );
 		add_action( 'woocommerce_order_details_after_order_table', [ self::class, 'render' ] );
 		add_filter( 'woocommerce_my_account_my_orders_actions', [ self::class, 'account_link' ], 10, 2 );
 	}
@@ -71,9 +75,39 @@ final class Delivery {
 		wp_enqueue_script( 'wajhat-card-share', $asset( 'assets/invitation-links.js' ), [], WAJHAT_CARDS_VERSION, true );
 	}
 
-	public static function render( $order ) {
+	public static function confirmation( $order_id ) {
+		if ( ! is_order_received_page() || self::$confirmation_order ) {
+			return;
+		}
+		$order = wc_get_order( $order_id );
 		$cards = self::cards( $order );
 		if ( $cards ) {
+			self::$confirmation_order = $order->get_id();
+			$confirmation = true;
+			require dirname( __DIR__ ) . '/templates/order-confirmation.php';
+			require dirname( __DIR__ ) . '/templates/receipt.php';
+		}
+	}
+
+	public static function continue_shopping( $order_id ) {
+		if ( self::$confirmation_order !== (int) $order_id ) {
+			return;
+		}
+		?>
+		<div class="wajhat-order-confirmed__actions" dir="rtl">
+			<a class="button" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>">تصفح المزيد من التصاميم</a>
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>">العودة للرئيسية</a>
+		</div>
+		<?php
+	}
+
+	public static function render( $order ) {
+		if ( $order instanceof \WC_Order && $order->get_id() === self::$confirmation_order ) {
+			return;
+		}
+		$cards = self::cards( $order );
+		if ( $cards ) {
+			$confirmation = false;
 			require dirname( __DIR__ ) . '/templates/receipt.php';
 		}
 	}

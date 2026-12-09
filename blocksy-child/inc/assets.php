@@ -11,6 +11,14 @@ add_action( 'wp_enqueue_scripts', function () {
 		$styles[] = 'product';
 	}
 
+	if ( class_exists( 'WooCommerce' ) ) {
+		$styles[] = 'catalog';
+		if ( is_shop() || is_product_taxonomy() ) {
+			$script = '/assets/js/catalog.js';
+			wp_enqueue_script( 'wajhat-catalog', get_stylesheet_directory_uri() . $script, [], (string) filemtime( get_stylesheet_directory() . $script ), true );
+		}
+	}
+
 	$commerce = wajhat_commerce_page();
 	if ( $commerce ) {
 		$styles[] = 'commerce';

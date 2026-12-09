@@ -30,3 +30,23 @@
 .wajhat-card-management__edit { margin-top: .8rem; }
 .wajhat-card-management__edit summary { cursor: pointer; font-weight: 700; padding-block: .4rem; }
 .wajhat-card-management [data-wajhat-copy-status]:empty, .wajhat-card-management [hidden] { display: none !important; }
+
+.wajhat-delivery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; align-items: start; }
+.wajhat-delivery-grid .wajhat-delivery-card { background: #fff; padding: 0; margin: 0; overflow: hidden; min-width: 0; }
+.wajhat-delivery-card__body { padding: clamp(.9rem, 2vw, 1.4rem); overflow-wrap: anywhere; }
+.wajhat-delivery-card__body h3 { margin: 0 0 .65rem; }
+.wajhat-delivery-card__image img { display: block; width: 100%; max-height: 15rem; object-fit: cover; }
+.wajhat-delivery-card__details { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; padding: .7rem; margin: 0 0 .8rem; background: var(--wajhat-ivory, #f5efea); border-radius: .45rem; }
+.wajhat-delivery-card__details dt { color: var(--wajhat-muted, #6d575b); font-size: .85rem; }
+.wajhat-delivery-card__details dd { margin: 0; font-weight: 700; }
+.wajhat-delivery-card__details time { direction: ltr; unicode-bidi: isolate; }
+.wajhat-delivery :is(.wajhat-download-primary, .wajhat-download-secondary) { flex: 1; padding-inline: .75rem; min-height: 44px; border: 1px solid var(--wajhat-accent, #702f43); }
+.wajhat-delivery .wajhat-download-primary { background: var(--wajhat-accent, #702f43); color: #fff; }
+.wajhat-delivery .wajhat-download-secondary { color: var(--wajhat-accent, #702f43); background: #fff; }
+.wajhat-order-confirmed { text-align: center; padding: clamp(1rem, 3vw, 2.25rem); border: 1px solid var(--wajhat-border, #e6d8d3); border-radius: .8rem; background: #fff; }
+.wajhat-order-confirmed h2 { margin: 0 0 .55rem; }
+.wajhat-order-confirmed p { margin: .4rem 0 0; }
+.wajhat-order-confirmed__number { display: inline-block; border-radius: .45rem; padding: .2rem .6rem; background: var(--wajhat-blush, #f1dfdf); }
+.wajhat-order-confirmed__actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .9rem; margin-block: 1.25rem; }
+.woocommerce-order:has(.wajhat-order-confirmed) > .woocommerce-thankyou-order-received,
+.wp-block-woocommerce-order-confirmation-status:has(.wajhat-order-confirmed) > :is(h1, p) { display: none; }

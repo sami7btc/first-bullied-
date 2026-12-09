@@ -2,7 +2,7 @@
 defined( 'ABSPATH' ) || exit;
 
 function wajhat_catalog_url() {
-	return function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/#occasions' );
+	return post_type_exists( 'product' ) ? get_post_type_archive_link( 'product' ) : home_url( '/#occasions' );
 }
 
 function wajhat_cart_count() {

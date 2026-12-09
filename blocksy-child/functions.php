@@ -6,3 +6,5 @@ require_once __DIR__ . '/inc/assets.php';
 require_once __DIR__ . '/inc/blocksy-layout.php';
 require_once __DIR__ . '/inc/home.php';
 require_once __DIR__ . '/inc/commerce.php';
+require_once __DIR__ . '/inc/catalog.php';
+require_once __DIR__ . '/inc/favorites.php';
