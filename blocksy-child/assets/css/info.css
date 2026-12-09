@@ -1,0 +1,46 @@
+#main:has(.wajhat-info) { background: var(--wajhat-paper); }
+.wajhat-info { font-family: var(--wajhat-font); color: var(--wajhat-ink); padding-block: clamp(1.7rem, 5vw, 4rem); }
+.wajhat-info :is(h1,h2,h3,input,select,textarea,button) { font-family: var(--wajhat-font); }
+.wajhat-info :is(h1,h2,h3) { color: var(--wajhat-ink); }
+.wajhat-info h1 { margin: 0 0 .6rem; font-size: clamp(2rem, 4vw, 3.35rem); line-height: 1.16; }
+.wajhat-info h2 { margin: 0 0 .75rem; font-size: clamp(1.3rem, 2.7vw, 1.75rem); }
+.wajhat-info h3 { margin: 0 0 .3rem; font-size: 1.12rem; }
+.wajhat-info p { color: var(--wajhat-muted); }
+.wajhat-info :is(a,button,summary,input,select,textarea):focus-visible { outline: 2px solid var(--wajhat-accent); outline-offset: 3px; }
+.wajhat-about-intro { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 5vw, 4rem); align-items: center; }
+.wajhat-about-intro img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: .8rem; }
+.wajhat-info-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+.wajhat-about-benefits { margin-block: clamp(2rem, 6vw, 4rem); }
+.wajhat-about-benefits > h2 { text-align: center; }
+.wajhat-about-benefits > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.wajhat-info-panel, .wajhat-about-benefits article { padding: clamp(1rem, 3vw, 1.65rem); border: 1px solid var(--wajhat-border); border-radius: .75rem; background: #fff; }
+.wajhat-about-benefits article p { margin: 0; }
+.wajhat-contact { display: grid; grid-template-columns: minmax(0,1fr); gap: 1rem; align-items: start; }
+.wajhat-contact:has(.wajhat-contact__direct) { grid-template-columns: minmax(0,1.7fr) minmax(0,1fr); }
+.wajhat-contact__direct { background: var(--wajhat-ivory); overflow-wrap: anywhere; }
+.wajhat-contact__direct p:last-child { margin-bottom: 0; }
+.wajhat-contact-form { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem .85rem; }
+.wajhat-contact-form label { display: grid; gap: .25rem; font-weight: 700; min-width: 0; }
+.wajhat-contact-form label[hidden] { display: none; }
+.wajhat-contact-form :is(input,select,textarea) { width: 100%; min-width: 0; border-radius: .5rem; border: 1px solid var(--wajhat-border); background: #fff; }
+.wajhat-contact-form :is(input,select) { min-height: 44px; }
+.wajhat-contact-form__full { grid-column: 1 / -1; }
+.wajhat-info-feedback { color: var(--wajhat-accent); font-weight: 700; }
+.wajhat-about-faq { margin-block-start: 1.25rem; }
+.wajhat-about-faq details { border-block-start: 1px solid var(--wajhat-border); padding-block: .6rem; }
+.wajhat-about-faq summary { cursor: pointer; font-weight: 700; }
+.wajhat-about-faq p { margin: .45rem 0 0; }
+.wajhat-policy__header { padding: clamp(1rem, 4vw, 2.65rem); margin-bottom: 1.2rem; border: 1px solid var(--wajhat-border); border-radius: .8rem; background: var(--wajhat-ivory); }
+.wajhat-policy__header p { margin: 0; }
+.wajhat-policy__layout { display: grid; gap: 1rem; align-items: start; }
+.wajhat-policy__layout:has(.wajhat-policy__nav) { grid-template-columns: minmax(11rem,15rem) minmax(0,1fr); }
+.wajhat-policy__nav { position: sticky; top: 1rem; }
+.wajhat-policy__nav h2 { font-size: 1.15rem; }
+.wajhat-policy__nav ul { padding-inline-start: 1rem; margin-block: 0 1rem; }
+.wajhat-policy__nav ul a { color: var(--wajhat-accent); display: inline-block; padding-block: .24rem; }
+.wajhat-policy__content h2 { scroll-margin-top: 1rem; }
+.wajhat-policy__content h2:not(:first-child) { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--wajhat-border); }
+@media (max-width: 767px) {
+	.wajhat-about-intro, .wajhat-about-benefits > div, .wajhat-contact:has(.wajhat-contact__direct), .wajhat-contact-form, .wajhat-policy__layout:has(.wajhat-policy__nav) { grid-template-columns: minmax(0,1fr); }
+	.wajhat-policy__nav { position: static; }
+}

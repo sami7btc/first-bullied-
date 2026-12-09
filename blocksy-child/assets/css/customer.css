@@ -1,0 +1,54 @@
+.wajhat-account-profile { padding: .9rem .85rem; border-bottom: 1px solid var(--wajhat-border); }
+.wajhat-account-profile__intro { display: flex; align-items: center; gap: .6rem; }
+.wajhat-account-profile__intro :is(span, strong) { display: block; }
+.wajhat-account-profile__intro div > span { color: var(--wajhat-muted); font-size: .86rem; }
+.wajhat-account-profile__intro strong { color: var(--wajhat-ink); overflow-wrap: anywhere; }
+.wajhat-account-profile__intro .wajhat-account-profile__avatar { display: grid; place-items: center; flex: 0 0 2.5rem; height: 2.5rem; color: var(--wajhat-accent); background: var(--wajhat-blush); border-radius: 50%; font-weight: 700; }
+.wajhat-account-profile__details { display: grid; gap: .15rem; margin-block: .65rem; font-size: .9rem; color: var(--wajhat-muted); }
+.wajhat-account-profile a { color: var(--wajhat-accent); font-size: .9rem; }
+.wajhat-order-history > h2 { margin-block: 0 .75rem; }
+.wajhat-order-history__stats { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; margin-bottom: 1.1rem; }
+.wajhat-order-history__stats > * { display: grid; gap: .2rem; padding: .75rem; border: 1px solid var(--wajhat-border); border-radius: .55rem; background: var(--wajhat-paper); color: var(--wajhat-ink); }
+.wajhat-order-history__stats strong { color: var(--wajhat-accent); font-size: 1.25rem; }
+.wajhat-order-history__list { display: grid; gap: 1rem; }
+.wajhat-history-order { overflow: hidden; border: 1px solid var(--wajhat-border); border-radius: .65rem; background: #fff; }
+.wajhat-history-order__head { display: flex; align-items: start; flex-wrap: wrap; gap: .55rem 1rem; padding: .8rem; background: var(--wajhat-ivory); border-bottom: 1px solid var(--wajhat-border); }
+.wajhat-history-order__head div { display: grid; gap: .15rem; }
+.wajhat-history-order__head div > span { color: var(--wajhat-muted); font-size: .82rem; }
+.wajhat-history-order__head a { font-weight: 700; color: var(--wajhat-accent); }
+.wajhat-history-order__status { margin-inline-start: auto; color: var(--wajhat-accent); background: var(--wajhat-blush); padding: .15rem .55rem; border-radius: 1rem; white-space: nowrap; }
+.wajhat-history-order__items { padding: 0; list-style: none; margin: 0; }
+.wajhat-history-order__items li { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: .65rem; padding: .8rem; }
+.wajhat-history-order__items li + li { border-top: 1px solid var(--wajhat-border); }
+.wajhat-history-order__item { display: flex; align-items: center; gap: .55rem; }
+.wajhat-history-order__item img { width: 3.25rem; height: 3.5rem; object-fit: cover; border-radius: .3rem; }
+.wajhat-history-card { display: grid; gap: .3rem; }
+.wajhat-history-card [data-download-status]:empty { display: none; }
+.wajhat-history-card [data-download-status] { margin: 0; }
+.wajhat-history-order__actions, .wajhat-order-history__pagination { display: flex; flex-wrap: wrap; gap: .5rem; padding: .7rem .8rem; }
+.wajhat-history-order__actions { border-top: 1px solid var(--wajhat-border); }
+.wajhat-history-order .button { min-height: 42px; }
+.wajhat-account-section, .woocommerce-EditAccountForm > fieldset {
+	padding: clamp(.85rem,2vw,1.25rem);
+	margin: 0 0 1rem;
+	border: 1px solid var(--wajhat-border);
+	border-radius: .65rem;
+	background: var(--wajhat-paper);
+}
+.wajhat-account-section h2, .woocommerce-EditAccountForm fieldset legend { color: var(--wajhat-ink); font-weight: 700; }
+.wajhat-account-section h2 { margin-block: 0 .75rem; }
+.wajhat-account-section input, .woocommerce-EditAccountForm > fieldset input { width: 100%; }
+.wajhat-account-section::after { content: ""; display: block; clear: both; }
+.wajhat-account-privacy { margin-top: 1.4rem; }
+.wajhat-account-privacy form { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+.wajhat-account-feedback { color: var(--wajhat-accent); font-weight: 700; }
+@media (max-width: 689px) {
+	.wajhat-history-order__items li { flex-direction: column; align-items: stretch; }
+	.wajhat-history-card .wajhat-download-actions :is(a, button) { flex: 1 1 auto; }
+	.wajhat-history-order__status { margin-inline-start: 0; }
+	.wajhat-account-profile__intro .wajhat-account-profile__avatar { flex-basis: 2rem; height: 2rem; }
+}
+
+.wajhat-commerce--account #main .ct-woo-account { direction: rtl; }
+.wajhat-account-profile__details bdi { text-align: right; }
+.wajhat-order-history__stats { grid-template-columns: repeat(auto-fit,minmax(min(100%,8rem),1fr)); }

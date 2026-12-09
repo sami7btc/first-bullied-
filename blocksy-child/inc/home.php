@@ -30,6 +30,10 @@ function wajhat_menu( $location, $label ) {
 				<li><a href="<?php echo esc_url( wajhat_catalog_url() ); ?>">التصاميم</a></li>
 				<li><a href="<?php echo esc_url( home_url( '/#occasions' ) ); ?>">المناسبات</a></li>
 				<li><a href="<?php echo esc_url( home_url( '/#how-it-works' ) ); ?>">كيف تعمل؟</a></li>
+				<?php if ( 'wajhat_footer' === $location ) : ?>
+					<?php if ( wajhat_about_url() ) : ?><li><a href="<?php echo esc_url( wajhat_about_url() ); ?>">من نحن وتواصل معنا</a></li><?php endif; ?>
+					<?php if ( get_privacy_policy_url() ) : ?><li><a href="<?php echo esc_url( get_privacy_policy_url() ); ?>">سياسة الخصوصية</a></li><?php endif; ?>
+				<?php endif; ?>
 			</ul>
 			<?php
 		}

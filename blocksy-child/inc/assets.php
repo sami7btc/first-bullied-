@@ -24,7 +24,12 @@ add_action( 'wp_enqueue_scripts', function () {
 		$styles[] = 'commerce';
 		if ( 'account' === $commerce ) {
 			$styles[] = 'account';
+			$styles[] = 'customer';
 		}
+	}
+
+	if ( is_page_template( [ 'page-templates/about-contact.php', 'page-templates/privacy-terms.php' ] ) ) {
+		$styles[] = 'info';
 	}
 
 	if ( wp_script_is( 'wc-cart-fragments', 'registered' ) ) {

@@ -8,6 +8,8 @@ final class Delivery {
 
 	public static function register() {
 		add_action( 'wp_enqueue_scripts', [ self::class, 'assets' ] );
+		add_filter( 'wajhat_account_ready_card_count', [ self::class, 'account_ready_card_count' ], 10, 2 );
+		add_action( 'wajhat_account_order_item_actions', [ self::class, 'account_card_actions' ], 10, 2 );
 		add_action( 'woocommerce_before_thankyou', [ self::class, 'confirmation' ] );
 		add_action( 'woocommerce_thankyou', [ self::class, 'continue_shopping' ], 80 );
 		add_action( 'woocommerce_order_details_after_order_table', [ self::class, 'render' ] );
@@ -62,7 +64,7 @@ final class Delivery {
 	}
 
 	public static function assets() {
-		if ( ! is_user_logged_in() || ( ! is_wc_endpoint_url( 'view-order' ) && ! is_order_received_page() ) ) {
+		if ( ! is_user_logged_in() || ( ! is_wc_endpoint_url( 'view-order' ) && ! is_wc_endpoint_url( 'orders' ) && ! is_order_received_page() ) ) {
 			return;
 		}
 		$asset = static function ( $path ) {
@@ -73,6 +75,24 @@ final class Delivery {
 		wp_enqueue_script( 'wajhat-jspdf', $asset( 'vendor/jspdf/jspdf.umd.min.js' ), [], WAJHAT_CARDS_PDF_VERSION, true );
 		wp_enqueue_script( 'wajhat-card-download', $asset( 'assets/downloads.js' ), [ 'wajhat-card-render', 'wajhat-jspdf' ], WAJHAT_CARDS_VERSION, true );
 		wp_enqueue_script( 'wajhat-card-share', $asset( 'assets/invitation-links.js' ), [], WAJHAT_CARDS_VERSION, true );
+	}
+
+	public static function account_ready_card_count( $count, $order ) {
+		return count( self::cards( $order ) );
+	}
+
+	public static function account_card_actions( $order, $item ) {
+		if ( ! self::is_owner_of_paid_order( $order ) ) {
+			return;
+		}
+		$original = self::original_fields( $item, $order->get_id() );
+		if ( ! $original ) {
+			return;
+		}
+
+		$record = Card_Revisions::get( $item->get_id(), $order->get_id() );
+		$fields = Card_Revisions::latest( $original, $record );
+		require dirname( __DIR__ ) . '/templates/account-card-actions.php';
 	}
 
 	public static function confirmation( $order_id ) {
