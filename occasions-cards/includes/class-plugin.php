@@ -15,10 +15,13 @@ final class Plugin {
 		require_once __DIR__ . '/class-customizer.php';
 		require_once __DIR__ . '/class-cart-order.php';
 		require_once __DIR__ . '/class-delivery.php';
+		require_once __DIR__ . '/class-invitation-links.php';
 
 		Admin::register();
 		Customizer::register();
 		Cart_Order::register();
 		Delivery::register();
+		Card_Revisions::register();
+		Invitation_Links::register();
 	}
 }

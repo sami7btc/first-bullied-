@@ -15,3 +15,18 @@
 .wajhat-download-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 .wajhat-download-actions button:disabled { cursor: wait; opacity: .7; }
 .wajhat-delivery [data-download-status]:empty { display: none; }
+
+.wajhat-card-management {
+	border-top: 1px solid var(--wajhat-border, #e4d7cb);
+	margin-top: 1.25rem;
+	padding-top: 1rem;
+}
+.wajhat-card-management :is(h4, p) { margin: 0 0 .65rem; }
+.wajhat-card-management__notice { color: var(--wajhat-accent, #702f43); font-weight: 700; }
+.wajhat-card-management :is(label, form) { display: block; margin-bottom: .65rem; }
+.wajhat-card-management label > span { display: block; font-weight: 700; }
+.wajhat-card-management :is(input:not([type="hidden"]), textarea) { width: 100%; }
+.wajhat-card-management__quiet { border: 0; background: none; color: inherit; padding: .5rem 0; cursor: pointer; text-decoration: underline; }
+.wajhat-card-management__edit { margin-top: .8rem; }
+.wajhat-card-management__edit summary { cursor: pointer; font-weight: 700; padding-block: .4rem; }
+.wajhat-card-management [data-wajhat-copy-status]:empty, .wajhat-card-management [hidden] { display: none !important; }

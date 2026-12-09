@@ -10,29 +10,37 @@ final class Delivery {
 		add_filter( 'woocommerce_my_account_my_orders_actions', [ self::class, 'account_link' ], 10, 2 );
 	}
 
-	private static function is_owner_of_paid_order( $order ) {
-		$user_id = get_current_user_id();
-		return $order instanceof \WC_Order && $user_id
-			&& $user_id === (int) $order->get_customer_id()
-			&& $order->is_paid() && $order->get_date_paid();
+	public static function is_paid_order( $order ) {
+		return $order instanceof \WC_Order && $order->get_customer_id() && $order->is_paid() && $order->get_date_paid();
 	}
 
-	public static function cards( $order ) {
-		$cards = [];
-		if ( ! self::is_owner_of_paid_order( $order ) ) {
-			return $cards;
-		}
+	public static function is_owner_of_paid_order( $order ) {
+		return self::is_paid_order( $order ) && get_current_user_id() === (int) $order->get_customer_id();
+	}
 
+	public static function original_fields( $item, $order_id ) {
+		if ( ! $item instanceof \WC_Order_Item_Product || (int) $item->get_order_id() !== (int) $order_id ) {
+			return null;
+		}
+		$card = $item->get_meta( Cart_Order::META );
+		if ( ! is_array( $card )
+			|| Design::ID !== ( $card['design'] ?? '' )
+			|| Design::VERSION !== (int) ( $card['design_version'] ?? 0 )
+			|| ! is_array( $card['fields'] ?? null ) ) {
+			return null;
+		}
+		$fields = Card_Fields::validate( $card['fields'] );
+		return is_wp_error( $fields ) ? null : $fields;
+	}
+
+	private static function cards( $order ) {
+		if ( ! self::is_owner_of_paid_order( $order ) ) {
+			return [];
+		}
+		$cards = [];
 		foreach ( $order->get_items() as $item ) {
-			$card = $item->get_meta( Cart_Order::META );
-			if ( ! is_array( $card )
-				|| Design::ID !== ( $card['design'] ?? '' )
-				|| Design::VERSION !== (int) ( $card['design_version'] ?? 0 )
-				|| ! is_array( $card['fields'] ?? null ) ) {
-				continue;
-			}
-			$fields = Card_Fields::validate( $card['fields'] );
-			if ( ! is_wp_error( $fields ) ) {
+			$fields = self::original_fields( $item, $order->get_id() );
+			if ( $fields ) {
 				$cards[ $item->get_id() ] = $fields;
 			}
 		}
@@ -60,6 +68,7 @@ final class Delivery {
 		wp_enqueue_script( 'wajhat-card-render', $asset( 'templates/cards/wedding-noor/v1/render.js' ), [], WAJHAT_CARDS_VERSION, true );
 		wp_enqueue_script( 'wajhat-jspdf', $asset( 'vendor/jspdf/jspdf.umd.min.js' ), [], WAJHAT_CARDS_PDF_VERSION, true );
 		wp_enqueue_script( 'wajhat-card-download', $asset( 'assets/downloads.js' ), [ 'wajhat-card-render', 'wajhat-jspdf' ], WAJHAT_CARDS_VERSION, true );
+		wp_enqueue_script( 'wajhat-card-share', $asset( 'assets/invitation-links.js' ), [], WAJHAT_CARDS_VERSION, true );
 	}
 
 	public static function render( $order ) {
