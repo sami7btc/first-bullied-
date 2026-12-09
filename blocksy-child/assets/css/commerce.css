@@ -1,0 +1,126 @@
+.wajhat-commerce #main {
+	--theme-font-family: var(--wajhat-font);
+	--theme-heading-font-family: var(--wajhat-font);
+	--theme-link-initial-color: var(--wajhat-accent);
+	--theme-link-hover-color: var(--wajhat-accent-hover);
+	--theme-button-background-initial-color: var(--wajhat-accent);
+	--theme-button-background-hover-color: var(--wajhat-accent-hover);
+	--theme-button-text-initial-color: #fff;
+	--theme-button-text-hover-color: #fff;
+	--theme-text-color: var(--wajhat-ink);
+	--theme-form-field-border-initial-color: var(--wajhat-border);
+	--theme-form-field-border-focus-color: var(--wajhat-accent);
+	--wajhat-commerce-card: #fff;
+	--wajhat-commerce-pad: clamp(.9rem, 2.4vw, 1.75rem);
+	background: var(--wajhat-paper);
+	color: var(--wajhat-ink);
+	font-family: var(--wajhat-font);
+}
+.wajhat-commerce #main :is(h1, h2, h3, h4, legend, button, input, select, textarea) { font-family: var(--wajhat-font); }
+.wajhat-commerce #main :is(h1, h2, h3, h4) { color: var(--wajhat-ink); }
+.wajhat-commerce #main .entry-header { margin-block-end: clamp(1rem, 3vw, 2rem); }
+.wajhat-commerce #main :is(a, button, input, textarea, select, summary):focus-visible {
+	outline: 2px solid var(--wajhat-accent);
+	outline-offset: 3px;
+}
+.wajhat-commerce #main :is(input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="submit"]), select, textarea) {
+	max-width: 100%;
+	border-color: var(--wajhat-border);
+	border-radius: .5rem;
+}
+.wajhat-commerce #main :is(.wc-block-components-button, .checkout-button, #place_order, .woocommerce-Button) {
+	--theme-button-border-radius: .55rem;
+	min-height: 46px;
+	border-radius: .55rem;
+	font-weight: 700;
+}
+.wajhat-commerce #main :is(.wc-block-cart__submit-button, .wc-block-components-checkout-place-order-button, .checkout-button, #place_order) {
+	background: var(--wajhat-accent);
+	color: white;
+}
+.wajhat-commerce #main :is(.wc-block-cart__submit-button, .wc-block-components-checkout-place-order-button, .checkout-button, #place_order):hover {
+	background: var(--wajhat-accent-hover);
+	color: white;
+}
+.wajhat-commerce-steps { margin-block: 0 clamp(1rem, 3vw, 1.75rem); }
+.wajhat-commerce-steps ol {
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: wrap;
+	column-gap: .75rem;
+	row-gap: .25rem;
+	list-style: none;
+	padding: .3rem;
+	margin: 0;
+	border: 1px solid var(--wajhat-border);
+	border-radius: .65rem;
+	background: var(--wajhat-commerce-card);
+}
+.wajhat-commerce-steps li { display: flex; align-items: center; gap: .6rem; }
+.wajhat-commerce-steps li + li::before { content: ""; inline-size: .3rem; block-size: .3rem; border-radius: 50%; background: var(--wajhat-rose); }
+.wajhat-commerce-steps :is(a, span) { padding: .28rem .55rem; color: var(--wajhat-muted); font-weight: 700; }
+.wajhat-commerce-steps [aria-current="step"] { color: var(--wajhat-accent); background: var(--wajhat-blush); border-radius: .4rem; }
+.wajhat-commerce-steps a:hover { color: var(--wajhat-accent); text-decoration: underline; }
+
+.wajhat-commerce--cart #main :is(.woocommerce-cart-form, .cart_totals, .wp-block-woocommerce-cart-items-block, .wp-block-woocommerce-cart-totals-block),
+.wajhat-commerce--checkout #main :is(
+	#customer_details,
+	.ct-order-review,
+	form.checkout:not(.ct-woocommerce-checkout) #order_review,
+	.wc-block-checkout__main .wc-block-components-checkout-step,
+	.wp-block-woocommerce-checkout-order-summary-block,
+	.woocommerce-order-details,
+	.woocommerce-customer-details
+) {
+	padding: var(--wajhat-commerce-pad);
+	background: var(--wajhat-commerce-card);
+	border: 1px solid var(--wajhat-border);
+	border-radius: .8rem;
+	box-shadow: 0 5px 16px #35282b08;
+	min-width: 0;
+}
+.wajhat-commerce--cart #main :is(.wc-block-cart-items__row, .woocommerce-cart-form__cart-item) img { border-radius: .4rem; }
+.wajhat-commerce--cart #main table.shop_table { margin-bottom: 0; }
+.wajhat-commerce--cart #main :is(.wc-block-cart-item__remove-link, .product-remove a) { color: var(--wajhat-accent); }
+.wajhat-commerce #main :is(.wc-block-components-product-metadata, .variation) {
+	color: var(--wajhat-muted);
+	overflow-wrap: anywhere;
+}
+.wajhat-commerce #main :is(.wc-block-components-totals-footer-item, .order-total, .cart_totals > h2) {
+	color: var(--wajhat-accent);
+	font-weight: 700;
+}
+.wajhat-commerce--checkout #main .wc-block-checkout__main .wc-block-components-checkout-step { margin-block-end: 1rem; }
+.wajhat-commerce--checkout #main .wc-block-components-checkout-step__container { padding-inline: 0; }
+.wajhat-commerce--checkout #main .wc-block-components-checkout-step__content { margin: 0; }
+.wajhat-commerce--checkout #main .wc-block-components-radio-control__option {
+	border-radius: .55rem;
+}
+.wajhat-commerce--checkout #main :is(.wc-block-components-radio-control__input, #payment input[type="radio"]) { accent-color: var(--wajhat-accent); }
+.wajhat-commerce--checkout #main #payment .wc_payment_method {
+	margin-block: .55rem;
+	padding: .7rem;
+	border: 1px solid var(--wajhat-border);
+	border-radius: .55rem;
+	background: var(--wajhat-paper);
+}
+.wajhat-commerce--checkout #main #payment .payment_box { overflow-wrap: anywhere; }
+.wajhat-commerce--checkout #main #payment .woocommerce-privacy-policy-text { color: var(--wajhat-muted); }
+.wajhat-commerce--checkout #main :is(.woocommerce-billing-fields, .woocommerce-additional-fields) { min-width: 0; }
+.wajhat-commerce--checkout #main :is(.woocommerce-order-details, .woocommerce-customer-details) { margin-block: 1rem; }
+
+@media (min-width: 900px) {
+	.wajhat-commerce--checkout #main form.checkout:not(.ct-woocommerce-checkout):has(> #customer_details) {
+		display: grid;
+		grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+		align-items: start;
+		gap: 1.25rem;
+	}
+	.wajhat-commerce--checkout #main form.checkout:not(.ct-woocommerce-checkout) > #customer_details { grid-column: 1; grid-row: 1 / span 2; }
+	.wajhat-commerce--checkout #main form.checkout:not(.ct-woocommerce-checkout) > :is(#order_review_heading, #order_review) { grid-column: 2; }
+}
+@media (max-width: 689px) {
+	.wajhat-commerce--checkout #main .ct-woocommerce-checkout { display: block; }
+	.wajhat-commerce--checkout #main :is(.ct-order-review, #order_review_heading) { margin-block-start: 1rem; }
+	.wajhat-commerce--checkout #main .wc-block-checkout__actions_row { flex-wrap: wrap; gap: .85rem; }
+}

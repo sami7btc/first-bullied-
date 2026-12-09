@@ -1,0 +1,65 @@
+.wajhat-commerce--account #main :is(.ct-acount-nav, .woocommerce-MyAccount-content, .woocommerce form.login, .woocommerce form.register, .woocommerce form.lost_reset_password) {
+	border: 1px solid var(--wajhat-border);
+	border-radius: .8rem;
+	background: var(--wajhat-commerce-card);
+	box-shadow: 0 5px 16px #35282b08;
+	min-width: 0;
+}
+.wajhat-commerce--account #main :is(.woocommerce-MyAccount-content, .woocommerce form.login, .woocommerce form.register, .woocommerce form.lost_reset_password) {
+	padding: var(--wajhat-commerce-pad);
+	overflow-wrap: anywhere;
+}
+.wajhat-commerce--account #main .woocommerce-MyAccount-navigation {
+	--account-nav-background-active-color: var(--wajhat-accent);
+	--account-nav-text-active-color: #fff;
+	--account-nav-divider-color: var(--wajhat-border);
+	--account-nav-text-initial-color: var(--wajhat-ink);
+}
+.wajhat-commerce--account #main .woocommerce-MyAccount-navigation ul {
+	list-style: none;
+	margin: 0;
+	padding: .4rem;
+}
+.wajhat-commerce--account #main .woocommerce-MyAccount-navigation li a {
+	display: flex;
+	align-items: center;
+	height: auto;
+	min-height: 44px;
+	padding: .55rem .8rem;
+	border: 0;
+	border-radius: .45rem;
+	font-weight: 700;
+}
+.wajhat-commerce--account #main .woocommerce-MyAccount-navigation :is(li.is-active, li:hover) a {
+	color: white;
+	background: var(--wajhat-accent);
+}
+.wajhat-account-shortcuts {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: .8rem;
+	margin-block-start: 1.25rem;
+}
+.wajhat-account-shortcuts a {
+	display: grid;
+	gap: .3rem;
+	padding: .95rem;
+	border: 1px solid var(--wajhat-border);
+	border-radius: .6rem;
+	background: var(--wajhat-paper);
+}
+.wajhat-account-shortcuts a:hover { border-color: var(--wajhat-rose); background: var(--wajhat-blush); }
+.wajhat-account-shortcuts a span { color: var(--wajhat-muted); }
+.wajhat-commerce--account #main .woocommerce-orders-table .woocommerce-button { margin: .2rem; }
+.wajhat-commerce--account #main .wajhat-delivery-card { background: var(--wajhat-paper); }
+.wajhat-commerce--account #main :is(.woocommerce-MyAccount-content, .woocommerce form) :is(input, select, textarea) { font-size: 1rem; }
+
+@media (max-width: 689px) {
+	.wajhat-commerce--account #main .woocommerce-MyAccount-navigation ul {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: .3rem;
+	}
+	.wajhat-commerce--account #main .woocommerce-MyAccount-navigation li a::before { margin-inline-end: .4rem; }
+	.wajhat-account-shortcuts { grid-template-columns: 1fr; }
+}

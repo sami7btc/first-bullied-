@@ -11,6 +11,14 @@ add_action( 'wp_enqueue_scripts', function () {
 		$styles[] = 'product';
 	}
 
+	$commerce = wajhat_commerce_page();
+	if ( $commerce ) {
+		$styles[] = 'commerce';
+		if ( 'account' === $commerce ) {
+			$styles[] = 'account';
+		}
+	}
+
 	if ( wp_script_is( 'wc-cart-fragments', 'registered' ) ) {
 		wp_enqueue_script( 'wc-cart-fragments' );
 	}
