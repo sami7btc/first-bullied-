@@ -1,0 +1,125 @@
+.wajhat-card-product #main .product-entry-wrapper { display: block; }
+.wajhat-card-product #main .product-entry-wrapper .entry-summary { width: 100%; max-width: none; margin-inline: 0; }
+.wajhat-studio {
+	--studio-accent: var(--wajhat-accent, #702f43);
+	--theme-button-background-initial-color: var(--studio-accent);
+	--theme-button-background-hover-color: var(--wajhat-accent-hover, #542132);
+	--studio-border: var(--wajhat-border, #e6d8d3);
+	--studio-paper: var(--wajhat-paper, #faf8f5);
+	--studio-ink: var(--wajhat-ink, #35282b);
+	width: 100%;
+	min-width: 0;
+	margin-block: 1.2rem;
+	color: var(--studio-ink);
+	background: #fff;
+	border: 1px solid var(--studio-border);
+	border-radius: .9rem;
+}
+.wajhat-studio [hidden] { display: none !important; }
+.wajhat-studio :is(a,button,input,select,textarea):focus-visible { outline: 2px solid var(--studio-accent); outline-offset: 2px; }
+.wajhat-studio__toolbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: .65rem;
+	padding: .8rem clamp(.8rem, 2vw, 1.4rem);
+	border-bottom: 1px solid var(--studio-border);
+}
+.wajhat-studio__toolbar h2 { margin: 0; font-size: clamp(1.1rem, 2.4vw, 1.45rem); }
+.wajhat-studio__history { display: flex; gap: .3rem; }
+.wajhat-studio :is(.wajhat-studio__history, .wajhat-studio__stage-footer, .wajhat-studio__draft, .wajhat-studio-review header) button {
+	padding: .35rem .6rem;
+	min-height: 38px;
+	border: 1px solid var(--studio-border);
+	border-radius: .45rem;
+	background: #fff;
+	color: var(--studio-accent);
+	font: inherit;
+	cursor: pointer;
+}
+.wajhat-studio button:disabled { opacity: .45; cursor: default; }
+.wajhat-studio__layout { display: grid; grid-template-columns: minmax(0,1fr); }
+.wajhat-studio.is-ready .wajhat-studio__layout { grid-template-columns: minmax(16rem, .86fr) minmax(0, 1.3fr); }
+.wajhat-studio__stage {
+	grid-column: 2;
+	grid-row: 1;
+	position: sticky;
+	top: .8rem;
+	padding: clamp(.75rem, 2.5vw, 1.6rem);
+	align-self: start;
+	min-width: 0;
+	display: grid;
+	justify-items: center;
+	gap: .6rem;
+	background: #eee5e1;
+	border-radius: 0 0 0 .85rem;
+}
+.admin-bar .wajhat-studio__stage { top: 3rem; }
+.wajhat-studio__art { position: relative; width: min(100%, 22rem); box-shadow: 0 9px 24px #35282b22; }
+.wajhat-studio canvas { width: 100%; height: auto; aspect-ratio: 5 / 7; display: block; background: #f6ecdf; }
+.wajhat-studio__hotspot {
+	position: absolute;
+	inset-inline: 9%;
+	height: 11%;
+	min-height: 0;
+	padding: 0;
+	border: 2px dashed transparent;
+	border-radius: .3rem;
+	background: transparent;
+	cursor: text;
+}
+.wajhat-studio__hotspot:hover, .wajhat-studio__hotspot:focus-visible { border-color: var(--studio-accent); background: #fff3; }
+.wajhat-studio__hotspot--title { top: 14%; }
+.wajhat-studio__hotspot--names { top: 29%; height: 15%; }
+.wajhat-studio__hotspot--message { top: 47%; height: 18%; }
+.wajhat-studio__hotspot--date { top: 68%; }
+.wajhat-studio__hotspot--venue { top: 82%; }
+.wajhat-studio__stage-footer, .wajhat-studio__draft { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem; width: 100%; font-size: .87rem; color: #6d575b; }
+.wajhat-studio__error { color: var(--studio-accent); margin: 0; }
+.wajhat-studio__panel { grid-column: 1; grid-row: 1; min-width: 0; padding: clamp(.8rem, 2vw, 1.35rem); }
+.wajhat-studio__tabs { display: flex; gap: .3rem; padding: .22rem; background: var(--studio-paper); border: 1px solid var(--studio-border); border-radius: .55rem; margin-block-end: .9rem; }
+.wajhat-studio__tabs button { flex: 1; min-height: 42px; padding: .25rem .5rem; border: 0; border-radius: .38rem; color: var(--studio-ink); background: transparent; font: inherit; cursor: pointer; }
+.wajhat-studio__tabs button[aria-selected="true"] { color: #fff; background: var(--studio-accent); font-weight: 700; }
+.wajhat-studio__fields > label { display: grid; gap: .25rem; margin: 0 0 .55rem; min-width: 0; }
+.wajhat-studio__fields > label > span { font-weight: 700; }
+.wajhat-studio__fields > label :is(input,textarea,select) { min-width: 0; width: 100%; border: 1px solid var(--studio-border); border-radius: .45rem; font-size: 1rem; background: var(--studio-paper); }
+.wajhat-studio__fields > label :is(input,select) { min-height: 42px; }
+.wajhat-studio__fields :is([type="date"], [type="time"]) { direction: ltr; text-align: end; }
+.wajhat-studio__draft { margin-block-start: .9rem; border-top: 1px solid var(--studio-border); padding-block-start: .6rem; }
+.wajhat-studio-review { width: min(calc(100% - 1.25rem), 34rem); max-height: 92dvh; padding: 1rem; border: 1px solid var(--studio-border); border-radius: .75rem; background: var(--studio-paper); color: var(--studio-ink); }
+.wajhat-studio-review::backdrop { background: #25191bb3; }
+.wajhat-studio-review header { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.wajhat-studio-review header h2 { margin: 0; font-size: 1.3rem; }
+.wajhat-studio-review__art { width: min(100%, 19rem); margin: .85rem auto; }
+.wajhat-studio .wajhat-studio-review button[data-studio-confirm] { display: block; min-height: 46px; width: 100%; background: var(--studio-accent); color: #fff; }
+.wajhat-studio-review [data-review-status]:empty { display: none; }
+@media (max-width: 767px) {
+	.wajhat-studio.is-ready .wajhat-studio__layout { grid-template-columns: minmax(0,1fr); }
+	.wajhat-studio :is(.wajhat-studio__stage, .wajhat-studio__panel) { grid-column: 1; grid-row: auto; }
+	.wajhat-studio__stage { position: static; border-radius: 0; }
+	.wajhat-studio__art { width: min(100%, 14.5rem); }
+	.wajhat-studio-review__art { width: min(100%, 16rem); }
+}
+
+.wajhat-studio .wajhat-studio__mini { display: none; }
+@media (max-width: 767px) {
+	.wajhat-studio .wajhat-studio__mini {
+		position: sticky;
+		top: .3rem;
+		z-index: 3;
+		display: flex;
+		align-items: center;
+		gap: .6rem;
+		margin: 0 0 .6rem;
+		padding: .3rem .6rem;
+		width: 100%;
+		border: 1px solid var(--studio-border);
+		border-radius: .45rem;
+		background: var(--studio-paper);
+		color: var(--studio-accent);
+		font: inherit;
+		cursor: pointer;
+	}
+	.wajhat-studio__mini canvas { width: 2.05rem; }
+}

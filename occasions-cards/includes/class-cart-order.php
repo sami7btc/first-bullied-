@@ -69,9 +69,18 @@ final class Cart_Order {
 
 	public static function display( $item_data, $cart_item ) {
 		$fields = $cart_item[ self::META ]['fields'] ?? [];
-		foreach ( Card_Fields::schema() as $key => $field ) {
+		$version = (int) ( $cart_item[ self::META ]['design_version'] ?? 1 );
+		foreach ( Card_Fields::schema( $version ) as $key => $field ) {
 			if ( isset( $fields[ $key ] ) && '' !== $fields[ $key ] ) {
 				$item_data[] = [ 'key' => $field['label'], 'value' => $fields[ $key ] ];
+			}
+		}
+		if ( 2 === $version ) {
+			foreach ( Design::choices() as $key => $choice ) {
+				$value = $choice['options'][ $fields[ $key ] ?? '' ] ?? '';
+				if ( $value ) {
+					$item_data[] = [ 'key' => $choice['label'], 'value' => $value ];
+				}
 			}
 		}
 		return $item_data;

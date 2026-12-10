@@ -1,0 +1,236 @@
+(() => {
+	for (const studio of document.querySelectorAll('[data-wajhat-studio]')) {
+		const form = studio.closest('form');
+		if (!form) continue;
+
+		const fieldPrefix = 'wajhat_card[';
+		const controls = [...studio.querySelectorAll('[name^="wajhat_card["]')];
+		const fieldKey = (control) => control.name.slice(fieldPrefix.length, -1);
+		const gather = () => Object.fromEntries(
+			controls.filter((control) => control.type !== 'radio' || control.checked)
+				.map((control) => [fieldKey(control), control.value])
+		);
+		const defaults = gather();
+		const draft = window.wajhatStudioDraft;
+		const key = studio.dataset.draft;
+		const stage = studio.querySelector('[data-studio-canvas]');
+		const thumbnail = studio.querySelector('[data-studio-thumbnail]');
+		const renderError = studio.querySelector('[data-studio-render-error]');
+		const draftStatus = studio.querySelector('[data-studio-draft-status]');
+		const undo = studio.querySelector('[data-studio-undo]');
+		const redo = studio.querySelector('[data-studio-redo]');
+		const tabs = [...studio.querySelectorAll('[data-studio-tab]')];
+		const panels = [...studio.querySelectorAll('[data-studio-panel]')];
+		const dialog = studio.querySelector('[data-studio-review]');
+		const review = dialog.querySelector('[data-review-canvas]');
+		const reviewStatus = dialog.querySelector('[data-review-status]');
+		const confirm = dialog.querySelector('[data-studio-confirm]');
+		const close = dialog.querySelector('[data-studio-close]');
+		const enlarge = studio.querySelectorAll('[data-studio-enlarge]');
+		const submit = form.querySelector('.single_add_to_cart_button');
+		let history = [];
+		let position = 0;
+		let revision = 0;
+		let frame = 0;
+		let recordDelay;
+		let reviewRequest = 0;
+		let approved = false;
+
+		function apply(values) {
+			for (const control of controls) {
+				const name = fieldKey(control);
+				const value = values[name];
+				if (control.type === 'radio') {
+					const selected = controls.some((option) => option.type === 'radio' && option.name === control.name && option.value === value);
+					control.checked = control.value === (selected ? value : defaults[name]);
+				} else {
+					const limit = control.maxLength > 0 ? control.maxLength : 12;
+					control.value = typeof value === 'string' && value.length <= limit ? value : defaults[name];
+				}
+			}
+		}
+
+		function updateHistoryButtons() {
+			undo.disabled = position === 0;
+			redo.disabled = position === history.length - 1;
+		}
+
+		function record() {
+			clearTimeout(recordDelay);
+			const current = JSON.stringify(gather());
+			if (history[position] !== current) {
+				history.splice(position + 1, history.length, current);
+				history = history.slice(-40);
+				position = history.length - 1;
+			}
+			updateHistoryButtons();
+		}
+
+		function artworkLabel(values) {
+			return ['معاينة الدعوة', values.names, values.date, values.time, values.venue].filter(Boolean).join('، ');
+		}
+
+		function render() {
+			const generation = ++revision;
+			cancelAnimationFrame(frame);
+			frame = requestAnimationFrame(async () => {
+				const values = gather();
+				try {
+					const artwork = await window.wajhatRenderWeddingNoorV2(values, { preview: true });
+					if (generation !== revision) return;
+					stage.getContext('2d').drawImage(artwork, 0, 0);
+					thumbnail.getContext('2d').drawImage(artwork, 0, 0, thumbnail.width, thumbnail.height);
+					stage.setAttribute('aria-label', artworkLabel(values));
+					renderError.hidden = true;
+				} catch {
+					if (generation === revision) renderError.hidden = false;
+				}
+			});
+		}
+
+		function store() {
+			const values = gather();
+			const changed = JSON.stringify(values) !== JSON.stringify(defaults);
+			const saved = changed ? draft.save(key, values) : draft.clear(key);
+			const text = !saved ? 'التخزين على هذا الجهاز غير متاح.' : changed ? 'المسودة محفوظة على هذا الجهاز.' : 'تُحفظ المسودة على جهازك.';
+			if (draftStatus.textContent !== text) draftStatus.textContent = text;
+		}
+
+		function openTab(name, focus = false) {
+			for (const tab of tabs) {
+				const selected = tab.dataset.studioTab === name;
+				tab.setAttribute('aria-selected', String(selected));
+				tab.tabIndex = selected ? 0 : -1;
+				if (selected && focus) tab.focus();
+			}
+			for (const panel of panels) panel.hidden = panel.dataset.studioPanel !== name;
+		}
+
+		async function openReview(purchasing) {
+			const current = ++reviewRequest;
+			const values = gather();
+			dialog.querySelector('[data-review-title]').textContent = purchasing ? 'راجع دعوتك قبل الإضافة' : 'معاينة الدعوة';
+			confirm.hidden = !purchasing;
+			confirm.disabled = true;
+			review.hidden = true;
+			reviewStatus.textContent = 'جاري تجهيز المعاينة…';
+			if (!dialog.open) dialog.showModal();
+			try {
+				const artwork = await window.wajhatRenderWeddingNoorV2(values, { preview: true });
+				if (!dialog.open || current !== reviewRequest) return;
+				review.getContext('2d').drawImage(artwork, 0, 0);
+				review.setAttribute('aria-label', artworkLabel(values));
+				review.hidden = false;
+				reviewStatus.textContent = '';
+				confirm.disabled = false;
+			} catch {
+				if (dialog.open && current === reviewRequest) reviewStatus.textContent = 'تعذّر تحميل المعاينة. ارجع وحاول مرة ثانية.';
+			}
+		}
+
+		apply(draft.load(key));
+		history = [JSON.stringify(gather())];
+		studio.classList.add('is-ready');
+		for (const element of studio.querySelectorAll('[data-studio-enhanced]')) element.hidden = false;
+		for (const panel of panels) {
+			panel.setAttribute('role', 'tabpanel');
+			panel.setAttribute('aria-labelledby', tabs.find((tab) => tab.dataset.studioTab === panel.dataset.studioPanel).id);
+		}
+		openTab('details');
+		store();
+		render();
+		updateHistoryButtons();
+
+		for (const tab of tabs) {
+			tab.addEventListener('click', () => openTab(tab.dataset.studioTab));
+			tab.addEventListener('keydown', (event) => {
+				if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
+				event.preventDefault();
+				const next = event.key === 'Home' ? tabs[0] : event.key === 'End' ? tabs.at(-1) : tabs.find((choice) => choice !== tab);
+				openTab(next.dataset.studioTab, true);
+			});
+		}
+		for (const button of studio.querySelectorAll('[data-focus-field]')) {
+			button.addEventListener('click', () => {
+				openTab('details');
+				studio.querySelector('[data-card-field="' + button.dataset.focusField + '"]').focus();
+			});
+		}
+		studio.addEventListener('input', (event) => {
+			if (!controls.includes(event.target)) return;
+			clearTimeout(recordDelay);
+			recordDelay = setTimeout(record, 380);
+			undo.disabled = JSON.stringify(gather()) === history[0];
+			render();
+			store();
+		});
+		studio.addEventListener('change', (event) => {
+			if (controls.includes(event.target)) record();
+		});
+		for (const [button, step] of [[undo, -1], [redo, 1]]) {
+			button.addEventListener('click', () => {
+				record();
+				position = Math.min(history.length - 1, Math.max(0, position + step));
+				apply(JSON.parse(history[position]));
+				updateHistoryButtons();
+				store();
+				render();
+			});
+		}
+		studio.querySelector('[data-studio-wording]').addEventListener('change', (event) => {
+			if (!event.target.value) return;
+			record();
+			const message = studio.querySelector('[data-card-field="message"]');
+			message.value = event.target.value;
+			message.dispatchEvent(new Event('input', { bubbles: true }));
+			event.target.value = '';
+			record();
+		});
+		studio.querySelector('[data-studio-reset]').addEventListener('click', () => {
+			record();
+			apply(defaults);
+			record();
+			store();
+			render();
+			openTab('details');
+		});
+		form.addEventListener('invalid', (event) => {
+			if (studio.contains(event.target)) openTab('details');
+		}, true);
+
+		const viewport = window.visualViewport;
+		if (viewport) {
+			const adjustPurchaseBar = () => {
+				const active = document.activeElement;
+				const typing = active && active.matches('input:not([type="radio"]), textarea') && studio.contains(active);
+				form.classList.toggle('wajhat-keyboard-open', typing && window.innerHeight - viewport.height > 140);
+			};
+			viewport.addEventListener('resize', adjustPurchaseBar);
+			studio.addEventListener('focusin', adjustPurchaseBar);
+			studio.addEventListener('focusout', () => requestAnimationFrame(adjustPurchaseBar));
+		}
+
+		if (typeof dialog.showModal === 'function') {
+			if (submit) submit.textContent = 'راجع الدعوة وأضفها للسلة';
+			for (const button of enlarge) button.addEventListener('click', () => openReview(false));
+			close.addEventListener('click', () => dialog.close());
+			dialog.addEventListener('click', (event) => {
+				if (event.target === dialog) dialog.close();
+			});
+			confirm.addEventListener('click', () => {
+				approved = true;
+				dialog.close();
+				form.requestSubmit(submit);
+				approved = false;
+			});
+			form.addEventListener('submit', (event) => {
+				if (approved || !submit || (event.submitter && event.submitter !== submit)) return;
+				event.preventDefault();
+				record();
+				openReview(true);
+			});
+		} else {
+			for (const button of enlarge) button.hidden = true;
+		}
+	}
+})();

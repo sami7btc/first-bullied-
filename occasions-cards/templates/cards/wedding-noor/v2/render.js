@@ -1,0 +1,135 @@
+(() => {
+	const width = 1200;
+	const height = 1680;
+	const palettes = {
+		ivory: { paper: '#f6ecdf', ink: '#392925', line: '#996b53' },
+		rose: { paper: '#f4dfe2', ink: '#512636', line: '#945766' },
+		olive: { paper: '#e8eadf', ink: '#313d32', line: '#6d7b5c' }
+	};
+	const fonts = { naskh: '"Wajhat Naskh v1"', tajawal: '"Wajhat Tajawal"' };
+	const sizes = { normal: 1, large: 1.14 };
+	const requestedFonts = new Map();
+
+	function wrap(ctx, value, maxWidth, maxLines) {
+		const paragraphs = value.split('\n').map((line) => line.trim()).filter(Boolean);
+		if (paragraphs.length > maxLines) paragraphs.push(paragraphs.splice(maxLines - 1).join(' '));
+
+		return paragraphs.flatMap((paragraph) => {
+			const lines = [];
+			let line = '';
+			for (const word of paragraph.split(/\s+/)) {
+				const combined = line ? line + ' ' + word : word;
+				if (ctx.measureText(combined).width <= maxWidth) {
+					line = combined;
+					continue;
+				}
+				if (line) lines.push(line);
+				line = '';
+				for (const character of word) {
+					if (line && ctx.measureText(line + character).width > maxWidth) {
+						lines.push(line);
+						line = '';
+					}
+					line += character;
+				}
+			}
+			return [...lines, line];
+		});
+	}
+
+	function drawText(ctx, family, value, y, targetSize, maxWidth, maxLines, maxHeight) {
+		let size = targetSize;
+		let lines = [];
+		let spacing;
+		for (; size >= 14; size -= 2) {
+			ctx.font = size + 'px ' + family;
+			lines = wrap(ctx, value, maxWidth, maxLines);
+			spacing = size * 1.33;
+			if (lines.length <= maxLines && lines.length * spacing <= maxHeight) break;
+		}
+		if (size < 14) throw new Error('Card copy exceeds the layout.');
+		lines.forEach((line, index) => {
+			ctx.fillText(line, width / 2, y + (index - (lines.length - 1) / 2) * spacing);
+		});
+	}
+
+	function dateLine(date, time) {
+		if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return 'تاريخ المناسبة';
+		const event = new Date(date + 'T' + (/^\d{2}:\d{2}$/.test(time) ? time : '12:00') + ':00Z');
+		if (!Number.isFinite(event.getTime())) return 'تاريخ المناسبة';
+		const day = new Intl.DateTimeFormat('ar-SA-u-ca-gregory', {
+			day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
+		}).format(event);
+		return time ? day + '  ·  ' + new Intl.DateTimeFormat('ar-SA', {
+			hour: 'numeric', minute: '2-digit', timeZone: 'UTC'
+		}).format(event) : day;
+	}
+
+	function ornaments(ctx) {
+		ctx.lineWidth = 4;
+		ctx.strokeRect(50, 50, width - 100, height - 100);
+		ctx.lineWidth = 2;
+		ctx.strokeRect(66, 66, width - 132, height - 132);
+		for (const edge of [128, height - 128]) {
+			ctx.save();
+			ctx.translate(width / 2, edge);
+			ctx.beginPath();
+			ctx.moveTo(-128, 0);
+			ctx.lineTo(-24, 0);
+			ctx.moveTo(24, 0);
+			ctx.lineTo(128, 0);
+			ctx.moveTo(0, -14);
+			ctx.lineTo(14, 0);
+			ctx.lineTo(0, 14);
+			ctx.lineTo(-14, 0);
+			ctx.closePath();
+			ctx.stroke();
+			ctx.restore();
+		}
+	}
+
+	window.wajhatRenderWeddingNoorV2 = async (fields, { preview = false } = {}) => {
+		const palette = palettes[fields.palette] || palettes.ivory;
+		const family = fonts[fields.font] || fonts.naskh;
+		const scale = sizes[fields.text_size] || sizes.normal;
+		const fontKey = '60px ' + family;
+		if (!requestedFonts.has(fontKey)) {
+			const request = document.fonts.load(fontKey, 'دعوة زفاف').then((faces) => {
+				if (!faces.length) throw new Error('Card font could not be loaded.');
+			}).catch((error) => {
+				requestedFonts.delete(fontKey);
+				throw error;
+			});
+			requestedFonts.set(fontKey, request);
+		}
+		await requestedFonts.get(fontKey);
+
+		const canvas = document.createElement('canvas');
+		canvas.width = preview ? width / 2 : width;
+		canvas.height = preview ? height / 2 : height;
+		const ctx = canvas.getContext('2d');
+		ctx.scale(canvas.width / width, canvas.height / height);
+		ctx.fillStyle = palette.paper;
+		ctx.fillRect(0, 0, width, height);
+		ctx.strokeStyle = palette.line;
+		ornaments(ctx);
+		ctx.fillStyle = palette.ink;
+		ctx.textAlign = 'center';
+		ctx.textBaseline = 'middle';
+		ctx.direction = 'rtl';
+		drawText(ctx, family, fields.title || 'دعوة زفاف', 300, 68 * scale, 920, 2, 185);
+		drawText(ctx, family, fields.names || 'لينا وراشد', 610, 122 * scale, 950, 2, 280);
+		drawText(ctx, family, fields.message || 'بحضوركم تكتمل فرحتنا', 946, 63 * scale, 920, 4, 285);
+		drawText(ctx, family, dateLine(fields.date || '', fields.time || ''), 1222, 60 * scale, 920, 2, 165);
+		drawText(ctx, family, fields.venue || 'مكان المناسبة', 1435, 60 * scale, 920, 2, 170);
+		if (preview) {
+			ctx.save();
+			ctx.textAlign = 'left';
+			ctx.fillStyle = palette.ink;
+			ctx.font = '30px ' + family;
+			ctx.fillText('معاينة', 96, 108);
+			ctx.restore();
+		}
+		return canvas;
+	};
+})();

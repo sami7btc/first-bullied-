@@ -29,13 +29,11 @@ final class Delivery {
 			return null;
 		}
 		$card = $item->get_meta( Cart_Order::META );
-		if ( ! is_array( $card )
-			|| Design::ID !== ( $card['design'] ?? '' )
-			|| Design::VERSION !== (int) ( $card['design_version'] ?? 0 )
-			|| ! is_array( $card['fields'] ?? null ) ) {
+		$version = Design::order_item_version( $item );
+		if ( ! $version || ! is_array( $card['fields'] ?? null ) ) {
 			return null;
 		}
-		$fields = Card_Fields::validate( $card['fields'] );
+		$fields = Card_Fields::validate( $card['fields'], $version );
 		return is_wp_error( $fields ) ? null : $fields;
 	}
 
@@ -70,10 +68,11 @@ final class Delivery {
 		$asset = static function ( $path ) {
 			return plugins_url( $path, WAJHAT_CARDS_FILE );
 		};
+		Design::enqueue_v2();
 		wp_enqueue_style( 'wajhat-delivery', $asset( 'assets/delivery.css' ), [], WAJHAT_CARDS_VERSION );
 		wp_enqueue_script( 'wajhat-card-render', $asset( 'templates/cards/wedding-noor/v1/render.js' ), [], WAJHAT_CARDS_VERSION, true );
 		wp_enqueue_script( 'wajhat-jspdf', $asset( 'vendor/jspdf/jspdf.umd.min.js' ), [], WAJHAT_CARDS_PDF_VERSION, true );
-		wp_enqueue_script( 'wajhat-card-download', $asset( 'assets/downloads.js' ), [ 'wajhat-card-render', 'wajhat-jspdf' ], WAJHAT_CARDS_VERSION, true );
+		wp_enqueue_script( 'wajhat-card-download', $asset( 'assets/downloads.js' ), [ 'wajhat-card-render', 'wajhat-card-render-v2', 'wajhat-jspdf' ], WAJHAT_CARDS_VERSION, true );
 		wp_enqueue_script( 'wajhat-card-share', $asset( 'assets/invitation-links.js' ), [], WAJHAT_CARDS_VERSION, true );
 	}
 

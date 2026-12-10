@@ -5,13 +5,39 @@ defined( 'ABSPATH' ) || exit;
 
 final class Design {
 	public const ID = 'wedding-noor';
-	public const VERSION = 1;
+	public const VERSION = 2;
 	public const PRODUCT_META = '_wajhat_card_design';
 
 	public static function matches( $product ) {
 		return $product instanceof \WC_Product
 			&& $product->is_type( 'simple' )
 			&& self::ID === $product->get_meta( self::PRODUCT_META );
+	}
+
+	public static function choices() {
+		return [
+			'palette'   => [ 'label' => 'لون البطاقة', 'options' => [ 'ivory' => 'عاجي', 'rose' => 'وردي ترابي', 'olive' => 'زيتوني' ] ],
+			'font'      => [ 'label' => 'الخط', 'options' => [ 'naskh' => 'نسخ', 'tajawal' => 'تجوال' ] ],
+			'text_size' => [ 'label' => 'حجم الكتابة', 'options' => [ 'normal' => 'عادي', 'large' => 'أكبر' ] ],
+		];
+	}
+
+	public static function order_item_version( $item ) {
+		$card = $item->get_meta( Cart_Order::META );
+		if ( ! is_array( $card ) || self::ID !== ( $card['design'] ?? '' ) ) {
+			return 0;
+		}
+		$version = (int) ( $card['design_version'] ?? 0 );
+		return in_array( $version, [ 1, self::VERSION ], true ) ? $version : 0;
+	}
+
+	public static function asset_url( $path ) {
+		return add_query_arg( 'ver', WAJHAT_CARDS_VERSION, plugins_url( $path, WAJHAT_CARDS_FILE ) );
+	}
+
+	public static function enqueue_v2() {
+		wp_enqueue_style( 'wajhat-card-fonts', plugins_url( 'assets/card-fonts.css', WAJHAT_CARDS_FILE ), [], WAJHAT_CARDS_VERSION );
+		wp_enqueue_script( 'wajhat-card-render-v2', plugins_url( 'templates/cards/wedding-noor/v2/render.js', WAJHAT_CARDS_FILE ), [], WAJHAT_CARDS_VERSION, true );
 	}
 
 	public static function preview() {

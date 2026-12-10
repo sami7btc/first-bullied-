@@ -1,29 +1,74 @@
 <?php
+use Wajhat\Cards\Card_Fields;
 use Wajhat\Cards\Design;
 
 defined( 'ABSPATH' ) || exit;
+$version = Design::VERSION;
+$prefix = wp_unique_id( 'wajhat-studio-' );
+$example_fields = Card_Fields::schema( $version );
 ?>
-<div class="wajhat-customizer" dir="rtl" data-wajhat-customizer data-draft="<?php echo esc_attr( $product->get_id() . '-' . Design::ID . '-' . Design::VERSION ); ?>">
-	<div class="wajhat-preview-panel">
-		<?php Design::preview(); ?>
-		<button class="wajhat-preview-open" type="button" data-preview-open hidden>تكبير المعاينة</button>
-	</div>
-	<div class="wajhat-editor">
-		<div class="wajhat-preview-strip" data-preview-strip hidden>
-			<span data-card-preview="names"><?php echo esc_html( \Wajhat\Cards\Card_Fields::schema()['names']['example'] ); ?></span>
-			<button type="button" data-preview-open>عرض المعاينة</button>
+<section class="wajhat-studio" dir="rtl" data-wajhat-studio data-draft="<?php echo esc_attr( $product->get_id() . '-' . Design::ID ); ?>" aria-labelledby="<?php echo esc_attr( $prefix ); ?>-heading">
+	<header class="wajhat-studio__toolbar">
+		<h2 id="<?php echo esc_attr( $prefix ); ?>-heading">محرّر الدعوة</h2>
+		<div class="wajhat-studio__history" data-studio-enhanced hidden>
+			<button type="button" data-studio-undo disabled>تراجع</button>
+			<button type="button" data-studio-redo disabled>إعادة</button>
 		</div>
-		<fieldset class="wajhat-card-fields">
-			<legend>خصّص بطاقتك</legend>
-			<p class="wajhat-card-fields__note">بطاقة رقمية بصيغتي PNG وPDF.</p>
+	</header>
+	<div class="wajhat-studio__layout">
+		<div class="wajhat-studio__stage" data-studio-enhanced hidden>
+			<div class="wajhat-studio__art">
+				<canvas data-studio-canvas width="600" height="840" aria-label="معاينة الدعوة"></canvas>
+				<?php foreach ( [ 'title', 'names', 'message', 'date', 'venue' ] as $key ) : ?>
+					<button class="wajhat-studio__hotspot wajhat-studio__hotspot--<?php echo esc_attr( $key ); ?>" type="button" data-focus-field="<?php echo esc_attr( $key ); ?>" aria-label="<?php echo esc_attr( 'تعديل ' . $example_fields[ $key ]['label'] ); ?>"></button>
+				<?php endforeach; ?>
+			</div>
+			<div class="wajhat-studio__stage-footer">
+				<span>اضغط على النص لتعدّله</span>
+				<button type="button" data-studio-enlarge>معاينة مكبّرة</button>
+			</div>
+			<p class="wajhat-studio__error" data-studio-render-error role="status" hidden>تعذّر تحميل المعاينة. حدّث الصفحة وحاول مرة ثانية.</p>
+		</div>
+		<div class="wajhat-studio__panel">
+			<button class="wajhat-studio__mini" type="button" data-studio-enlarge data-studio-enhanced hidden>
+				<canvas data-studio-thumbnail width="65" height="91" aria-hidden="true"></canvas>
+				<span>عرض المعاينة</span>
+			</button>
 			<?php wp_nonce_field( 'wajhat_card_' . $product->get_id(), 'wajhat_nonce' ); ?>
-			<?php $demo = false; require __DIR__ . '/card-fields.php'; ?>
-			<small>تُحفظ المسودة على جهازك.</small>
-			<button class="wajhat-clear-draft" type="button" data-clear-draft hidden>مسح المسودة</button>
-		</fieldset>
+			<div class="wajhat-studio__tabs" role="tablist" aria-label="أدوات التخصيص" data-studio-enhanced hidden>
+				<button type="button" role="tab" aria-selected="true" aria-controls="<?php echo esc_attr( $prefix ); ?>-details" id="<?php echo esc_attr( $prefix ); ?>-details-tab" data-studio-tab="details">تفاصيل الدعوة</button>
+				<button type="button" role="tab" aria-selected="false" aria-controls="<?php echo esc_attr( $prefix ); ?>-style" id="<?php echo esc_attr( $prefix ); ?>-style-tab" data-studio-tab="style" tabindex="-1">المظهر</button>
+			</div>
+			<div class="wajhat-studio__fields" id="<?php echo esc_attr( $prefix ); ?>-details" data-studio-panel="details">
+				<?php $demo = false; require __DIR__ . '/card-fields.php'; ?>
+				<label class="wajhat-studio__wording" data-studio-enhanced hidden>
+					<span>عبارات جاهزة</span>
+					<select data-studio-wording>
+						<option value="">اختر عبارة للدعوة</option>
+						<option>بحضوركم تكتمل فرحتنا</option>
+						<option>يسرّنا حضوركم ومشاركتكم فرحتنا</option>
+						<option>بكل الحب ندعوكم لمشاركتنا أجمل لحظاتنا</option>
+					</select>
+				</label>
+			</div>
+			<div class="wajhat-studio__fields" id="<?php echo esc_attr( $prefix ); ?>-style" data-studio-panel="style">
+				<?php require __DIR__ . '/editor-controls.php'; ?>
+			</div>
+			<div class="wajhat-studio__draft" data-studio-enhanced hidden>
+				<span data-studio-draft-status role="status">تُحفظ المسودة على جهازك.</span>
+				<button type="button" data-studio-reset>مسح المسودة</button>
+			</div>
+		</div>
 	</div>
-	<dialog class="wajhat-preview-dialog" data-preview-dialog aria-label="معاينة البطاقة">
-		<button type="button" data-preview-close autofocus>إغلاق المعاينة</button>
-		<div data-preview-large></div>
+	<dialog class="wajhat-studio-review" data-studio-review aria-labelledby="<?php echo esc_attr( $prefix ); ?>-review">
+		<header>
+			<h2 id="<?php echo esc_attr( $prefix ); ?>-review" data-review-title>راجع دعوتك</h2>
+			<button type="button" data-studio-close autofocus>رجوع للتعديل</button>
+		</header>
+		<div class="wajhat-studio-review__art">
+			<canvas data-review-canvas width="600" height="840" aria-label="معاينة الدعوة"></canvas>
+		</div>
+		<p role="status" data-review-status></p>
+		<button class="button wajhat-studio-review__add" data-studio-confirm type="button">أضف البطاقة إلى السلة</button>
 	</dialog>
-</div>
+</section>

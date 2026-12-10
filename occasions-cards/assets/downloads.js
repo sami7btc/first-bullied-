@@ -26,7 +26,8 @@
 				for (const action of buttons) action.disabled = true;
 				status.textContent = 'جاري تجهيز البطاقة…';
 				try {
-					const canvas = await window.wajhatRenderWeddingNoorV1(fields);
+					const renderer = card.dataset.designVersion === '2' ? window.wajhatRenderWeddingNoorV2 : window.wajhatRenderWeddingNoorV1;
+					const canvas = await renderer(fields);
 					const fileName = 'wajhat-card-' + card.dataset.item;
 					if ('pdf' === button.dataset.download) {
 						const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: [100, 140], compress: true });

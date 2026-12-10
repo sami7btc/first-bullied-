@@ -1,5 +1,6 @@
 <?php
 use Wajhat\Cards\Card_Revisions;
+use Wajhat\Cards\Design;
 
 defined( 'ABSPATH' ) || exit;
 $order_id = $order->get_id();
@@ -12,9 +13,10 @@ $order_id = $order->get_id();
 			$record = Card_Revisions::get( $item_id, $order_id );
 			$fields = Card_Revisions::latest( $original, $record );
 			$item = $order->get_item( $item_id );
+			$version = Design::order_item_version( $item );
 			$product = $item->get_product();
 			?>
-			<article id="wajhat-card-<?php echo esc_attr( $item_id ); ?>" class="wajhat-delivery-card" data-wajhat-delivery="<?php echo esc_attr( wp_json_encode( $fields ) ); ?>" data-item="<?php echo esc_attr( $item_id ); ?>">
+			<article id="wajhat-card-<?php echo esc_attr( $item_id ); ?>" class="wajhat-delivery-card" data-wajhat-delivery="<?php echo esc_attr( wp_json_encode( $fields ) ); ?>" data-item="<?php echo esc_attr( $item_id ); ?>" data-design-version="<?php echo esc_attr( $version ); ?>">
 				<?php if ( $product && $product->get_image_id() ) : ?>
 					<div class="wajhat-delivery-card__image"><?php echo wp_kses_post( $product->get_image( 'woocommerce_thumbnail', [ 'alt' => '' ] ) ); ?></div>
 				<?php endif; ?>
@@ -23,6 +25,7 @@ $order_id = $order->get_id();
 					<dl class="wajhat-delivery-card__details">
 						<div><dt>الأسماء</dt><dd><?php echo esc_html( $fields['names'] ); ?></dd></div>
 						<div><dt>التاريخ</dt><dd><time datetime="<?php echo esc_attr( $fields['date'] ); ?>"><?php echo esc_html( $fields['date'] ); ?></time></dd></div>
+						<?php if ( ! empty( $fields['time'] ) ) : ?><div><dt>الوقت</dt><dd><time datetime="<?php echo esc_attr( $fields['time'] ); ?>"><?php echo esc_html( $fields['time'] ); ?></time></dd></div><?php endif; ?>
 						<div><dt>المكان</dt><dd><?php echo esc_html( $fields['venue'] ); ?></dd></div>
 					</dl>
 					<?php if ( '' !== $fields['message'] ) : ?>

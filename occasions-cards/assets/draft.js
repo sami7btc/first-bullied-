@@ -1,39 +1,33 @@
 (() => {
-	for (const editor of document.querySelectorAll('[data-wajhat-customizer]')) {
-		const key = 'wajhat-card:' + editor.dataset.draft;
-		const fields = Array.from(editor.querySelectorAll('[data-card-field]'));
-		const clear = editor.querySelector('[data-clear-draft]');
-
-		try {
-			const draft = JSON.parse(localStorage.getItem(key)) || {};
-			for (const field of fields) {
-				const value = draft[field.dataset.cardField];
-				if (typeof value === 'string' && value.length <= (field.maxLength > 0 ? field.maxLength : 10)) {
-					field.value = value;
-					field.dispatchEvent(new Event('input'));
-				}
-			}
-		} catch {
-			// Customization remains available if local storage is disabled.
-		}
-
-		const save = () => {
-			const draft = Object.fromEntries(fields.map((field) => [field.dataset.cardField, field.value]));
-			clear.hidden = fields.every((field) => field.value === '');
+	const stateKey = (design) => 'wajhat-card:' + design + '-2';
+	const legacyKey = (design) => 'wajhat-card:' + design + '-1';
+	window.wajhatStudioDraft = {
+		load(design) {
 			try {
-				if (clear.hidden) localStorage.removeItem(key);
-				else localStorage.setItem(key, JSON.stringify(draft));
+				const value = localStorage.getItem(stateKey(design)) ?? localStorage.getItem(legacyKey(design));
+				const parsed = value ? JSON.parse(value) : null;
+				return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
 			} catch {
-				// Browsers can restrict local storage.
+				return {};
 			}
-		};
-		editor.addEventListener('input', save);
-		clear.addEventListener('click', () => {
-			for (const field of fields) {
-				field.value = '';
-				field.dispatchEvent(new Event('input'));
+		},
+		save(design, draft) {
+			try {
+				localStorage.setItem(stateKey(design), JSON.stringify(draft));
+				localStorage.removeItem(legacyKey(design));
+				return true;
+			} catch {
+				return false;
 			}
-		});
-		clear.hidden = fields.every((field) => field.value === '');
-	}
+		},
+		clear(design) {
+			try {
+				localStorage.removeItem(stateKey(design));
+				localStorage.removeItem(legacyKey(design));
+				return true;
+			} catch {
+				return false;
+			}
+		}
+	};
 })();

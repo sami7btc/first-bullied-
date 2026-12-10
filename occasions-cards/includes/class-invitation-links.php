@@ -47,7 +47,7 @@ final class Invitation_Links {
 					$result = Card_Revisions::change_link( $item_id, $order_id, 'enable' === $intent );
 					break;
 				case 'edit':
-					$fields = Card_Fields::from_request();
+					$fields = Card_Fields::from_request( Design::order_item_version( $item ) );
 					$result = is_wp_error( $fields )
 						? 'invalid'
 						: Card_Revisions::revise( $item_id, $order_id, self::request_number( 'revision' ), $original, $fields );
@@ -70,6 +70,7 @@ final class Invitation_Links {
 		}
 		$token = $_GET['wajhat_invite'];
 		$fields = null;
+		$version = 0;
 		if ( in_array( $_SERVER['REQUEST_METHOD'] ?? '', [ 'GET', 'HEAD' ], true )
 			&& is_string( $token ) && preg_match( '/\A[a-f0-9]{64}\z/', $token ) ) {
 			$record = Card_Revisions::by_token( $token );
@@ -78,6 +79,7 @@ final class Invitation_Links {
 				$item = $order->get_item( (int) $record->item_id );
 				$original = Delivery::original_fields( $item, $order->get_id() );
 				if ( $original ) {
+					$version = Design::order_item_version( $item );
 					$fields = Card_Revisions::latest( $original, $record );
 				}
 			}

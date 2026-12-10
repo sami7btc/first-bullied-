@@ -26,7 +26,10 @@ final class Customizer {
 	public static function assets() {
 		if ( self::on_card_product() ) {
 			self::enqueue_editor();
-			wp_enqueue_script( 'wajhat-cards-draft', plugins_url( 'assets/draft.js', WAJHAT_CARDS_FILE ), [ 'wajhat-cards-preview' ], WAJHAT_CARDS_VERSION, true );
+			Design::enqueue_v2();
+			wp_enqueue_style( 'wajhat-studio', plugins_url( 'assets/editor.css', WAJHAT_CARDS_FILE ), [ 'wajhat-cards', 'wajhat-card-fonts' ], WAJHAT_CARDS_VERSION );
+			wp_enqueue_script( 'wajhat-cards-draft', plugins_url( 'assets/draft.js', WAJHAT_CARDS_FILE ), [], WAJHAT_CARDS_VERSION, true );
+			wp_enqueue_script( 'wajhat-studio', plugins_url( 'assets/editor.js', WAJHAT_CARDS_FILE ), [ 'wajhat-card-render-v2', 'wajhat-cards-draft' ], WAJHAT_CARDS_VERSION, true );
 		} elseif ( is_front_page() ) {
 			self::enqueue_editor();
 		}

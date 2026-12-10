@@ -55,6 +55,9 @@ $result = $_GET['wajhat_result'] ?? null;
 				$demo = false;
 				$values = $fields;
 				require __DIR__ . '/card-fields.php';
+				if ( 2 === $version ) {
+					require __DIR__ . '/editor-controls.php';
+				}
 				?>
 				<button class="button" type="submit" name="wajhat_intent" value="edit">حفظ التعديل</button>
 			</form>
