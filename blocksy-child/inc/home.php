@@ -14,3 +14,25 @@ function wajhat_catalog_route_fields( $url ) {
 		}
 	}
 }
+
+function wajhat_home_occasions() {
+	$original = [
+		'wedding'    => 'دعوات الزواج',
+		'graduation' => 'بطاقات التخرج',
+		'newborn'    => 'بشارات المواليد',
+		'eid'        => 'بطاقات الأعياد',
+	];
+	$groups = [];
+	foreach ( $original as $slug => $label ) {
+		$term = taxonomy_exists( 'product_cat' ) ? get_term_by( 'slug', $slug, 'product_cat' ) : false;
+		$url = $term ? get_term_link( $term ) : '';
+		$groups[ $slug ] = [ 'term' => $term, 'label' => $label, 'url' => is_wp_error( $url ) ? '' : $url ];
+	}
+	foreach ( wajhat_occasion_links() as $occasion ) {
+		$slug = $occasion['term']->slug;
+		if ( ! isset( $groups[ $slug ] ) ) {
+			$groups[ $slug ] = $occasion;
+		}
+	}
+	return $groups;
+}

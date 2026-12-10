@@ -23,7 +23,7 @@
 				<?php foreach ( $terms as $term ) : ?>
 					<label>
 						<input type="checkbox" name="wajhat_<?php echo esc_attr( $facet['key'] ); ?>[]" value="<?php echo esc_attr( $term->slug ); ?>" <?php checked( in_array( $term->slug, $selected, true ) ); ?>>
-						<span><?php echo esc_html( $term->name ); ?></span>
+						<span><?php echo esc_html( wajhat_occasion_label( $term ) ); ?></span>
 					</label>
 				<?php endforeach; ?>
 			</fieldset>

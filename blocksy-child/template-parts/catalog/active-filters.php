@@ -9,7 +9,7 @@ foreach ( wajhat_catalog_facets() as $taxonomy => $facet ) {
 	foreach ( wajhat_catalog_selected( $facet['key'] ) as $slug ) {
 		$term = get_term_by( 'slug', $slug, $taxonomy );
 		if ( $term ) {
-			$active[] = [ $term->name, wajhat_catalog_filter_url( $scope, 'wajhat_' . $facet['key'], $slug ) ];
+			$active[] = [ wajhat_occasion_label( $term ), wajhat_catalog_filter_url( $scope, 'wajhat_' . $facet['key'], $slug ) ];
 		}
 	}
 }

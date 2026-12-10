@@ -6,7 +6,7 @@ if ( ! $design instanceof WC_Product || ! $design->is_visible() ) {
 }
 $link = $design->get_permalink();
 $terms = get_the_terms( $design->get_id(), 'product_cat' );
-$category = is_array( $terms ) && $terms ? wajhat_deepest_occasion( reset( $terms ), $terms )->name : '';
+$category = is_array( $terms ) && $terms ? wajhat_occasion_label( wajhat_deepest_occasion( reset( $terms ), $terms ) ) : '';
 $customizable = class_exists( \Wajhat\Cards\Design::class ) && \Wajhat\Cards\Design::matches( $design );
 ?>
 <li class="wajhat-design-card">

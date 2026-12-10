@@ -8,6 +8,9 @@ $page_title = is_shop() ? 'جميع التصاميم' : woocommerce_page_title( 
 $shop = wajhat_catalog_url();
 $term = is_product_taxonomy() ? get_queried_object() : null;
 $category = $term instanceof WP_Term && 'product_cat' === $term->taxonomy ? $term : null;
+if ( $category && wajhat_is_uncategorized( $category ) ) {
+	$page_title = wajhat_occasion_label( $category );
+}
 $term_link = $term instanceof WP_Term ? get_term_link( $term ) : null;
 $scope = $term_link && ! is_wp_error( $term_link ) ? $term_link : $shop;
 ?>
@@ -22,7 +25,7 @@ $scope = $term_link && ! is_wp_error( $term_link ) ? $term_link : $shop;
 					$ancestor_url = $ancestor instanceof WP_Term ? get_term_link( $ancestor ) : null;
 					?>
 					<?php if ( $ancestor_url && ! is_wp_error( $ancestor_url ) ) : ?>
-						<a href="<?php echo esc_url( $ancestor_url ); ?>"><?php echo esc_html( $ancestor->name ); ?></a>
+						<a href="<?php echo esc_url( $ancestor_url ); ?>"><?php echo esc_html( wajhat_occasion_label( $ancestor ) ); ?></a>
 					<?php endif; ?>
 				<?php endforeach; ?>
 			</nav>

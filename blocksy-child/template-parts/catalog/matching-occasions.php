@@ -17,7 +17,7 @@ $links = [];
 foreach ( $matches as $match ) {
 	$url = get_term_link( $match );
 	if ( ! is_wp_error( $url ) ) {
-		$links[] = [ 'label' => $match->name, 'url' => $url, 'active' => false ];
+		$links[] = [ 'label' => wajhat_occasion_label( $match ), 'url' => $url, 'active' => false ];
 	}
 }
 if ( ! $links ) {

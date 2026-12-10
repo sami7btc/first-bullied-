@@ -15,7 +15,20 @@ function wajhat_occasion_defaults() {
 }
 
 function wajhat_occasion_links() {
-	return wajhat_occasion_children( 0 );
+	return array_values( array_filter( wajhat_occasion_children( 0 ), static function ( $occasion ) {
+		$term = $occasion['term'];
+		return ! wajhat_is_uncategorized( $term ) || wajhat_occasion_children( $term->term_id );
+	} ) );
+}
+
+function wajhat_is_uncategorized( $term ) {
+	return 'product_cat' === $term->taxonomy
+		&& ( (int) get_option( 'default_product_cat' ) === $term->term_id || in_array( $term->slug, [ 'uncategorized', 'uncat' ], true ) )
+		&& in_array( strtolower( trim( $term->name ) ), [ 'uncategorized', 'uncat', 'غير مصنف', 'غير مصنّف' ], true );
+}
+
+function wajhat_occasion_label( $term ) {
+	return wajhat_is_uncategorized( $term ) ? 'غير مصنّف' : $term->name;
 }
 
 function wajhat_occasion_children( $parent_id ) {
@@ -41,7 +54,7 @@ function wajhat_occasion_children( $parent_id ) {
 			$active = $current instanceof WP_Term && $term->term_id === $current->term_id;
 			$groups[ $term->parent ][] = [
 				'term'   => $term,
-				'label'  => $term->name,
+				'label'  => wajhat_occasion_label( $term ),
 				'url'    => $url,
 				'active' => $active,
 				'branch' => $active || in_array( $term->term_id, $ancestors, true ),
@@ -74,4 +87,26 @@ function wajhat_deepest_occasion( $term, $terms ) {
 	}
 	return $term;
 }
-add_filter( 'woocommerce_breadcrumb_main_term', 'wajhat_deepest_occasion', 10, 2 );
+add_filter( 'woocommerce_breadcrumb_main_term', function ( $term, $terms ) {
+	$term = clone wajhat_deepest_occasion( $term, $terms );
+	$term->name = wajhat_occasion_label( $term );
+	return $term;
+}, 10, 2 );
+
+add_filter( 'document_title_parts', function ( $parts ) {
+	$term = is_tax( 'product_cat' ) ? get_queried_object() : null;
+	if ( $term instanceof WP_Term && wajhat_is_uncategorized( $term ) ) {
+		$parts['title'] = wajhat_occasion_label( $term );
+	}
+	return $parts;
+} );
+
+add_filter( 'nav_menu_item_title', function ( $title, $item ) {
+	if ( 'product_cat' === $item->object ) {
+		$term = get_term( (int) $item->object_id, 'product_cat' );
+		if ( $term instanceof WP_Term && $title === $term->name ) {
+			return wajhat_occasion_label( $term );
+		}
+	}
+	return $title;
+}, 10, 2 );
