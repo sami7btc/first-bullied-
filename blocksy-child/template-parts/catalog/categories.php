@@ -1,16 +1,29 @@
 <?php
 defined( 'ABSPATH' ) || exit;
-$categories = get_terms( [ 'taxonomy' => 'product_cat', 'hide_empty' => true, 'parent' => 0, 'number' => 10 ] );
-if ( ! $categories || is_wp_error( $categories ) ) {
+$category = $args['category'];
+$parent = $category && $category->parent ? get_term( $category->parent, 'product_cat' ) : $category;
+$parent_url = $parent instanceof WP_Term ? get_term_link( $parent ) : null;
+$items = $parent instanceof WP_Term ? wajhat_occasion_children( $parent->term_id ) : wajhat_occasion_links();
+$children = $category && $category->parent ? wajhat_occasion_children( $category->term_id ) : [];
+$has_parent = $parent_url && ! is_wp_error( $parent_url );
+if ( ! $items && ! $has_parent ) {
 	return;
 }
 ?>
-<nav class="wajhat-catalog__categories" aria-label="تصفّح حسب المناسبة">
-	<a href="<?php echo esc_url( wajhat_catalog_url() ); ?>" <?php if ( is_shop() && ! wajhat_catalog_selected( 'occasion' ) ) : ?>aria-current="page"<?php endif; ?>>الكل</a>
-	<?php foreach ( $categories as $category ) : ?>
-		<?php $link = get_term_link( $category ); ?>
-		<?php if ( ! is_wp_error( $link ) ) : ?>
-			<a href="<?php echo esc_url( $link ); ?>" <?php if ( is_product_category( $category->term_id ) ) : ?>aria-current="page"<?php endif; ?>><?php echo esc_html( $category->name ); ?></a>
-		<?php endif; ?>
-	<?php endforeach; ?>
-</nav>
+<div class="wajhat-catalog__discovery">
+	<nav aria-label="<?php echo esc_attr( $has_parent ? 'أنواع بطاقات ' . $parent->name : 'تصفّح حسب المناسبة' ); ?>">
+		<ul class="wajhat-catalog__categories">
+			<?php if ( $has_parent ) : ?>
+				<li><a href="<?php echo esc_url( $parent_url ); ?>" <?php if ( $category->term_id === $parent->term_id ) : ?>aria-current="page"<?php endif; ?>><?php echo esc_html( 'كل ' . $parent->name ); ?></a></li>
+			<?php else : ?>
+				<li><a href="<?php echo esc_url( wajhat_catalog_url() ); ?>" <?php if ( is_shop() && ! wajhat_catalog_selected( 'occasion' ) ) : ?>aria-current="page"<?php endif; ?>>الكل</a></li>
+			<?php endif; ?>
+			<?php get_template_part( 'template-parts/chrome/occasion-items', null, [ 'items' => $items ] ); ?>
+		</ul>
+	</nav>
+	<?php if ( $children ) : ?>
+		<nav aria-label="<?php echo esc_attr( 'أنواع بطاقات ' . $category->name ); ?>">
+			<ul class="wajhat-catalog__categories"><?php get_template_part( 'template-parts/chrome/occasion-items', null, [ 'items' => $children ] ); ?></ul>
+		</nav>
+	<?php endif; ?>
+</div>

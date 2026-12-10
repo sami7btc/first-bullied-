@@ -14,43 +14,38 @@
 .wajhat-section { padding-block: clamp(1.9rem, 4vw, 3.9rem); }
 .wajhat-section__title { margin-block: 0 1.15rem; color: var(--wajhat-ink); font-size: clamp(1.55rem, 2.8vw, 2.4rem); }
 .wajhat-section__title--center { text-align: center; }
+.wajhat-home-types, .wajhat-occasions-heading { display: flex; align-items: center; justify-content: space-between; gap: .45rem 1rem; }
+.wajhat-home-types { padding-block: .65rem; }
+.wajhat-home-types ul, .wajhat-occasion-card__types { display: flex; flex-wrap: wrap; list-style: none; gap: .35rem; margin: 0; padding: 0; }
+.wajhat-home-types a, .wajhat-occasions-heading > a { min-height: 44px; display: inline-flex; align-items: center; gap: .3rem; color: var(--wajhat-accent); font-weight: 700; }
+.wajhat-home-types li a { padding-inline: .64rem; border: 1px solid var(--wajhat-border); border-radius: 999px; background: var(--wajhat-surface); font-size: .9rem; }
+.wajhat-home-types a:hover, .wajhat-occasions-heading a:hover { text-decoration: underline; }
+.wajhat-occasions-heading { flex-wrap: wrap; margin-block-end: 1rem; }
+.wajhat-occasions-heading h2 { margin: 0; }
 .wajhat-occasions, .wajhat-steps { padding: 0; margin: 0; display: grid; gap: clamp(.65rem, 2vw, 1.35rem); }
 .wajhat-occasions { grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; }
-.wajhat-occasions li { overflow: hidden; border-radius: .65rem; border: 1px solid var(--wajhat-border); background: #fff; }
-.wajhat-occasions a { display: block; color: var(--wajhat-ink); }
+.wajhat-occasion-card { overflow: hidden; border-radius: .65rem; border: 1px solid var(--wajhat-border); background: #fff; }
+.wajhat-occasion-card__cover { display: block; color: var(--wajhat-ink); }
 .wajhat-occasions a:focus-visible { outline-offset: -3px; }
 .wajhat-occasions a:hover .wajhat-occasion__label { color: var(--wajhat-accent); text-decoration: underline; }
 .wajhat-occasion__image {
 	display: block;
-	aspect-ratio: 1;
-	background: var(--wajhat-ivory) url('../images/occasion-stationery.jpg') no-repeat;
-	background-size: 200% 200%;
+	aspect-ratio: 5 / 3;
+	background: radial-gradient(ellipse at 80% 110%, var(--wajhat-blush), transparent 75%), linear-gradient(145deg, var(--wajhat-ivory), var(--wajhat-surface));
 }
+.wajhat-occasion__image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wajhat-occasion__image:is(.wajhat-occasion__image--wedding, .wajhat-occasion__image--graduation, .wajhat-occasion__image--newborn, .wajhat-occasion__image--eid) { background-image: url('../images/occasion-stationery.jpg'); background-size: 200% 200%; }
+.wajhat-occasion__image:not(:has(img)):not(.wajhat-occasion__image--wedding, .wajhat-occasion__image--graduation, .wajhat-occasion__image--newborn, .wajhat-occasion__image--eid) { display: none; }
 .wajhat-occasion__image--wedding { background-position: left top; }
 .wajhat-occasion__image--graduation { background-position: right top; }
 .wajhat-occasion__image--newborn { background-position: left bottom; }
 .wajhat-occasion__image--eid { background-position: right bottom; }
-.wajhat-occasion__label { display: block; text-align: center; padding: .7rem .35rem; font-weight: 700; }
-.wajhat-featured ul.products {
-	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-	gap: clamp(.65rem, 2vw, 1.35rem);
-}
-.wajhat-featured ul.products::before, .wajhat-featured ul.products::after { display: none; }
-.wajhat-featured ul.products li.product {
-	width: auto;
-	margin: 0;
-	display: flex;
-	flex-direction: column;
-	gap: .5rem;
-	padding: .65rem;
-	background: #fff;
-	border: 1px solid var(--wajhat-border);
-	border-radius: .65rem;
-}
-.wajhat-featured .product img { aspect-ratio: 5 / 7; object-fit: cover; width: 100%; border-radius: .35rem; }
-.wajhat-featured .product .price { color: var(--wajhat-accent); font-weight: 700; }
-.wajhat-featured .product .button { margin-top: auto; min-height: 44px; background: var(--wajhat-accent); color: #fff; text-align: center; }
+.wajhat-occasion__label { display: flex; justify-content: space-between; gap: .3rem; padding: .7rem .8rem; font-weight: 700; }
+.wajhat-occasion-card__cover:not(:has(.wajhat-occasion__image img, .wajhat-occasion__image--wedding, .wajhat-occasion__image--graduation, .wajhat-occasion__image--newborn, .wajhat-occasion__image--eid)) { background: var(--wajhat-ivory); }
+.wajhat-occasion-card__types { padding: 0 .7rem .75rem; }
+.wajhat-occasion-card__types a { display: inline-flex; align-items: center; min-height: 36px; padding: .1rem .45rem; border-radius: .4rem; background: var(--wajhat-paper); color: var(--wajhat-accent); font-size: .9rem; }
+.wajhat-occasion-card__types a:hover { text-decoration: underline; }
+.wajhat-featured .wajhat-design-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .wajhat-featured__more { text-align: center; margin-top: 1.25rem; }
 .wajhat-home-demo { background: var(--wajhat-blush); }
 .wajhat-home-demo > div > p { text-align: center; color: var(--wajhat-muted); }
@@ -65,6 +60,10 @@
 .wajhat-faq p { margin: .6rem 0 0; color: var(--wajhat-muted); }
 @media (max-width: 767px) {
 	.wajhat-hero__stack .wajhat-hero__photo { margin-top: 1.25rem; }
-	.wajhat-occasions, .wajhat-featured ul.products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.wajhat-occasions, .wajhat-featured .wajhat-design-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.wajhat-home-types { display: block; padding-block: .4rem; }
+	.wajhat-home-types ul { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-inline: contain; padding-block: .2rem; }
+	.wajhat-home-types li { flex: 0 0 auto; }
+	.wajhat-home-types > a { display: none; }
 	.wajhat-steps { grid-template-columns: 1fr; }
 }

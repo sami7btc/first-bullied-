@@ -114,8 +114,22 @@
 	.wajhat-design-card__body .wajhat-button { font-size: .9rem; }
 }
 
-.wajhat-catalog__categories { grid-column: 1 / -1; display: flex; gap: .45rem; flex-wrap: wrap; }
+.wajhat-catalog__breadcrumbs { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin-block-end: .65rem; font-size: .9rem; }
+.wajhat-catalog__breadcrumbs a { color: var(--wajhat-accent); text-decoration: underline; text-underline-offset: .18rem; }
+.wajhat-catalog__discovery { grid-column: 1 / -1; min-width: 0; }
+.wajhat-catalog__discovery nav + nav { margin-block-start: .45rem; }
+.wajhat-catalog__categories, .wajhat-catalog__active { list-style: none; padding: 0; margin: 0; display: flex; gap: .45rem; flex-wrap: wrap; }
 .wajhat-catalog__categories a { display: inline-flex; align-items: center; min-height: 38px; padding: .22rem .8rem; border: 1px solid var(--wajhat-border); border-radius: .4rem; background: #fff; color: var(--wajhat-accent); }
 .wajhat-catalog__categories a:hover { background: var(--wajhat-blush); }
 .wajhat-catalog__categories a[aria-current="page"] { background: var(--wajhat-accent); border-color: var(--wajhat-accent); color: #fff; }
+.wajhat-catalog__active { margin-block-end: .65rem; }
+.wajhat-catalog__active a { display: inline-flex; gap: .4rem; align-items: center; min-height: 38px; padding: .2rem .65rem; border-radius: .4rem; color: var(--wajhat-accent); background: var(--wajhat-ivory); overflow-wrap: anywhere; }
+.wajhat-catalog__active a:hover { text-decoration: underline; }
+.wajhat-catalog__matches { padding: .75rem; margin-block-end: .75rem; border: 1px solid var(--wajhat-border); border-radius: var(--wajhat-radius); background: var(--wajhat-surface); }
+.wajhat-catalog__matches p { margin: 0 0 .4rem; font-weight: 700; }
+.wajhat-catalog__empty > a { margin-block-start: .4rem; }
+@media (max-width: 767px) {
+	.wajhat-catalog__categories { flex-wrap: nowrap; overflow-x: auto; padding-block: .25rem; overscroll-behavior-inline: contain; }
+	.wajhat-catalog__categories a { white-space: nowrap; }
+}
 .wajhat-design-card__rating { margin: 0; color: var(--wajhat-muted); }

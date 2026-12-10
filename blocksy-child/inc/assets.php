@@ -2,7 +2,7 @@
 defined( 'ABSPATH' ) || exit;
 
 add_action( 'wp_enqueue_scripts', function () {
-	$styles = [ 'tokens', 'base', 'header', 'footer' ];
+	$styles = [ 'tokens', 'base', 'header', 'occasion-navigation', 'footer' ];
 	if ( is_front_page() ) {
 		$styles[] = 'home';
 	}

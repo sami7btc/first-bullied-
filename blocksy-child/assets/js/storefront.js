@@ -7,6 +7,21 @@
 	const menuDialog = header.querySelector('[data-wajhat-menu-dialog]');
 	const searchDialog = header.querySelector('[data-wajhat-search-dialog]');
 	const search = header.querySelector('[data-wajhat-open-search]');
+	const occasions = [...header.querySelectorAll('[data-occasion-menu]')];
+	for (const item of occasions) {
+		item.addEventListener('toggle', () => {
+			if (!item.open) return;
+			for (const other of occasions) if (other !== item) other.open = false;
+		});
+		item.addEventListener('keydown', (event) => {
+			if (event.key !== 'Escape' || !item.open) return;
+			item.open = false;
+			item.querySelector('summary').focus();
+		});
+	}
+	document.addEventListener('click', (event) => {
+		for (const item of occasions) if (item.open && !item.contains(event.target)) item.open = false;
+	});
 
 	if (typeof menuDialog.showModal === 'function') {
 		const menuButton = menu.querySelector('summary');
@@ -39,8 +54,11 @@
 
 		const desktop = matchMedia('(min-width: 768px)');
 		desktop.addEventListener('change', () => {
-			if (!desktop.matches) return;
-			for (const dialog of [menuDialog, searchDialog]) if (dialog.open) dialog.close();
+			if (desktop.matches) {
+				for (const dialog of [menuDialog, searchDialog]) if (dialog.open) dialog.close();
+			} else {
+				for (const item of occasions) item.open = false;
+			}
 		});
 	}
 

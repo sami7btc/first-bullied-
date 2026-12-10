@@ -14,8 +14,8 @@
 }
 #main :is(.wajhat-catalog__header, .wajhat-info, .wajhat-hero__copy) :is(h1,h2) { text-wrap: balance; }
 #main :is(.wajhat-catalog__header p, .wajhat-hero__copy p, .wajhat-home-demo > div > p) { text-wrap: pretty; }
-.wajhat-home .wajhat-occasions li,
-.wajhat-home .wajhat-featured ul.products li.product,
+.wajhat-home .wajhat-occasion-card,
+.wajhat-home .wajhat-featured .wajhat-design-card,
 .wajhat-home .wajhat-steps li,
 .wajhat-catalog .wajhat-design-card,
 .wajhat-favorites .wajhat-design-card,

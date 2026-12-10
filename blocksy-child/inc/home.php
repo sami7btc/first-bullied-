@@ -8,9 +8,9 @@ function wajhat_catalog_url() {
 
 function wajhat_catalog_route_fields( $url ) {
 	parse_str( (string) wp_parse_url( $url, PHP_URL_QUERY ), $route );
-	if ( 'product' === ( $route['post_type'] ?? '' ) ) {
-		echo '<input type="hidden" name="post_type" value="product">';
-	} elseif ( ! empty( $route['page_id'] ) ) {
-		echo '<input type="hidden" name="page_id" value="' . esc_attr( absint( $route['page_id'] ) ) . '">';
+	foreach ( [ 'post_type', 'page_id', 'product_cat', 'product_tag', 'taxonomy', 'term' ] as $key ) {
+		if ( isset( $route[ $key ] ) && is_scalar( $route[ $key ] ) ) {
+			echo '<input type="hidden" name="' . esc_attr( $key ) . '" value="' . esc_attr( $route[ $key ] ) . '">';
+		}
 	}
 }

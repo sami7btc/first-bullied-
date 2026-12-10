@@ -5,7 +5,9 @@ function wajhat_catalog_facets() {
 	return [
 		'product_cat' => [ 'key' => 'occasion', 'label' => 'المناسبة' ],
 		'pa_style'    => [ 'key' => 'style', 'label' => 'النمط والتصميم' ],
+		'pa_theme'    => [ 'key' => 'theme', 'label' => 'موضوع البطاقة' ],
 		'pa_color'    => [ 'key' => 'color', 'label' => 'لون البطاقة' ],
+		'pa_card_shape' => [ 'key' => 'shape', 'label' => 'شكل البطاقة' ],
 	];
 }
 
@@ -41,7 +43,7 @@ add_action( 'woocommerce_product_query', function ( $query ) {
 		$query->set( 's', $search );
 	}
 
-	$tax_query = $query->get( 'tax_query' );
+	$tax_query = (array) $query->get( 'tax_query' );
 	foreach ( wajhat_catalog_facets() as $taxonomy => $facet ) {
 		$terms = wajhat_catalog_selected( $facet['key'] );
 		if ( $terms && taxonomy_exists( $taxonomy ) ) {
@@ -62,6 +64,27 @@ add_action( 'woocommerce_product_query', function ( $query ) {
 		}
 	}
 } );
+
+function wajhat_catalog_filter_url( $base, $skip = '', $value = '' ) {
+	$args = [];
+	foreach ( [ 'design_search', 'orderby', 'wajhat_min_price', 'wajhat_max_price' ] as $key ) {
+		$input = wajhat_catalog_input( $key );
+		if ( $key !== $skip && '' !== $input ) {
+			$args[ $key ] = $input;
+		}
+	}
+	foreach ( wajhat_catalog_facets() as $facet ) {
+		$key = 'wajhat_' . $facet['key'];
+		$terms = wajhat_catalog_selected( $facet['key'] );
+		if ( $key === $skip ) {
+			$terms = '' === $value ? [] : array_values( array_diff( $terms, [ $value ] ) );
+		}
+		if ( $terms ) {
+			$args[ $key ] = array_map( 'rawurldecode', $terms );
+		}
+	}
+	return add_query_arg( urlencode_deep( $args ), $base );
+}
 
 add_filter( 'loop_shop_per_page', function ( $count ) {
 	return is_shop() || is_product_taxonomy() ? 12 : $count;

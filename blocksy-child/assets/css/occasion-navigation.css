@@ -1,0 +1,55 @@
+.wajhat-header__navigation-row { position: relative; }
+.wajhat-header__navigation .wajhat-occasion-nav__all { position: static; }
+.wajhat-nav-disclosure > summary, .wajhat-mobile-occasions summary {
+	display: flex;
+	align-items: center;
+	gap: .42rem;
+	min-height: 44px;
+	padding: .1rem .33rem;
+	color: var(--wajhat-ink);
+	font-weight: 700;
+	list-style: none;
+	cursor: pointer;
+}
+:is(.wajhat-nav-disclosure, .wajhat-mobile-occasions details) > summary::-webkit-details-marker { display: none; }
+:is(.wajhat-nav-disclosure, .wajhat-mobile-occasions details) > summary::after {
+	content: '';
+	width: .42rem;
+	height: .42rem;
+	border: solid currentColor;
+	border-width: 0 1.5px 1.5px 0;
+	transform: rotate(45deg);
+	margin-block-start: -.24rem;
+}
+:is(.wajhat-nav-disclosure, .wajhat-mobile-occasions details)[open] > summary::after { transform: rotate(225deg); margin-block-start: .17rem; }
+.wajhat-nav-disclosure > summary { border-block-end: 2px solid transparent; }
+.wajhat-nav-disclosure[open] > summary, .wajhat-nav-disclosure > summary:is(:hover, .is-current) { color: var(--wajhat-accent); border-color: var(--wajhat-accent); }
+.wajhat-nav-disclosure__panel {
+	position: absolute;
+	top: 100%;
+	border: 1px solid var(--wajhat-border);
+	border-block-start: 3px solid var(--wajhat-accent);
+	border-radius: 0 0 var(--wajhat-radius) var(--wajhat-radius);
+	background: var(--wajhat-surface);
+	box-shadow: var(--wajhat-shadow);
+	max-height: min(65dvh, 36rem);
+	overflow: auto;
+	overscroll-behavior: contain;
+}
+.wajhat-nav-disclosure__panel--compact { inset-inline-start: 0; width: clamp(11rem, 22vw, 16rem); padding: .65rem; }
+.wajhat-nav-disclosure__panel--all { inset-inline: 0; padding: clamp(1rem, 2.5vw, 1.75rem); }
+.wajhat-nav-disclosure__groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .9rem 1.4rem; align-items: start; }
+.wajhat-occasion-group { min-width: 0; }
+.wajhat-occasion-group__title { display: flex; align-items: center; justify-content: space-between; gap: .6rem; min-height: 44px; padding-inline: .55rem; background: var(--wajhat-ivory); border-radius: .4rem; color: var(--wajhat-accent); font-weight: 700; }
+.wajhat-header__navigation .wajhat-occasion-group li > a { width: 100%; font-weight: 500; padding-inline: .55rem; }
+.wajhat-nav-disclosure__custom { margin-block-start: 1rem; padding-block-start: .6rem; border-block-start: 1px solid var(--wajhat-border); }
+.wajhat-nav-disclosure__custom > ul { display: flex; flex-wrap: wrap; gap: .5rem; }
+.wajhat-header__navigation .wajhat-nav-disclosure__custom .sub-menu { position: static; visibility: visible; background: none; box-shadow: none; min-width: 0; border: 0; }
+.wajhat-mobile-occasions > a, .wajhat-mobile-occasions summary { font-weight: 700; }
+.wajhat-mobile-occasions summary { justify-content: space-between; padding-inline: .45rem .75rem; border-block-start: 1px solid var(--wajhat-border); }
+.wajhat-mobile-occasions .wajhat-occasion-group { margin: 0 .45rem .65rem; border-inline-start: 1px solid var(--wajhat-border); }
+.wajhat-mobile-occasions .wajhat-occasion-group a { padding-inline: .75rem; }
+.wajhat-mobile-occasions .wajhat-occasion-group__title { justify-content: space-between; background: var(--wajhat-ivory); color: var(--wajhat-accent); }
+@media (min-width: 768px) and (max-width: 1023px) {
+	.wajhat-occasion-nav__list > li:nth-child(n+7):not(.wajhat-occasion-nav__all) { display: none; }
+}
