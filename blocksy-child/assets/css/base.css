@@ -17,7 +17,7 @@
 	background: var(--wajhat-accent);
 	color: white;
 	border: 1px solid var(--wajhat-accent);
-	border-radius: .55rem;
+	border-radius: var(--wajhat-radius-control);
 	font-weight: 700;
 }
 .wajhat-button:hover { background: var(--wajhat-accent-hover); border-color: var(--wajhat-accent-hover); color: white; }
@@ -26,4 +26,33 @@
 @media (max-width: 767px) {
 	.wajhat-desktop { display: none !important; }
 	.wajhat-mobile { display: block; }
+}
+
+.wajhat-wordmark { display: inline-flex; align-items: center; gap: .55rem; white-space: nowrap; line-height: 1.25; }
+.wajhat-wordmark__mark {
+	position: relative;
+	display: inline-grid;
+	place-items: center;
+	flex: 0 0 2.3rem;
+	width: 2.3rem;
+	height: 2.3rem;
+	background: var(--wajhat-accent);
+	color: #fff7f3;
+	border-radius: .62rem;
+}
+.wajhat-wordmark__mark::before {
+	content: "";
+	width: .95rem;
+	height: .95rem;
+	border: 1.4px solid currentColor;
+	border-radius: 2px 6px;
+	transform: rotate(45deg);
+}
+.wajhat-wordmark__mark::after {
+	content: "";
+	position: absolute;
+	width: .32rem;
+	height: .32rem;
+	border-radius: 50%;
+	background: currentColor;
 }

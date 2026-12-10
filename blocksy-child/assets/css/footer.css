@@ -1,7 +1,27 @@
-.wajhat-footer { background: var(--wajhat-accent); padding-block: clamp(2rem, 5vw, 4rem); color: #fff7f5; }
-.wajhat-footer__row { display: flex; justify-content: space-between; align-items: start; gap: 1.5rem; }
-.wajhat-footer a, .wajhat-footer .wajhat-brand { color: #fff7f5; }
-.wajhat-footer a:hover { text-decoration: underline; }
-.wajhat-footer p { margin: .5rem 0 0; color: #f4e3e5; }
-.wajhat-footer .wajhat-mobile nav { margin-top: 1rem; }
-.wajhat-footer .wajhat-mobile ul { gap: .7rem 1.2rem; }
+.wajhat-footer { background: #542337; color: var(--wajhat-footer-text); }
+.wajhat-footer__desktop { display: grid; grid-template-columns: 1.45fr repeat(3,minmax(0,1fr)); gap: clamp(.7rem, 3vw, 2.45rem); padding-block: clamp(2rem, 5vw, 4rem); }
+.wajhat-footer__mobile { padding-block: 1.75rem 1.2rem; }
+.wajhat-footer__intro p { color: var(--wajhat-footer-muted); max-width: 17rem; margin-block: .8rem 0; }
+.wajhat-footer :is(a, h2), .wajhat-footer .wajhat-wordmark { color: var(--wajhat-footer-text); }
+.wajhat-footer .wajhat-wordmark__mark { background: #fff5f3; color: var(--wajhat-accent-hover); }
+.wajhat-footer__group h2 { font: 700 1.1rem var(--wajhat-font); margin: 0 0 .65rem; }
+.wajhat-footer__group ul { margin: 0; padding: 0; list-style: none; }
+.wajhat-footer__group .sub-menu { padding-inline-start: .75rem; }
+.wajhat-footer__group ul a { display: inline-flex; padding-block: .26rem; color: var(--wajhat-footer-muted); }
+.wajhat-footer a:hover { color: #fff; text-decoration: underline; }
+.wajhat-footer__bottom {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: .45rem;
+	padding-block: .8rem;
+	border-top: 1px solid #ffffff32;
+	font-size: .9rem;
+}
+.wajhat-footer__bottom p { margin: 0; color: var(--wajhat-footer-muted); }
+.wajhat-footer__bottom a { min-height: 44px; display: inline-flex; align-items: center; gap: .35rem; }
+@media (max-width: 767px) {
+	.wajhat-footer__mobile-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem 1rem; margin-block: 1.3rem 1rem; }
+	.wajhat-footer__group ul a { min-height: 36px; align-items: center; }
+}

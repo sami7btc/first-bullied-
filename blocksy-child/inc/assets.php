@@ -36,6 +36,10 @@ add_action( 'wp_enqueue_scripts', function () {
 		wp_enqueue_script( 'wc-cart-fragments' );
 	}
 
+	$styles[] = 'storefront';
+	$script = '/assets/js/storefront.js';
+	wp_enqueue_script( 'wajhat-storefront', get_stylesheet_directory_uri() . $script, [], (string) filemtime( get_stylesheet_directory() . $script ), true );
+
 	$dependencies = [];
 	foreach ( $styles as $style ) {
 		$file = '/assets/css/' . $style . '.css';

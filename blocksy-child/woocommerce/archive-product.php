@@ -16,12 +16,7 @@ $shop = wajhat_catalog_url();
 
 	<form class="wajhat-catalog__form" action="<?php echo esc_url( $shop ); ?>" method="get">
 		<?php
-		parse_str( (string) wp_parse_url( $shop, PHP_URL_QUERY ), $route );
-		if ( 'product' === ( $route['post_type'] ?? '' ) ) {
-			echo '<input type="hidden" name="post_type" value="product">';
-		} elseif ( ! empty( $route['page_id'] ) ) {
-			echo '<input type="hidden" name="page_id" value="' . esc_attr( absint( $route['page_id'] ) ) . '">';
-		}
+		wajhat_catalog_route_fields( $shop );
 		if ( is_product_category() && ! wajhat_catalog_selected( 'occasion' ) ) {
 			$category = get_queried_object();
 			$category_slug = $category instanceof WP_Term ? $category->slug : '';

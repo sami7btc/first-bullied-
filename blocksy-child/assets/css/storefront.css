@@ -1,0 +1,42 @@
+#main:has(.wajhat-home, .wajhat-catalog, .wajhat-favorites, .wajhat-info),
+.wajhat-card-product #main,
+.wajhat-commerce #main {
+	--theme-font-family: var(--wajhat-font);
+	--theme-heading-font-family: var(--wajhat-font);
+	--theme-link-initial-color: var(--wajhat-accent);
+	--theme-link-hover-color: var(--wajhat-accent-hover);
+	--theme-button-background-initial-color: var(--wajhat-accent);
+	--theme-button-background-hover-color: var(--wajhat-accent-hover);
+	--theme-button-border-radius: var(--wajhat-radius-control);
+	--theme-form-field-border-initial-color: var(--wajhat-border);
+	--theme-form-field-border-focus-color: var(--wajhat-accent);
+	--theme-text-color: var(--wajhat-ink);
+}
+#main :is(.wajhat-catalog__header, .wajhat-info, .wajhat-hero__copy) :is(h1,h2) { text-wrap: balance; }
+#main :is(.wajhat-catalog__header p, .wajhat-hero__copy p, .wajhat-home-demo > div > p) { text-wrap: pretty; }
+.wajhat-home .wajhat-occasions li,
+.wajhat-home .wajhat-featured ul.products li.product,
+.wajhat-home .wajhat-steps li,
+.wajhat-catalog .wajhat-design-card,
+.wajhat-favorites .wajhat-design-card,
+.wajhat-info .wajhat-info-panel {
+	border-radius: var(--wajhat-radius);
+	box-shadow: var(--wajhat-shadow);
+}
+.wajhat-hero {
+	background: linear-gradient(140deg, var(--wajhat-surface) 0%, var(--wajhat-paper) 52%, var(--wajhat-ivory) 100%);
+	border-block-end: 1px solid var(--wajhat-border);
+	padding-block: clamp(1.5rem, 5.8vw, 5.2rem);
+}
+.wajhat-hero__photo { border-radius: var(--wajhat-radius); box-shadow: var(--wajhat-shadow); }
+.wajhat-hero__copy h1 { text-wrap: balance; max-width: 13ch; }
+.wajhat-home #occasions .wajhat-occasion__label { padding-block: .8rem; }
+.wajhat-home .wajhat-faq details { padding-block: .9rem; }
+@media (max-width: 767px) {
+	.wajhat-hero__copy h1 { font-size: clamp(2rem, 8vw, 3.45rem); }
+	.wajhat-home .wajhat-hero__copy p { margin-block: .7rem 1rem; }
+	.wajhat-home .wajhat-hero__photo { aspect-ratio: 4 / 3; }
+}
+@media (prefers-reduced-motion: no-preference) {
+	.wajhat-header__action, .wajhat-button { transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+}

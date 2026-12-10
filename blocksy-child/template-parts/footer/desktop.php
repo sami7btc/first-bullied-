@@ -1,8 +1,13 @@
 <?php defined( 'ABSPATH' ) || exit; ?>
-<div class="wajhat-container wajhat-desktop wajhat-footer__row">
-	<div>
-		<a class="wajhat-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>">واجهة المناسبات</a>
-		<p>دعوات رقمية لكل مناسبة.</p>
+<div class="wajhat-container wajhat-desktop wajhat-footer__desktop">
+	<div class="wajhat-footer__intro">
+		<?php get_template_part( 'template-parts/chrome/wordmark' ); ?>
+		<p>دعوات رقمية تخصّصها بتفاصيل مناسبتك وتشاركها مع ضيوفك.</p>
 	</div>
-	<?php wajhat_menu( 'wajhat_footer', 'روابط التذييل' ); ?>
+	<?php get_template_part( 'template-parts/footer/catalog' ); ?>
+	<div class="wajhat-footer__group">
+		<h2>عن المتجر</h2>
+		<?php wajhat_menu( 'wajhat_footer', 'عن واجهة المناسبات' ); ?>
+	</div>
+	<?php get_template_part( 'template-parts/footer/support' ); ?>
 </div>

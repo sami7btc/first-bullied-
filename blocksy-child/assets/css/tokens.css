@@ -20,6 +20,12 @@
 	--wajhat-rose: #c99598;
 	--wajhat-blush: #f1dfdf;
 	--wajhat-border: #e6d8d3;
+	--wajhat-surface: #fffefa;
+	--wajhat-radius: .85rem;
+	--wajhat-radius-control: .55rem;
+	--wajhat-shadow: 0 8px 24px #35282b0d;
+	--wajhat-footer-text: #fff9f6;
+	--wajhat-footer-muted: #f3dfe3;
 	--wajhat-width: 76rem;
 	--wajhat-font: Tajawal, Tahoma, Arial, sans-serif;
 }
