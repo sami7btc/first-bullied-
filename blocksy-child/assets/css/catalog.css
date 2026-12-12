@@ -141,7 +141,7 @@
 .wajhat-lightbox::backdrop { background:#2a1723ab; }
 .wajhat-lightbox header { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:.8rem; }
 .wajhat-lightbox button { background:var(--wajhat-ivory); border:0; border-radius:50%; width:44px; height:44px; font-size:1.5rem; cursor:pointer; }
-.wajhat-lightbox img { display:block; max-height:57dvh; width:100%; object-fit:contain; margin-bottom:1rem; }
+.wajhat-lightbox img { display:block; height:min(57dvh, 27rem, 82vw); width:100%; object-fit:contain; background:var(--wajhat-paper); margin-bottom:1rem; }
 .wajhat-lightbox a { width:100%; }
 @media(hover:hover) and (prefers-reduced-motion:no-preference) {
  .wajhat-design-card__image img { transition:transform .25s; }

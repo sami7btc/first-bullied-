@@ -25,7 +25,9 @@
 		const card = trigger.closest('.wajhat-design-card');
 		const action = card.querySelector('a.wajhat-button');
 		const link = dialog.querySelector('a');
-		dialog.querySelector('strong').textContent = card.querySelector('h2').textContent + ' · ' + card.querySelector('.wajhat-design-card__price').textContent.trim();
+		const price = card.querySelector('.wajhat-design-card__price');
+		const amount = price.querySelector('ins .amount') || price;
+		dialog.querySelector('strong').textContent = [card.querySelector('h2').textContent, amount.textContent.trim()].filter(Boolean).join(' · ');
 		dialog.querySelector('img').src = trigger.dataset.preview;
 		link.href = action.href;
 		link.textContent = action.textContent;
