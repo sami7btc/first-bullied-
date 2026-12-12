@@ -36,6 +36,17 @@ final class Cart_Order {
 			wc_add_notice( $fields->get_error_message(), 'error' );
 			return false;
 		}
+		// Each line gets a UUID, so WooCommerce cannot detect identical cards itself.
+		foreach ( WC()->cart->get_cart() as $item ) {
+			$card = $item[ self::META ] ?? [];
+			if ( (int) $item['product_id'] === (int) $product_id
+				&& ( $card['design'] ?? '' ) === Design::ID
+				&& ( $card['design_version'] ?? null ) === Design::VERSION
+				&& ( $card['fields'] ?? null ) === $fields ) {
+				wc_add_notice( 'هذه الدعوة بنفس التفاصيل موجودة في السلة. يمكنك إتمام الطلب أو تغيير تفاصيل الدعوة.', 'error' );
+				return false;
+			}
+		}
 		return true;
 	}
 

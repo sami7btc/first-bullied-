@@ -228,17 +228,25 @@
 				if (event.target === dialog) dialog.close();
 			});
 			confirm.addEventListener('click', () => {
-				approved = true;
+				if (!dialog.open || confirm.disabled) return;
+				confirm.disabled = true;
 				dialog.close();
-				form.requestSubmit(submit);
-				approved = false;
+				approved = true;
+				try {
+					form.requestSubmit(submit);
+				} finally {
+					approved = false;
+				}
 			});
 			form.addEventListener('submit', (event) => {
 				if (approved || !submit || (event.submitter && event.submitter !== submit)) return;
+				// Blocksy can send an AJAX request even for a cancelled submit.
+				// Only the confirmed submit should reach the theme.
 				event.preventDefault();
+				event.stopImmediatePropagation();
 				record();
 				openReview(true);
-			});
+			}, true);
 		} else {
 			for (const button of enlarge) button.hidden = true;
 		}
