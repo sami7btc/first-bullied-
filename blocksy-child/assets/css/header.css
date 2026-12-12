@@ -161,14 +161,10 @@
 		gap: .15rem;
 		min-height: 4rem;
 	}
-	.wajhat-header__row .wajhat-wordmark { justify-self: start; }
+	.wajhat-header__row .wajhat-wordmark { justify-self: start; width: min(48vw, 12rem); }
 	.wajhat-header__action-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 	.wajhat-header__actions { gap: 0; }
 	.wajhat-header__search-mobile { display: inline-flex; }
 	.wajhat-header__account { display: none; }
 	:is(.wajhat-header__count--cart, .wajhat-header__count--favorite) { position: absolute; top: .16rem; inset-inline-end: .1rem; min-width: 1.02rem; min-height: 1.02rem; font-size: .65rem; }
-}
-@media (max-width: 390px) {
-	.wajhat-header__row .wajhat-wordmark__mark { display: none; }
-	.wajhat-header .wajhat-wordmark { font-size: 1.12rem; }
 }

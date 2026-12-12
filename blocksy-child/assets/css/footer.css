@@ -3,7 +3,6 @@
 .wajhat-footer__mobile { padding-block: 1.75rem 1.2rem; }
 .wajhat-footer__intro p { color: var(--wajhat-footer-muted); max-width: 17rem; margin-block: .8rem 0; }
 .wajhat-footer :is(a, h2), .wajhat-footer .wajhat-wordmark { color: var(--wajhat-footer-text); }
-.wajhat-footer .wajhat-wordmark__mark { background: #fff5f3; color: var(--wajhat-accent-hover); }
 .wajhat-footer__group h2 { font: 700 1.1rem var(--wajhat-font); margin: 0 0 .65rem; }
 .wajhat-footer__group ul { margin: 0; padding: 0; list-style: none; }
 .wajhat-footer__group .sub-menu { padding-inline-start: .75rem; }

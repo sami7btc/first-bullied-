@@ -1,7 +1,7 @@
 <?php defined( 'ABSPATH' ) || exit; ?>
 <div class="wajhat-container wajhat-mobile wajhat-footer__mobile">
 	<div class="wajhat-footer__intro">
-		<?php get_template_part( 'template-parts/chrome/wordmark' ); ?>
+		<?php get_template_part( 'template-parts/chrome/wordmark', null, [ 'footer' => true ] ); ?>
 		<p>دعوات رقمية تخصّصها بتفاصيل مناسبتك وتشاركها مع ضيوفك.</p>
 	</div>
 	<div class="wajhat-footer__mobile-links">
