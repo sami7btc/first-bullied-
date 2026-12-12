@@ -2,6 +2,9 @@
 use Wajhat\Cards\Design;
 
 defined( 'ABSPATH' ) || exit;
+?>
+<input type="hidden" name="wajhat_card[layout]" maxlength="1600" value="<?php echo esc_attr( $values['layout'] ?? '' ); ?>" data-card-layout>
+<?php
 foreach ( Design::choices() as $key => $choice ) :
 	$value = $values[ $key ] ?? array_key_first( $choice['options'] );
 	?>

@@ -37,20 +37,33 @@
 		});
 	}
 
-	function drawText(ctx, family, value, y, targetSize, maxWidth, maxLines, maxHeight) {
+	const inks = { wine: '#792544', green: '#344d36', brown: '#724328', black: '#191719' };
+	const clamp = (n, low, high) => Math.max(low, Math.min(high, n));
+
+	function drawText(ctx, family, value, y, targetSize, maxWidth, maxLines, maxHeight, style, top, bottom) {
+		targetSize *= (style.size || 100) / 100;
 		let size = targetSize;
 		let lines = [];
 		let spacing;
 		for (; size >= 14; size -= 2) {
 			ctx.font = size + 'px ' + family;
 			lines = wrap(ctx, value, maxWidth, maxLines);
-			spacing = size * 1.33;
+			spacing = size * ((style.spacing || 133) / 100);
 			if (lines.length <= maxLines && lines.length * spacing <= maxHeight) break;
 		}
 		if (size < 14) throw new Error('Card copy exceeds the layout.');
+		const half = Math.max(...lines.map(line => ctx.measureText(line).width), 0) / 2;
+		const radius = lines.length * spacing / 2;
+		const alignment = style.align || 'center';
+		const base = alignment === 'center' ? 600 : alignment === 'right' ? 1060 - half : 140 + half;
+		const x = clamp(base + (style.x || 0), 100 + half, 1100 - half);
+		const cy = clamp(y + (style.y || 0), top + radius, bottom - radius);
+		ctx.textAlign = alignment;
+		const anchor = alignment === 'center' ? x : alignment === 'right' ? x + half : x - half;
 		lines.forEach((line, index) => {
-			ctx.fillText(line, width / 2, y + (index - (lines.length - 1) / 2) * spacing);
+			ctx.fillText(line, anchor, cy + (index - (lines.length - 1) / 2) * spacing);
 		});
+		return { x, cy, half, radius, adjusted: x !== base + (style.x || 0) || cy !== y + (style.y || 0) || size < targetSize };
 	}
 
 	function dateLine(date, time) {
@@ -88,10 +101,7 @@
 		}
 	}
 
-	window.wajhatRenderWeddingNoorV2 = async (fields, { preview = false } = {}) => {
-		const palette = palettes[fields.palette] || palettes.ivory;
-		const family = fonts[fields.font] || fonts.naskh;
-		const scale = sizes[fields.text_size] || sizes.normal;
+	async function loadFont(family) {
 		const fontKey = '60px ' + family;
 		if (!requestedFonts.has(fontKey)) {
 			const request = document.fonts.load(fontKey, 'دعوة زفاف').then((faces) => {
@@ -103,6 +113,16 @@
 			requestedFonts.set(fontKey, request);
 		}
 		await requestedFonts.get(fontKey);
+	}
+
+	window.wajhatRenderWeddingNoorV2 = async (fields, { preview = false } = {}) => {
+		const palette = palettes[fields.palette] || palettes.ivory;
+		const family = fonts[fields.font] || fonts.naskh;
+		const scale = sizes[fields.text_size] || sizes.normal;
+		const layout = JSON.parse(fields.layout || '{}');
+		const families = new Set([family]);
+		for (const style of Object.values(layout)) families.add(fonts[style.font] || family);
+		await Promise.all([...families].map(loadFont));
 
 		const canvas = document.createElement('canvas');
 		canvas.width = preview ? width / 2 : width;
@@ -117,11 +137,17 @@
 		ctx.textAlign = 'center';
 		ctx.textBaseline = 'middle';
 		ctx.direction = 'rtl';
-		drawText(ctx, family, fields.title || 'دعوة زفاف', 300, 68 * scale, 920, 2, 185);
-		drawText(ctx, family, fields.names || 'لينا وراشد', 610, 122 * scale, 950, 2, 280);
-		drawText(ctx, family, fields.message || 'بحضوركم تكتمل فرحتنا', 946, 63 * scale, 920, 4, 285);
-		drawText(ctx, family, dateLine(fields.date || '', fields.time || ''), 1222, 60 * scale, 920, 2, 165);
-		drawText(ctx, family, fields.venue || 'مكان المناسبة', 1435, 60 * scale, 920, 2, 170);
+		canvas.regions = {};
+		function line(key, text, y, size, maxWidth, lines, maxHeight, top, bottom) {
+			const style = layout[key] || {};
+			ctx.fillStyle = inks[style.ink] || palette.ink;
+			canvas.regions[key] = drawText(ctx, fonts[style.font] || family, text, y, size * scale, maxWidth, lines, maxHeight, style, top, bottom);
+		}
+		line('title', fields.title || 'دعوة زفاف', 300, 68, 920, 2, 185, 165, 440);
+		line('names', fields.names || 'لينا وراشد', 610, 122, 950, 2, 280, 450, 785);
+		line('message', fields.message || 'بحضوركم تكتمل فرحتنا', 946, 63, 920, 4, 285, 795, 1110);
+		line('date', dateLine(fields.date || '', fields.time || ''), 1222, 60, 920, 2, 165, 1120, 1320);
+		line('venue', fields.venue || 'مكان المناسبة', 1435, 60, 920, 2, 170, 1330, 1525);
 		if (preview) {
 			ctx.save();
 			ctx.textAlign = 'left';

@@ -63,6 +63,45 @@ final class Card_Fields {
 				$values[ $key ] = $value;
 			}
 		}
+		if ( 2 === $version && isset( $input['layout'] ) && '' !== $input['layout'] ) {
+			$layout = self::layout( $input['layout'] );
+			if ( ! $layout ) {
+				return new \WP_Error( 'wajhat_layout', 'راجع تنسيق النصوص أو أعد ضبطه.' );
+			}
+			$values['layout'] = wp_json_encode( $layout );
+		}
 		return $values;
+	}
+
+	private static function layout( $raw ) {
+		if ( ! is_string( $raw ) || strlen( $raw ) > 1600 ) {
+			return false;
+		}
+		$items = json_decode( $raw, true, 4 );
+		$keys = [ 'title', 'names', 'message', 'date', 'venue' ];
+		if ( ! is_array( $items ) || array_diff( array_keys( $items ), $keys ) ) {
+			return false;
+		}
+		$ranges = [ 'size' => [ 70, 140 ], 'x' => [ -400, 400 ], 'y' => [ -120, 120 ], 'spacing' => [ 120, 170 ] ];
+		$options = [
+			'font' => [ 'auto', 'naskh', 'tajawal' ],
+			'align' => [ 'center', 'right', 'left' ],
+			'ink' => [ 'auto', 'wine', 'green', 'brown', 'black' ],
+		];
+		foreach ( $items as $style ) {
+			if ( ! is_array( $style ) || ! $style || array_diff_key( $style, $ranges, $options ) ) {
+				return false;
+			}
+			foreach ( $style as $key => $value ) {
+				if ( isset( $ranges[ $key ] ) ) {
+					if ( ! is_int( $value ) || $value < $ranges[ $key ][0] || $value > $ranges[ $key ][1] ) {
+						return false;
+					}
+				} elseif ( ! in_array( $value, $options[ $key ], true ) ) {
+					return false;
+				}
+			}
+		}
+		return $items;
 	}
 }

@@ -60,7 +60,8 @@
 .wajhat-studio canvas { width: 100%; height: auto; aspect-ratio: 5 / 7; display: block; background: #f6ecdf; }
 .wajhat-studio__hotspot {
 	position: absolute;
-	inset-inline: 9%;
+	left: 9%;
+	width: 82%;
 	height: 11%;
 	min-height: 0;
 	padding: 0;
@@ -75,6 +76,39 @@
 .wajhat-studio__hotspot--message { top: 47%; height: 18%; }
 .wajhat-studio__hotspot--date { top: 68%; }
 .wajhat-studio__hotspot--venue { top: 82%; }
+.wajhat-modes {
+	display: flex;
+	gap: .2rem;
+	padding: .22rem;
+	border-radius: .65rem;
+	background: var(--studio-paper);
+	border: 1px solid var(--studio-border);
+}
+.wajhat-modes button, .wajhat-layout-tools button {
+	border: 0;
+	padding: .45rem .7rem;
+	min-height: 42px;
+	border-radius: .45rem;
+	background: var(--studio-paper);
+	color: var(--studio-accent);
+	font: inherit;
+	cursor: pointer;
+}
+.wajhat-modes button[aria-pressed="true"] { background: var(--studio-accent); color: white; }
+.is-advanced .wajhat-studio__hotspot { touch-action: none; cursor: grab; }
+.is-advanced .wajhat-studio__hotspot:active { cursor: grabbing; }
+.is-advanced .wajhat-studio__hotspot.is-selected { border-color: var(--studio-accent); background: #ffffff25; }
+.wajhat-layout-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; margin-bottom: .65rem; }
+.wajhat-layout-pair label { font-weight: 700; }
+.wajhat-layout-pair select { display: block; width: 100%; margin-top: .25rem; }
+.wajhat-layout-tools output { float: left; color: var(--studio-accent); font-variant-numeric: tabular-nums; }
+.wajhat-layout-tools.wajhat-studio__fields > label input[type="range"] {
+	accent-color: var(--studio-accent);
+	min-height: 30px;
+	padding: 0;
+	border: none;
+	cursor: pointer;
+}
 .wajhat-studio__stage-footer, .wajhat-studio__draft { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem; width: 100%; font-size: .87rem; color: #6d575b; }
 .wajhat-studio__error { color: var(--studio-accent); margin: 0; }
 .wajhat-studio__panel { grid-column: 1; grid-row: 1; min-width: 0; padding: clamp(.8rem, 2vw, 1.35rem); }
@@ -122,4 +156,16 @@
 		cursor: pointer;
 	}
 	.wajhat-studio__mini canvas { width: 2.05rem; }
+	.wajhat-modes { order: 3; width: 100%; }
+	.wajhat-modes button { flex: 1; padding-inline: .15rem; font-size: .92rem; }
+	.wajhat-studio.is-advanced .wajhat-studio__stage {
+		position: sticky;
+		top: 0;
+		z-index: 4;
+		padding: .55rem;
+	}
+	.wajhat-studio.is-advanced .wajhat-studio__art { width: min(100%, 24dvh, 15rem); }
+	.wajhat-studio.is-advanced .wajhat-studio__mini { display: none; }
+	.wajhat-studio.is-advanced .wajhat-studio__stage-footer { display: grid; grid-template-columns: 1fr auto; font-size: .79rem; }
+	.wajhat-studio.is-advanced :is(input,select,textarea) { scroll-margin-block: 45dvh 6rem; }
 }

@@ -81,6 +81,7 @@
 					stage.getContext('2d').drawImage(artwork, 0, 0);
 					thumbnail.getContext('2d').drawImage(artwork, 0, 0, thumbnail.width, thumbnail.height);
 					stage.setAttribute('aria-label', artworkLabel(values));
+					layout.position(artwork.regions);
 					renderError.hidden = true;
 				} catch {
 					if (generation === revision) renderError.hidden = false;
@@ -128,7 +129,9 @@
 			}
 		}
 
+		const layout = window.wajhatLayout(studio, record, openTab);
 		apply(draft.load(key));
+		layout.sync();
 		history = [JSON.stringify(gather())];
 		studio.classList.add('is-ready');
 		for (const element of studio.querySelectorAll('[data-studio-enhanced]')) element.hidden = false;
@@ -152,6 +155,7 @@
 		}
 		for (const button of studio.querySelectorAll('[data-focus-field]')) {
 			button.addEventListener('click', () => {
+				if (layout.select(button.dataset.focusField)) return;
 				openTab('details');
 				studio.querySelector('[data-card-field="' + button.dataset.focusField + '"]').focus();
 			});
@@ -172,6 +176,7 @@
 				record();
 				position = Math.min(history.length - 1, Math.max(0, position + step));
 				apply(JSON.parse(history[position]));
+				layout.sync();
 				updateHistoryButtons();
 				store();
 				render();
@@ -189,13 +194,18 @@
 		studio.querySelector('[data-studio-reset]').addEventListener('click', () => {
 			record();
 			apply(defaults);
+			layout.quick();
+			layout.sync();
 			record();
 			store();
 			render();
 			openTab('details');
 		});
 		form.addEventListener('invalid', (event) => {
-			if (studio.contains(event.target)) openTab('details');
+			if (studio.contains(event.target)) {
+				layout.quick();
+				openTab('details');
+			}
 		}, true);
 
 		const viewport = window.visualViewport;

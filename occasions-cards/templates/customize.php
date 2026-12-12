@@ -10,6 +10,10 @@ $example_fields = Card_Fields::schema( $version );
 <section class="wajhat-studio" dir="rtl" data-wajhat-studio data-draft="<?php echo esc_attr( $product->get_id() . '-' . Design::ID ); ?>" aria-labelledby="<?php echo esc_attr( $prefix ); ?>-heading">
 	<header class="wajhat-studio__toolbar">
 		<h2 id="<?php echo esc_attr( $prefix ); ?>-heading">محرّر الدعوة</h2>
+		<div class="wajhat-modes" role="group" aria-label="وضع التخصيص" data-studio-enhanced hidden>
+			<button type="button" data-mode="quick" aria-pressed="true">تخصيص سريع</button>
+			<button type="button" data-mode="advanced" aria-pressed="false">تخصيص متقدم</button>
+		</div>
 		<div class="wajhat-studio__history" data-studio-enhanced hidden>
 			<button type="button" data-studio-undo disabled>تراجع</button>
 			<button type="button" data-studio-redo disabled>إعادة</button>
@@ -24,7 +28,7 @@ $example_fields = Card_Fields::schema( $version );
 				<?php endforeach; ?>
 			</div>
 			<div class="wajhat-studio__stage-footer">
-				<span>اضغط على النص لتعدّله</span>
+				<span data-studio-hint>اضغط على النص لتعدّله</span>
 				<button type="button" data-studio-enlarge>معاينة مكبّرة</button>
 			</div>
 			<p class="wajhat-studio__error" data-studio-render-error role="status" hidden>تعذّر تحميل المعاينة. حدّث الصفحة وحاول مرة ثانية.</p>
@@ -35,6 +39,7 @@ $example_fields = Card_Fields::schema( $version );
 				<span>عرض المعاينة</span>
 			</button>
 			<?php wp_nonce_field( 'wajhat_card_' . $product->get_id(), 'wajhat_nonce' ); ?>
+			<?php require __DIR__ . '/layout-tools.php'; ?>
 			<div class="wajhat-studio__tabs" role="tablist" aria-label="أدوات التخصيص" data-studio-enhanced hidden>
 				<button type="button" role="tab" aria-selected="true" aria-controls="<?php echo esc_attr( $prefix ); ?>-details" id="<?php echo esc_attr( $prefix ); ?>-details-tab" data-studio-tab="details">تفاصيل الدعوة</button>
 				<button type="button" role="tab" aria-selected="false" aria-controls="<?php echo esc_attr( $prefix ); ?>-style" id="<?php echo esc_attr( $prefix ); ?>-style-tab" data-studio-tab="style" tabindex="-1">المظهر</button>
@@ -48,6 +53,10 @@ $example_fields = Card_Fields::schema( $version );
 						<option>بحضوركم تكتمل فرحتنا</option>
 						<option>يسرّنا حضوركم ومشاركتكم فرحتنا</option>
 						<option>بكل الحب ندعوكم لمشاركتنا أجمل لحظاتنا</option>
+						<option>بفرحٍ يملأ قلوبنا ندعوكم لحضور حفل زفافنا</option>
+						<option>بكل فخر أدعوكم لمشاركتي فرحة تخرجي</option>
+						<option>بكل حب ندعوكم لمشاركتنا فرحة استقبال مولودنا</option>
+						<option>عيدنا أجمل بجمعتكم، ننتظركم بكل حب</option>
 					</select>
 				</label>
 			</div>
