@@ -10,6 +10,10 @@ if ( ! $about && ! $email && ! $has_account ) {
 <div class="wajhat-footer__group wajhat-footer__support">
 	<h2>المساعدة</h2>
 	<ul>
+		<li><a href="<?php echo esc_url( home_url( '/#faq' ) ); ?>">الأسئلة الشائعة</a></li>
+		<?php if ( shortcode_exists( 'wajhat_card_demo' ) ) : ?>
+			<li><a href="<?php echo esc_url( home_url( '/#try-card' ) ); ?>">جرّب التخصيص</a></li>
+		<?php endif; ?>
 		<?php if ( $has_account ) : ?>
 			<li><a href="<?php echo esc_url( wc_get_account_endpoint_url( 'orders' ) ); ?>">طلباتي وتنزيلاتي</a></li>
 		<?php endif; ?>

@@ -6,7 +6,7 @@ $questions = [
 	'كيف أشارك الدعوة؟'       => 'نزّل صورة البطاقة أو ملف PDF وأرسله لضيوفك عبر تطبيق المراسلة الذي تستخدمه.',
 ];
 ?>
-<section class="wajhat-container wajhat-section wajhat-faq">
+<section id="faq" class="wajhat-container wajhat-section wajhat-faq">
 	<h2 class="wajhat-section__title wajhat-section__title--center">أسئلة شائعة</h2>
 	<?php foreach ( $questions as $question => $answer ) : ?>
 		<details>

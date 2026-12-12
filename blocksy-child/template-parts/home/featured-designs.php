@@ -6,22 +6,36 @@ if ( ! function_exists( 'wc_get_products' ) ) {
 $query = [
 	'status'     => 'publish',
 	'visibility' => 'catalog',
-	'limit'      => 8,
+	'limit'      => 4,
 	'orderby'    => 'date',
 	'order'      => 'DESC',
 ];
-$is_visible = static function ( $design ) {
-	return $design->is_visible();
+$visible = static function ( $design ) {
+	return $design && $design->is_visible() && ! post_password_required( $design->get_id() );
 };
-$designs = array_filter( wc_get_products( $query + [ 'featured' => true ] ), $is_visible );
-$heading = 'تصاميم مختارة لك';
-if ( ! $designs ) {
-	$designs = array_filter( wc_get_products( $query ), $is_visible );
-	$heading = 'أحدث التصاميم';
+$popular_ids = get_posts( [
+	'post_type'      => 'product',
+	'post_status'    => 'publish',
+	'fields'         => 'ids',
+	'posts_per_page' => 8,
+	'meta_key'       => 'total_sales',
+	'meta_value'     => 0,
+	'meta_compare'   => '>',
+	'meta_type'      => 'NUMERIC',
+	'orderby'        => 'meta_value_num',
+	'order'          => 'DESC',
+] );
+$popular = array_slice( array_filter( array_map( 'wc_get_product', $popular_ids ), $visible ), 0, 4 );
+$heading = 'الأكثر طلبًا';
+if ( ! $popular ) {
+	$popular = array_filter( wc_get_products( $query + [ 'featured' => true ] ), $visible );
+	$heading = 'تصاميم مختارة لك';
 }
-if ( ! $designs ) {
-	return;
-}
+$recent = array_filter( wc_get_products( $query + [ 'exclude' => array_map( static function ( $product ) { return $product->get_id(); }, $popular ) ] ), $visible );
+foreach ( [ $heading => $popular, 'أحدث التصاميم' => $recent ] as $heading => $designs ) :
+	if ( ! $designs ) {
+		continue;
+	}
 ?>
 <section class="wajhat-container wajhat-section wajhat-featured">
 	<h2 class="wajhat-section__title"><?php echo esc_html( $heading ); ?></h2>
@@ -30,5 +44,8 @@ if ( ! $designs ) {
 			<?php get_template_part( 'template-parts/catalog/product-card', null, [ 'product' => $design ] ); ?>
 		<?php endforeach; ?>
 	</ul>
+	<?php if ( ! $recent || $designs === $recent ) : ?>
 	<div class="wajhat-featured__more"><a class="wajhat-button wajhat-button--outline" href="<?php echo esc_url( wajhat_catalog_url() ); ?>">عرض جميع التصاميم</a></div>
+	<?php endif; ?>
 </section>
+<?php endforeach; ?>

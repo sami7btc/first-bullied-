@@ -1,4 +1,5 @@
 <?php defined( 'ABSPATH' ) || exit; ?>
+<div class="wajhat-notice" dir="rtl">صمّم دعوتك في دقائق <span aria-hidden="true">✦</span> حمّلها صورة أو PDF</div>
 <div class="wajhat-header" id="wajhat-site-top" dir="rtl" data-wajhat-header>
 	<div class="wajhat-container wajhat-header__row">
 		<?php get_template_part( 'template-parts/header/mobile' ); ?>
@@ -30,6 +31,7 @@
 		</div>
 	</div>
 	<?php get_template_part( 'template-parts/header/desktop' ); ?>
+	<?php get_template_part( 'template-parts/header/suggestions' ); ?>
 	<dialog class="wajhat-header-dialog wajhat-header-dialog--menu" data-wajhat-menu-dialog aria-label="قائمة الجوال"></dialog>
 	<dialog class="wajhat-header-dialog wajhat-header-dialog--search" data-wajhat-search-dialog aria-labelledby="wajhat-search-title">
 		<header class="wajhat-header-dialog__heading">

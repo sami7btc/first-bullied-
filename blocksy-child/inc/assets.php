@@ -2,7 +2,7 @@
 defined( 'ABSPATH' ) || exit;
 
 add_action( 'wp_enqueue_scripts', function () {
-	$styles = [ 'tokens', 'base', 'header', 'occasion-navigation', 'footer' ];
+	$styles = [ 'tokens', 'base', 'header', 'occasion-navigation', 'footer', 'discovery' ];
 	if ( is_front_page() ) {
 		$styles[] = 'home';
 	}
@@ -37,6 +37,10 @@ add_action( 'wp_enqueue_scripts', function () {
 	}
 
 	$styles[] = 'storefront';
+	foreach ( [ 'suggestions', 'quick-view' ] as $feature ) {
+		$path = '/assets/js/' . $feature . '.js';
+		wp_enqueue_script( 'wajhat-' . $feature, get_stylesheet_directory_uri() . $path, [], (string) filemtime( get_stylesheet_directory() . $path ), true );
+	}
 	$script = '/assets/js/storefront.js';
 	wp_enqueue_script( 'wajhat-storefront', get_stylesheet_directory_uri() . $script, [], (string) filemtime( get_stylesheet_directory() . $script ), true );
 

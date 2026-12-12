@@ -11,5 +11,5 @@ if ( ! $popular ) {
 ?>
 <nav class="wajhat-home-types wajhat-container" aria-label="اختصارات أنواع البطاقات">
 	<ul><?php get_template_part( 'template-parts/chrome/occasion-items', null, [ 'items' => $popular ] ); ?></ul>
-	<a href="#occasions">تصفّح كل المناسبات <span aria-hidden="true">↓</span></a>
+	<a href="<?php echo esc_url( wajhat_catalog_url() ); ?>">كل التصاميم <span aria-hidden="true">←</span></a>
 </nav>
