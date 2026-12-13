@@ -17,6 +17,18 @@ window.wajhatLayout = (studio, record, openTab) => {
 	let regions;
 	picker.value = 'names';
 
+	function openTool(name) {
+		studio.dataset.toolActive = name;
+		for (const tab of tools.querySelectorAll('[data-tool]')) {
+			tab.setAttribute('aria-pressed', String(tab.dataset.tool === name));
+		}
+		for (const pane of tools.querySelectorAll('[data-pane]')) pane.hidden = pane.dataset.pane !== name;
+		find('[data-layer-status]').textContent = '';
+		if (regions) position(regions);
+	}
+	for (const tab of tools.querySelectorAll('[data-tool]')) tab.onclick = () => openTool(tab.dataset.tool);
+	openTool('text');
+
 	function refresh() {
 		const style = layout[picker.value] || {};
 		for (const control of properties) {
@@ -66,7 +78,9 @@ window.wajhatLayout = (studio, record, openTab) => {
 			button.style.top = (box.cy - height / 2) / 16.8 + '%';
 		}
 		hint.textContent = advanced ? 'اختر النص واسحبه داخل مساحته' : 'اضغط على النص لتعدّله';
-		if (advanced && boxes[picker.value].adjusted) hint.textContent = 'ضُبط الحجم أو الموضع ليتّسع النص داخل مساحته';
+		if (advanced && studio.dataset.toolActive !== 'text') {
+			hint.textContent = 'اسحب العنصر لتحريكه أو اضغط عليه لتعديله';
+		} else if (advanced && boxes[picker.value].adjusted) hint.textContent = 'ضُبط الحجم أو الموضع ليتّسع النص داخل مساحته';
 	}
 
 	function showFields() {
@@ -92,6 +106,7 @@ window.wajhatLayout = (studio, record, openTab) => {
 
 	function select(name) {
 		if (!advanced) return false;
+		openTool('text');
 		if (picker.value !== name) {
 			picker.value = name;
 			showFields();
@@ -150,5 +165,5 @@ window.wajhatLayout = (studio, record, openTab) => {
 			record();
 		});
 	}
-	return { sync, position, select, quick: () => mode(false) };
+	return { sync, position, select, openTool, quick: () => mode(false) };
 };

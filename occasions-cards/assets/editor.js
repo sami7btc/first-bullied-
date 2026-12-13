@@ -134,8 +134,8 @@
 			}
 		}
 
-		const layers = window.wajhatLayers(studio, record);
 		const layout = window.wajhatLayout(studio, record, openTab);
+		const layers = window.wajhatLayers(studio, record, layout.openTool);
 		apply(draft.load(key));
 		layout.sync();
 		layers.sync();

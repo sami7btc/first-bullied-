@@ -1,4 +1,4 @@
-window.wajhatLayers = (studio, record) => {
+window.wajhatLayers = (studio, record, openTool) => {
 	const find = selector => studio.querySelector(selector);
 	const art = find('.wajhat-studio__art');
 	const stack = find('[data-stack]');
@@ -17,6 +17,8 @@ window.wajhatLayers = (studio, record) => {
 
 	function refresh() {
 		const active = items[selected];
+		find('[data-empty]').hidden = items.length > 1;
+		find('[data-clone]').disabled = active.kind === 'photo' || items.length >= 9;
 		find('[data-layer-tools]').hidden = items.length === 1;
 		find('[data-transform]').hidden = remove.disabled = active === 'text';
 		upload.textContent = hasPhoto() ? 'تبديل الصورة' : '＋ صورة';
@@ -64,10 +66,11 @@ window.wajhatLayers = (studio, record) => {
 		node.setAttribute('aria-label', labels[item.kind] + ' ' + (index + 1));
 		art.append(node);
 		let drag;
-		node.onclick = () => { selected = index; refresh(); };
+		node.onclick = () => { openTool('layers'); selected = index; refresh(); };
 		node.onpointerdown = event => {
 			if (!event.isPrimary || event.button !== 0) return;
 			record();
+			openTool('layers');
 			selected = index;
 			refresh();
 			drag = { id:event.pointerId, x:item.x, y:item.y, left:event.clientX, top:event.clientY };
@@ -84,6 +87,7 @@ window.wajhatLayers = (studio, record) => {
 			const delta = {ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[event.key];
 			if (!delta) return;
 			event.preventDefault();
+			openTool('layers');
 			selected = index;
 			item.x += delta[0] * (event.shiftKey ? 20 : 5);
 			item.y += delta[1] * (event.shiftKey ? 20 : 5);
@@ -95,6 +99,7 @@ window.wajhatLayers = (studio, record) => {
 	function rebuild() {
 		for (const node of handles) node?.remove();
 		handles = items.map(handle);
+		list.size = Math.min(4, items.length);
 		list.replaceChildren(...items.map((item, i) => new Option((i + 1) + ' · ' + (item === 'text' ? 'نصوص البطاقة' : labels[item.kind]), i)).reverse());
 		refresh();
 	}
@@ -110,6 +115,7 @@ window.wajhatLayers = (studio, record) => {
 			return;
 		}
 		record();
+		openTool('layers');
 		status.textContent = 'اسحب العنصر على البطاقة أو عدّل موضعه من الأدوات.';
 		if (data) photo.value = data;
 		if (existing >= 0) selected = existing;
@@ -139,6 +145,23 @@ window.wajhatLayers = (studio, record) => {
 		selected = next;
 		commit();
 	};
+	for (const tool of ['center', 'clone', 'reset-shape']) {
+		find('[data-' + tool + ']').onclick = () => {
+			const active = items[selected];
+			if (active === 'text') return;
+			record();
+			if (tool === 'center') active.x = 600;
+			if (tool === 'reset-shape') {
+				active.size = active.kind === 'photo' ? 320 : 148;
+				active.angle = 0;
+			}
+			if (tool === 'clone') {
+				if (active.kind === 'photo' || items.length >= 9) return;
+				items.splice(++selected, 0, { ...active, x:active.x + (active.x > 600 ? -80 : 80), y:active.y + (active.y > 840 ? -80 : 80) });
+			}
+			commit();
+		};
+	}
 	remove.onclick = () => {
 		if (items[selected] === 'text') return;
 		record();
