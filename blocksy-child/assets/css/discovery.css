@@ -24,6 +24,7 @@
 .wajhat-footer__bottom { font-size:.92rem; }
 @media(min-width:768px) {
  #header:has(.wajhat-header) { position:sticky; top:calc(var(--wp-admin--admin-bar--height, 0px) - 2.05rem); z-index:50; }
+ #header:has(.wajhat-compact) { top:var(--wp-admin--admin-bar--height, 0px); }
  html:has(.wajhat-header) { scroll-padding-top:10rem; }
 }
 .wajhat-dock { display:none; }
