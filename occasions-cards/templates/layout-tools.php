@@ -1,5 +1,6 @@
 <?php defined( 'ABSPATH' ) || exit; ?>
 <div class="wajhat-layout-tools wajhat-studio__fields" data-layout-tools hidden>
+	<?php require __DIR__ . '/layer-tools.php'; ?>
 	<label><span>النص المحدد</span>
 		<select data-layout-field>
 			<?php foreach ( [ 'title', 'names', 'message', 'date', 'venue' ] as $key ) : ?>

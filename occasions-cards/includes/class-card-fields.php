@@ -3,6 +3,8 @@ namespace Wajhat\Cards;
 
 defined( 'ABSPATH' ) || exit;
 
+require_once __DIR__ . '/class-layers.php';
+
 final class Card_Fields {
 	public static function schema( $version = 1 ) {
 		$fields = [
@@ -69,6 +71,13 @@ final class Card_Fields {
 				return new \WP_Error( 'wajhat_layout', 'راجع تنسيق النصوص أو أعد ضبطه.' );
 			}
 			$values['layout'] = wp_json_encode( $layout );
+		}
+		if ( 2 === $version && ( '' !== ( $input['layers'] ?? '' ) || '' !== ( $input['photo'] ?? '' ) ) ) {
+			$art = Layers::validate( $input['layers'] ?? '', $input['photo'] ?? '' );
+			if ( is_wp_error( $art ) ) {
+				return $art;
+			}
+			$values += $art;
 		}
 		return $values;
 	}

@@ -115,6 +115,58 @@
 		await requestedFonts.get(fontKey);
 	}
 
+	let lastPortrait;
+	async function drawLayers(ctx, layers, photo) {
+		for (const item of layers) {
+			const color = inks[item.ink] || ({ gold: '#ae8246', white: '#fff' })[item.ink];
+			ctx.save();
+			ctx.translate(item.x, item.y);
+			ctx.scale(item.size / 100, item.size / 100);
+			ctx.rotate(item.angle * Math.PI / 180);
+			ctx.fillStyle = ctx.strokeStyle = color;
+			ctx.lineWidth = 2;
+			ctx.lineCap = 'round';
+			ctx.beginPath();
+			switch (item.kind) {
+				case 'photo': {
+					if (!photo || photo.length > 131072) throw Error('Missing photo');
+					if (lastPortrait?.photo !== photo) {
+						const img = new Image();
+						img.src = 'data:image/jpeg;base64,' + photo;
+						lastPortrait = { photo, ready: img.decode().then(() => img) };
+					}
+					const img = await lastPortrait.ready;
+					ctx.arc(0, 0, 49, 0, 2 * Math.PI);
+					ctx.stroke();
+					ctx.clip();
+					ctx.drawImage(img, -49, -49, 98, 98);
+					break;
+				}
+				case 'heart':
+					ctx.fill(new Path2D('M0 40 C-6 31 -46 10 -45 -13 C-44 -36 -17 -43 0 -22 C17 -43 44 -36 45 -13 C46 10 6 31 0 40Z'));
+					break;
+				case 'spark':
+					ctx.fill(new Path2D('M0 -49 Q5 -5 43 0 Q5 5 0 49 Q-5 5 -43 0 Q-5 -5 0 -49Z'));
+					break;
+				case 'leaf':
+					ctx.stroke(new Path2D('M-29 36 Q-8 -3 26 -32'));
+					ctx.fill(new Path2D('M-20 21 Q-43 12 -24 -19 Q-13 2 -20 21 M-20 21 Q3 4 28 15 Q9 30 -20 21 M0 -5 Q-16 -20 0 -39 Q8 -27 0 -5 M0 -5 Q22 -22 40 -9 Q23 1 0 -5 M12 -18 Q13 -38 31 -35 Q31 -21 12 -18'));
+					break;
+				case 'bloom':
+					for (let i = 0; i < 8; i++) {
+						ctx.rotate(Math.PI / 4);
+						ctx.stroke(new Path2D('M0 -6 C-29 -57 29 -57 0 -6Z'));
+					}
+					ctx.beginPath();
+					ctx.arc(0, 0, 5, 0, 2 * Math.PI);
+					ctx.fill();
+					break;
+				default: throw Error('Unknown layer');
+			}
+			ctx.restore();
+		}
+	}
+
 	let lastImage;
 	function background(url) {
 		if (!lastImage || lastImage.url !== url) {
@@ -190,11 +242,16 @@
 			ctx.fillStyle = inks[style.ink] || palette.ink;
 			canvas.regions[key] = drawText(ctx, fonts[style.font] || family, text, y, size * scale, maxWidth, lines, maxHeight, style, top, bottom);
 		}
+		const layers = JSON.parse(fields.layers || '["text"]');
+		const text = layers.indexOf('text');
+		if (text < 0 || layers.length > 9) throw Error('Invalid layers');
+		await drawLayers(ctx, layers.slice(0, text), fields.photo);
 		line('title', fields.title || design.title || 'دعوة زفاف', 300, 68, 920, 2, 185, 165, 440);
 		line('names', fields.names || design.names || 'لينا وراشد', 610, 122, 950, 2, 280, 450, 785);
 		line('message', fields.message || design.message || 'بحضوركم تكتمل فرحتنا', 946, 63, 920, 4, 285, 795, 1110);
 		line('date', dateLine(fields.date || '', fields.time || ''), 1222, 60, 920, 2, 165, 1120, 1320);
 		line('venue', fields.venue || 'مكان المناسبة', 1435, 60, 920, 2, 170, 1330, 1525);
+		await drawLayers(ctx, layers.slice(text + 1), fields.photo);
 		if (preview) {
 			ctx.save();
 			ctx.textAlign = 'left';

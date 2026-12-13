@@ -81,8 +81,10 @@ final class Card_Revisions {
 		$revisions = $record ? json_decode( $record->revisions, true ) : [];
 		$revision = $revisions[ (int) ( $record->revision_count ?? 0 ) - 1 ] ?? null;
 		$fields = $revision['fields'] ?? $original;
-		if ( isset( $original['_template'] ) ) {
-			$fields['_template'] = $original['_template'];
+		foreach ( [ '_template', 'layers', 'photo' ] as $key ) {
+			if ( isset( $original[ $key ] ) ) {
+				$fields[ $key ] = $original[ $key ];
+			}
 		}
 		return $fields;
 	}
@@ -121,7 +123,7 @@ final class Card_Revisions {
 			return 'conflict';
 		}
 		$current = self::latest( $original, $record );
-		unset( $current['_template'] );
+		unset( $current['_template'], $current['layers'], $current['photo'], $fields['layers'], $fields['photo'] );
 		if ( $current === $fields ) {
 			return 'unchanged';
 		}

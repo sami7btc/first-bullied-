@@ -109,6 +109,10 @@
 		}
 
 		async function openReview(purchasing) {
+			if (layers.busy()) {
+				draftStatus.textContent = 'انتظر اكتمال تجهيز الصورة ثم راجع الدعوة.';
+				return;
+			}
 			const current = ++reviewRequest;
 			const values = gather();
 			dialog.querySelector('[data-review-title]').textContent = purchasing ? 'راجع دعوتك قبل الإضافة' : 'معاينة الدعوة';
@@ -130,9 +134,11 @@
 			}
 		}
 
+		const layers = window.wajhatLayers(studio, record);
 		const layout = window.wajhatLayout(studio, record, openTab);
 		apply(draft.load(key));
 		layout.sync();
+		layers.sync();
 		history = [JSON.stringify(gather())];
 		studio.classList.add('is-ready');
 		for (const element of studio.querySelectorAll('[data-studio-enhanced]')) element.hidden = false;
@@ -178,6 +184,7 @@
 				position = Math.min(history.length - 1, Math.max(0, position + step));
 				apply(JSON.parse(history[position]));
 				layout.sync();
+				layers.sync();
 				updateHistoryButtons();
 				store();
 				render();
@@ -197,6 +204,7 @@
 			apply(defaults);
 			layout.quick();
 			layout.sync();
+			layers.sync();
 			record();
 			store();
 			render();

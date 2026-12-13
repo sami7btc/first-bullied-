@@ -31,6 +31,21 @@
 		document.body.append(card);
 	}
 	if (results.size !== 5) throw Error('identical cards');
-	document.querySelector('output').textContent = 'PASS 5 previews PNG PDF';
+	bg.width = bg.height = 600;
+	ctx.fillStyle = '#457759';
+	ctx.fillRect(0, 0, 600, 600);
+	const photo = bg.toDataURL('image/jpeg').split(',')[1];
+	const shapes = ['photo', 'spark', 'bloom', 'heart', 'leaf'].map((kind, i) => ({
+		kind, size: 180, x: i < 2 ? 300 : i * 200, y: 480, ink: 'wine', angle: 20
+	}));
+	const render = layers => wajhatRenderCard({ photo, layers: JSON.stringify(['text', ...layers]) });
+	const front = await render(shapes);
+	const back = await render(shapes.reverse());
+	const green = canvas => canvas.getContext('2d').getImageData(300, 480, 1, 1).data[1];
+	if (green(front) >= green(back)) throw Error('Layer order');
+	const layeredPdf = new jspdf.jsPDF({unit:'mm',format:[100,140]});
+	layeredPdf.addImage(front.toDataURL(), 'PNG', 0, 0, 100, 140);
+	if (layeredPdf.output('blob').size < 5000) throw Error('Layered PDF');
+	document.querySelector('output').textContent = 'PASS 5 previews PNG PDF + photo and layer order';
 })().catch(error => document.querySelector('output').textContent = 'FAIL ' + error);
 </script>
