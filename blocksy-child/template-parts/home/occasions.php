@@ -1,28 +1,27 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 $categories = wajhat_home_occasions();
+$titles = [ 'wedding' => 'زواج', 'graduation' => 'تخرج', 'newborn' => 'مواليد', 'eid' => 'العيد' ];
+$more = array_diff_key( $categories, $titles );
 ?>
 <section id="occasions" class="wajhat-container wajhat-section">
-	<div class="wajhat-occasions-heading">
-		<h2 class="wajhat-section__title">تصفّح حسب المناسبة</h2>
-		<a href="<?php echo esc_url( wajhat_catalog_url() ); ?>">جميع التصاميم <span aria-hidden="true">←</span></a>
-	</div>
+	<h2 class="wajhat-section__title">وش مناسبتك؟</h2>
 	<ul class="wajhat-occasions">
-		<?php foreach ( $categories as $slug => $occasion ) : ?>
+		<?php foreach ( $titles as $slug => $title ) : ?>
 			<li class="wajhat-occasion-card">
-				<?php if ( $occasion['url'] ) : ?>
-					<a class="wajhat-occasion-card__cover" href="<?php echo esc_url( $occasion['url'] ); ?>">
-				<?php else : ?>
-					<div class="wajhat-occasion-card__cover">
-				<?php endif; ?>
-					<?php get_template_part( 'template-parts/chrome/occasion-image', null, [ 'occasion' => $occasion, 'slug' => $slug ] ); ?>
-					<span class="wajhat-occasion__label"><?php echo esc_html( $occasion['label'] ); ?></span>
-				<?php if ( $occasion['url'] ) : ?>
-					</a>
-				<?php else : ?>
-					</div>
-				<?php endif; ?>
+				<a class="wajhat-occasion-card__cover" href="<?php echo esc_url( $categories[ $slug ]['url'] ?: wajhat_catalog_url() ); ?>">
+					<img class="wajhat-occasion__image" width="480" height="480" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/arch-' . $slug . '.webp' ) ); ?>" alt="">
+					<span class="wajhat-occasion__label"><?php echo esc_html( $title ); ?></span>
+				</a>
 			</li>
 		<?php endforeach; ?>
 	</ul>
+	<?php if ( $more ) : ?>
+		<details class="wajhat-extra">
+			<summary>المزيد من المناسبات</summary>
+			<?php foreach ( $more as $occasion ) : ?>
+				<a href="<?php echo esc_url( $occasion['url'] ?: wajhat_catalog_url() ); ?>"><?php echo esc_html( $occasion['label'] ); ?></a>
+			<?php endforeach; ?>
+		</details>
+	<?php endif; ?>
 </section>

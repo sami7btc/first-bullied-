@@ -6,9 +6,11 @@ $occasions = wajhat_occasion_links();
 	<div class="wajhat-container wajhat-header__navigation-row">
 		<nav class="wajhat-occasion-nav" aria-label="القائمة الرئيسية">
 			<ul class="wajhat-occasion-nav__list">
+				<?php if ( empty( $args['compact'] ) ) : ?>
 				<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>" <?php if ( is_front_page() && ! wajhat_is_favorites() ) : ?>aria-current="page"<?php endif; ?>>الرئيسية</a></li>
+				<?php endif; ?>
 				<li><a href="<?php echo esc_url( wajhat_catalog_url() ); ?>" <?php if ( function_exists( 'is_shop' ) && is_shop() ) : ?>aria-current="page"<?php endif; ?>>جميع التصاميم</a></li>
-				<?php foreach ( array_slice( $occasions, 0, 5 ) as $occasion ) : ?>
+				<?php foreach ( array_slice( $occasions, 0, empty( $args['compact'] ) ? 5 : 0 ) as $occasion ) : ?>
 					<?php if ( ! wajhat_occasion_children( $occasion['term']->term_id ) ) : ?>
 						<?php get_template_part( 'template-parts/chrome/occasion-items', null, [ 'items' => [ $occasion ] ] ); ?>
 					<?php else : ?>
