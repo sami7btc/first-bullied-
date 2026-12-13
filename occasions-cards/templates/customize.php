@@ -4,10 +4,13 @@ use Wajhat\Cards\Design;
 
 defined( 'ABSPATH' ) || exit;
 $version = Design::VERSION;
+$design_id = $product->get_meta( Design::PRODUCT_META );
+$config = \Wajhat\Cards\Blueprints::for_view( \Wajhat\Cards\Blueprints::find( $design_id ) );
+$values = array_intersect_key( $config, array_flip( [ 'title', 'message', 'palette', 'font', 'layout' ] ) );
 $prefix = wp_unique_id( 'wajhat-studio-' );
 $example_fields = Card_Fields::schema( $version );
 ?>
-<section class="wajhat-studio" dir="rtl" data-wajhat-studio data-draft="<?php echo esc_attr( $product->get_id() . '-' . Design::ID ); ?>" aria-labelledby="<?php echo esc_attr( $prefix ); ?>-heading">
+<section class="wajhat-studio" dir="rtl" data-wajhat-studio data-blueprint="<?php echo esc_attr( wp_json_encode( $config ) ); ?>" data-draft="<?php echo esc_attr( $product->get_id() . '-' . $design_id ); ?>" aria-labelledby="<?php echo esc_attr( $prefix ); ?>-heading">
 	<header class="wajhat-studio__toolbar">
 		<h2 id="<?php echo esc_attr( $prefix ); ?>-heading">محرّر الدعوة</h2>
 		<div class="wajhat-modes" role="group" aria-label="وضع التخصيص" data-studio-enhanced hidden>
@@ -38,6 +41,7 @@ $example_fields = Card_Fields::schema( $version );
 				<canvas data-studio-thumbnail width="65" height="91" aria-hidden="true"></canvas>
 				<span>عرض المعاينة</span>
 			</button>
+			<input type="hidden" name="wajhat_template" value="<?php echo esc_attr( $design_id ); ?>">
 			<?php wp_nonce_field( 'wajhat_card_' . $product->get_id(), 'wajhat_nonce' ); ?>
 			<?php require __DIR__ . '/layout-tools.php'; ?>
 			<div class="wajhat-studio__tabs" role="tablist" aria-label="أدوات التخصيص" data-studio-enhanced hidden>

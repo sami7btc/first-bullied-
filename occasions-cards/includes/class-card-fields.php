@@ -73,7 +73,7 @@ final class Card_Fields {
 		return $values;
 	}
 
-	private static function layout( $raw ) {
+	public static function layout( $raw ) {
 		if ( ! is_string( $raw ) || strlen( $raw ) > 1600 ) {
 			return false;
 		}

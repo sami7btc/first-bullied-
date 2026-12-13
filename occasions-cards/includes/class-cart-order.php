@@ -31,6 +31,11 @@ final class Cart_Order {
 			return false;
 		}
 
+		$snapshot = Blueprints::snapshot( $product_id );
+		if ( is_wp_error( $snapshot ) ) {
+			wc_add_notice( $snapshot->get_error_message(), 'error' );
+			return false;
+		}
 		$fields = Card_Fields::from_request();
 		if ( is_wp_error( $fields ) ) {
 			wc_add_notice( $fields->get_error_message(), 'error' );
@@ -40,7 +45,7 @@ final class Cart_Order {
 		foreach ( WC()->cart->get_cart() as $item ) {
 			$card = $item[ self::META ] ?? [];
 			if ( (int) $item['product_id'] === (int) $product_id
-				&& ( $card['design'] ?? '' ) === Design::ID
+				&& ( $card['design'] ?? '' ) === $snapshot['design']
 				&& ( $card['design_version'] ?? null ) === Design::VERSION
 				&& ( $card['fields'] ?? null ) === $fields ) {
 				wc_add_notice( 'هذه الدعوة بنفس التفاصيل موجودة في السلة. يمكنك إتمام الطلب أو تغيير تفاصيل الدعوة.', 'error' );
@@ -69,10 +74,12 @@ final class Cart_Order {
 			throw new \Exception( $fields->get_error_message() );
 		}
 
-		$data[ self::META ] = [
+		$snapshot = Blueprints::snapshot( $product_id );
+		if ( is_wp_error( $snapshot ) ) {
+			throw new \Exception( $snapshot->get_error_message() );
+		}
+		$data[ self::META ] = $snapshot + [
 			'id'             => wp_generate_uuid4(),
-			'design'         => Design::ID,
-			'design_version' => Design::VERSION,
 			'fields'         => $fields,
 		];
 		return $data;

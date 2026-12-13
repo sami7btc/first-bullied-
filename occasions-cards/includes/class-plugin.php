@@ -17,6 +17,9 @@ final class Plugin {
 		require_once __DIR__ . '/class-delivery.php';
 		require_once __DIR__ . '/class-invitation-links.php';
 
+		require_once __DIR__ . '/class-blueprints.php';
+		require_once __DIR__ . '/class-studio.php';
+		Studio::register();
 		Admin::register();
 		Customizer::register();
 		Cart_Order::register();

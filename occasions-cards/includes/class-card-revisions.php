@@ -80,7 +80,11 @@ final class Card_Revisions {
 	public static function latest( $original, $record ) {
 		$revisions = $record ? json_decode( $record->revisions, true ) : [];
 		$revision = $revisions[ (int) ( $record->revision_count ?? 0 ) - 1 ] ?? null;
-		return $revision['fields'] ?? $original;
+		$fields = $revision['fields'] ?? $original;
+		if ( isset( $original['_template'] ) ) {
+			$fields['_template'] = $original['_template'];
+		}
+		return $fields;
 	}
 
 	public static function change_link( $item_id, $order_id, $enable ) {
@@ -116,7 +120,9 @@ final class Card_Revisions {
 		if ( $expected !== $count ) {
 			return 'conflict';
 		}
-		if ( self::latest( $original, $record ) === $fields ) {
+		$current = self::latest( $original, $record );
+		unset( $current['_template'] );
+		if ( $current === $fields ) {
 			return 'unchanged';
 		}
 

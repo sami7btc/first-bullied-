@@ -11,6 +11,7 @@
 				.map((control) => [fieldKey(control), control.value])
 		);
 		const defaults = gather();
+		const blueprint = JSON.parse(studio.dataset.blueprint || '{}');
 		const draft = window.wajhatStudioDraft;
 		const key = studio.dataset.draft;
 		const stage = studio.querySelector('[data-studio-canvas]');
@@ -76,7 +77,7 @@
 			frame = requestAnimationFrame(async () => {
 				const values = gather();
 				try {
-					const artwork = await window.wajhatRenderWeddingNoorV2(values, { preview: true });
+					const artwork = await window.wajhatRenderCard({ ...values, _template: blueprint }, { preview: true });
 					if (generation !== revision) return;
 					stage.getContext('2d').drawImage(artwork, 0, 0);
 					thumbnail.getContext('2d').drawImage(artwork, 0, 0, thumbnail.width, thumbnail.height);
@@ -117,7 +118,7 @@
 			reviewStatus.textContent = 'جاري تجهيز المعاينة…';
 			if (!dialog.open) dialog.showModal();
 			try {
-				const artwork = await window.wajhatRenderWeddingNoorV2(values, { preview: true });
+				const artwork = await window.wajhatRenderCard({ ...values, _template: blueprint }, { preview: true });
 				if (!dialog.open || current !== reviewRequest) return;
 				review.getContext('2d').drawImage(artwork, 0, 0);
 				review.setAttribute('aria-label', artworkLabel(values));

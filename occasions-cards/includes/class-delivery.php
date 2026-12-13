@@ -34,6 +34,9 @@ final class Delivery {
 			return null;
 		}
 		$fields = Card_Fields::validate( $card['fields'], $version );
+		if ( ! is_wp_error( $fields ) && ! empty( $card['template'] ) ) {
+			$fields['_template'] = Blueprints::for_view( $card['template'] );
+		}
 		return is_wp_error( $fields ) ? null : $fields;
 	}
 

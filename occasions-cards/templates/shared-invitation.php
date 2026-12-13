@@ -3,7 +3,7 @@ use Wajhat\Cards\Design;
 
 defined( 'ABSPATH' ) || exit;
 $styled = $fields && 2 === $version;
-$title = $fields ? ( ( $fields['title'] ?? '' ) ?: 'دعوة زفاف' ) : 'الدعوة غير متاحة';
+$title = $fields ? ( ( $fields['title'] ?? '' ) ?: ( $fields['_template']['title'] ?? 'دعوة زفاف' ) ) : 'الدعوة غير متاحة';
 ?>
 <!doctype html>
 <html lang="ar" dir="rtl">
@@ -26,7 +26,7 @@ $title = $fields ? ( ( $fields['title'] ?? '' ) ?: 'دعوة زفاف' ) : 'ال
 				<div class="wajhat-shared-card__copy">
 					<p class="wajhat-shared-card__kind"><?php echo esc_html( $title ); ?></p>
 					<h1><?php echo esc_html( $fields['names'] ); ?></h1>
-					<p class="wajhat-shared-card__message"><?php echo esc_html( $fields['message'] ?: 'بحضوركم تكتمل فرحتنا' ); ?></p>
+					<p class="wajhat-shared-card__message"><?php echo esc_html( $fields['message'] ?: ( $fields['_template']['message'] ?? 'بحضوركم تكتمل فرحتنا' ) ); ?></p>
 					<time datetime="<?php echo esc_attr( $fields['date'] ); ?>"><?php echo esc_html( $fields['date'] ); ?></time>
 					<?php if ( ! empty( $fields['time'] ) ) : ?><p><time datetime="<?php echo esc_attr( $fields['time'] ); ?>"><?php echo esc_html( $fields['time'] ); ?></time></p><?php endif; ?>
 					<p class="wajhat-shared-card__venue"><?php echo esc_html( $fields['venue'] ); ?></p>

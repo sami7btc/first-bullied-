@@ -118,7 +118,9 @@ window.wajhatLayout = (studio, record, openTab) => {
 	}
 	find('[data-layout-reset]').addEventListener('click', () => {
 		record();
-		delete layout[picker.value];
+		const initial = JSON.parse(JSON.parse(studio.dataset.blueprint || '{}').layout || '{}')[picker.value];
+		if (initial) layout[picker.value] = initial;
+		else delete layout[picker.value];
 		save();
 		record();
 	});

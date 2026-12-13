@@ -1,0 +1,18 @@
+.wajhat-builder { max-width: 1120px; color: #392925; }
+.wajhat-builder form { margin-block: 20px; }
+.wb-grid { display:grid; grid-template-columns: 1.2fr 1fr; gap:20px; align-items:start; }
+.wb-grid section, .wb-grid aside { padding:22px; background:white; border:1px solid #e4d7d4; border-radius:14px; }
+.wb-grid aside { position:sticky; top:44px; background:#fbf8f4; text-align:center; }
+.wb-grid canvas { width:100%; max-width: min(400px, 45vh); box-shadow:0 8px 22px #51263622; }
+.wb-grid h2, .wb-grid summary { color:#682f41; }
+.wb-grid summary { cursor:pointer; padding-block:12px; font-weight:bold; }
+.wb-grid details { border-top:1px solid #e4d7d4; }
+.wb-grid label { display:grid; gap:5px; margin-bottom:14px; }
+.wb-grid input, .wb-grid select { width:100%; min-width:0; }
+.wb-row { display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(95px,1fr)); }
+.wajhat-builder .wb-grid .button-primary { background:#682f41; border-color:#682f41; padding:5px 22px; }
+@media(max-width:782px) {
+	.wb-grid { grid-template-columns:1fr; }
+	.wb-grid aside { position:static; grid-row:1; }
+	.wb-grid canvas { max-width:210px; }
+}

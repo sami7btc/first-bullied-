@@ -1,0 +1,36 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../occasions-cards/assets/card-fonts.css">
+<script src="../occasions-cards/templates/cards/wedding-noor/v2/render.js"></script>
+<script src="../occasions-cards/vendor/jspdf/jspdf.umd.min.js"></script>
+<style>canvas {width: 18vw}</style>
+<body>
+<output>Running</output>
+<script>
+(async () => {
+	const results = new Set();
+	const bg = document.createElement('canvas');
+	const ctx = bg.getContext('2d');
+	ctx.fillStyle = '#ffeebb';
+	ctx.fillRect(0, 0, bg.width, bg.height);
+	for (const [motif, title] of Object.entries({classic:'دعوة زفاف', cap:'دعوة تخرج', moon:'دعوة العيد', stars:'استقبال مولود', plain:'دعوة خاصة'})) {
+		const fields = {
+			font: motif === 'cap' ? 'tajawal' : 'naskh', date: '2028-02-29', venue: 'الرياض',
+			_template: { motif, title, names:'ندى', background: motif === 'plain' ? bg.toDataURL() : '' }
+		};
+		const preview = await wajhatRenderCard(fields, {preview:true});
+		const card = await wajhatRenderCard(fields);
+		if (preview.width !== 600 || card.width !== 1200 || card.height !== 1680 ||
+			JSON.stringify(card.regions) !== JSON.stringify(preview.regions)) throw Error(motif);
+		if (motif === 'plain' && card.getContext('2d').getImageData(0,0,1,1).data[1] !== 238) throw Error('background');
+		const png = card.toDataURL('image/png');
+		const pdf = new jspdf.jsPDF({unit:'mm',format:[100,140]});
+		pdf.addImage(png, 'PNG', 0, 0, 100, 140, undefined, 'FAST');
+		if (pdf.output('blob').size < 5000) throw Error('PDF');
+		results.add(png);
+		document.body.append(card);
+	}
+	if (results.size !== 5) throw Error('identical cards');
+	document.querySelector('output').textContent = 'PASS 5 previews PNG PDF';
+})().catch(error => document.querySelector('output').textContent = 'FAIL ' + error);
+</script>

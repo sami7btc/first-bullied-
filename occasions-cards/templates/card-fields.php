@@ -4,6 +4,7 @@ use Wajhat\Cards\Card_Fields;
 defined( 'ABSPATH' ) || exit;
 foreach ( Card_Fields::schema( $version ?? 1 ) as $key => $field ) :
 	$value = $values[ $key ] ?? '';
+	$field['example'] = $values['_template'][ $key ] ?? $config[ $key ] ?? $field['example'];
 	?>
 	<label>
 		<span><?php echo esc_html( $field['label'] ); ?></span>

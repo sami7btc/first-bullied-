@@ -11,7 +11,7 @@ final class Design {
 	public static function matches( $product ) {
 		return $product instanceof \WC_Product
 			&& $product->is_type( 'simple' )
-			&& self::ID === $product->get_meta( self::PRODUCT_META );
+			&& null !== Blueprints::find( $product->get_meta( self::PRODUCT_META ) );
 	}
 
 	public static function choices() {
@@ -24,10 +24,14 @@ final class Design {
 
 	public static function order_item_version( $item ) {
 		$card = $item->get_meta( Cart_Order::META );
-		if ( ! is_array( $card ) || self::ID !== ( $card['design'] ?? '' ) ) {
+		if ( ! is_array( $card ) || ! is_string( $card['design'] ?? null ) ) {
 			return 0;
 		}
 		$version = (int) ( $card['design_version'] ?? 0 );
+		if ( self::ID !== $card['design'] ) {
+			return self::VERSION === $version && 1 === ( $card['template']['schema'] ?? null )
+				&& preg_match( '/^(graduation|newborn|eid|studio-[1-9][0-9]*)$/D', $card['design'] ) ? $version : 0;
+		}
 		return in_array( $version, [ 1, self::VERSION ], true ) ? $version : 0;
 	}
 

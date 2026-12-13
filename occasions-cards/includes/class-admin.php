@@ -10,20 +10,23 @@ final class Admin {
 	}
 
 	public static function product_field() {
-		woocommerce_wp_checkbox( [
+		woocommerce_wp_select( [
 			'id'            => Design::PRODUCT_META,
 			'label'         => 'بطاقة دعوة قابلة للتخصيص',
-			'description'   => 'يربط المنتج البسيط بتصميم زفاف نور.',
-			'cbvalue'       => Design::ID,
+			'description'   => 'اختر قالب الدعوة للمنتج البسيط.',
+			'options'       => [ '' => 'منتج عادي' ] + Blueprints::choices(),
 			'wrapper_class' => 'show_if_simple',
 		] );
 	}
 
 	public static function save( $product ) {
 		// WooCommerce authenticates and authorizes the product editor before this hook.
-		$selected = $_POST[ Design::PRODUCT_META ] ?? '';
-		if ( $product->is_type( 'simple' ) && Design::ID === $selected ) {
-			$product->update_meta_data( Design::PRODUCT_META, Design::ID );
+		$selected = $_POST[ Design::PRODUCT_META ] ?? null;
+		if ( ! is_string( $selected ) || ( '' !== $selected && null === Blueprints::find( $selected ) ) ) {
+			return;
+		}
+		if ( $product->is_type( 'simple' ) && '' !== $selected ) {
+			$product->update_meta_data( Design::PRODUCT_META, $selected );
 			$product->set_virtual( true );
 			return;
 		}

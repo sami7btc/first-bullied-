@@ -115,7 +115,47 @@
 		await requestedFonts.get(fontKey);
 	}
 
-	window.wajhatRenderWeddingNoorV2 = async (fields, { preview = false } = {}) => {
+	let lastImage;
+	function background(url) {
+		if (!lastImage || lastImage.url !== url) {
+			const image = new Image();
+			image.crossOrigin = 'anonymous';
+			image.src = url;
+			lastImage = { url, ready: image.decode().then(() => image) };
+		}
+		return lastImage.ready;
+	}
+
+	function motif(ctx, kind) {
+		if (!kind || kind === 'classic') return ornaments(ctx);
+		if (kind === 'plain') return;
+		ctx.save();
+		ctx.lineWidth = 3;
+		ctx.strokeRect(48, 48, width - 96, height - 96);
+		ctx.strokeRect(60, 60, width - 120, height - 120);
+		ctx.translate(width / 2, 134);
+		ctx.fillStyle = ctx.strokeStyle;
+		const star = new Path2D('M0 -38 Q3 -3 28 0 Q3 3 0 38 Q-3 3 -28 0 Q-3 -3 0 -38Z');
+		if (kind === 'moon') {
+			ctx.fill(new Path2D('M12 -47 A48 48 0 1 0 46 20 A43 43 0 0 1 12 -47Z'));
+			ctx.translate(33, -17);
+			ctx.scale(.52, .52);
+			ctx.fill(star);
+		} else if (kind === 'cap') {
+			ctx.fill(new Path2D('M-84 -12 L0 -45 L84 -12 L0 21Z M-48 10 L0 29 L48 10 V33 Q0 60 -48 33Z'));
+			ctx.stroke(new Path2D('M75 -10 V35'));
+		} else {
+			ctx.fill(star);
+			ctx.scale(.55, .55);
+			ctx.translate(110, 30);
+			ctx.fill(star);
+			ctx.translate(-220, 0);
+			ctx.fill(star);
+		}
+		ctx.restore();
+	}
+
+	window.wajhatRenderCard = window.wajhatRenderWeddingNoorV2 = async (fields, { preview = false } = {}) => {
 		const palette = palettes[fields.palette] || palettes.ivory;
 		const family = fonts[fields.font] || fonts.naskh;
 		const scale = sizes[fields.text_size] || sizes.normal;
@@ -132,7 +172,14 @@
 		ctx.fillStyle = palette.paper;
 		ctx.fillRect(0, 0, width, height);
 		ctx.strokeStyle = palette.line;
-		ornaments(ctx);
+		const design = fields._template || {};
+		if (design.background) {
+			const image = await background(design.background);
+			const ratio = Math.max(width / image.naturalWidth, height / image.naturalHeight);
+			const w = image.naturalWidth * ratio, h = image.naturalHeight * ratio;
+			ctx.drawImage(image, (width - w) / 2, (height - h) / 2, w, h);
+		}
+		motif(ctx, design.motif);
 		ctx.fillStyle = palette.ink;
 		ctx.textAlign = 'center';
 		ctx.textBaseline = 'middle';
@@ -143,9 +190,9 @@
 			ctx.fillStyle = inks[style.ink] || palette.ink;
 			canvas.regions[key] = drawText(ctx, fonts[style.font] || family, text, y, size * scale, maxWidth, lines, maxHeight, style, top, bottom);
 		}
-		line('title', fields.title || 'دعوة زفاف', 300, 68, 920, 2, 185, 165, 440);
-		line('names', fields.names || 'لينا وراشد', 610, 122, 950, 2, 280, 450, 785);
-		line('message', fields.message || 'بحضوركم تكتمل فرحتنا', 946, 63, 920, 4, 285, 795, 1110);
+		line('title', fields.title || design.title || 'دعوة زفاف', 300, 68, 920, 2, 185, 165, 440);
+		line('names', fields.names || design.names || 'لينا وراشد', 610, 122, 950, 2, 280, 450, 785);
+		line('message', fields.message || design.message || 'بحضوركم تكتمل فرحتنا', 946, 63, 920, 4, 285, 795, 1110);
 		line('date', dateLine(fields.date || '', fields.time || ''), 1222, 60, 920, 2, 165, 1120, 1320);
 		line('venue', fields.venue || 'مكان المناسبة', 1435, 60, 920, 2, 170, 1330, 1525);
 		if (preview) {
