@@ -8,7 +8,7 @@ defined( 'ABSPATH' ) || exit;
 foreach ( Design::choices() as $key => $choice ) :
 	$value = $values[ $key ] ?? array_key_first( $choice['options'] );
 	?>
-	<fieldset class="wajhat-studio-choice">
+	<fieldset class="wajhat-studio-choice" data-choice="<?php echo esc_attr( $key ); ?>">
 		<legend><?php echo esc_html( $choice['label'] ); ?></legend>
 		<div class="wajhat-studio-choice__options">
 			<?php foreach ( $choice['options'] as $option => $label ) : ?>
@@ -16,6 +16,8 @@ foreach ( Design::choices() as $key => $choice ) :
 					<input type="radio" name="wajhat_card[<?php echo esc_attr( $key ); ?>]" value="<?php echo esc_attr( $option ); ?>" <?php checked( $option, $value ); ?>>
 					<span>
 						<?php if ( 'palette' === $key ) : ?><i class="wajhat-swatch wajhat-swatch--<?php echo esc_attr( $option ); ?>" aria-hidden="true"></i><?php endif; ?>
+						<?php if ( 'frame' === $key ) : ?><canvas hidden data-frame="<?php echo esc_attr( $option ); ?>" width="120" height="168" aria-hidden="true"></canvas><?php endif; ?>
+						<?php if ( 'font' === $key ) : ?><bdi data-font-sample="<?php echo esc_attr( $option ); ?>" aria-hidden="true"></bdi><?php endif; ?>
 						<?php echo esc_html( $label ); ?>
 					</span>
 				</label>

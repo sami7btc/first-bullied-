@@ -94,6 +94,7 @@
 			const values = gather();
 			const changed = JSON.stringify(values) !== JSON.stringify(defaults);
 			const saved = changed ? draft.save(key, values) : draft.clear(key);
+			studio.dataset.draftSaved = String(saved);
 			const text = !saved ? 'التخزين على هذا الجهاز غير متاح.' : changed ? 'المسودة محفوظة على هذا الجهاز.' : 'تُحفظ المسودة على جهازك.';
 			if (draftStatus.textContent !== text) draftStatus.textContent = text;
 		}
@@ -136,7 +137,9 @@
 
 		const layout = window.wajhatLayout(studio, record, openTab);
 		const layers = window.wajhatLayers(studio, record, layout.openTool);
-		apply(draft.load(key));
+		const saved = draft.load(key);
+		if (Object.keys(saved).length && !saved.fit) saved.fit = 'legacy';
+		apply(saved);
 		layout.sync();
 		layers.sync();
 		history = [JSON.stringify(gather())];

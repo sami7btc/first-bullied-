@@ -11,8 +11,15 @@
 	</label>
 	<div class="wajhat-studio__fields" data-layout-copy></div>
 	<div class="wajhat-layout-pair">
-		<label>الخط<select data-property="font"><option value="auto">خط البطاقة</option><option value="naskh">نسخ</option><option value="tajawal">تجوال</option></select></label>
+		<label>الخط<select data-property="font"><option value="auto">خط البطاقة</option><?php foreach ( \Wajhat\Cards\Design::choices()['font']['options'] as $font_id => $font_label ) : ?>
+			<option value="<?php echo esc_attr( $font_id ); ?>"><?php echo esc_html( $font_label ); ?></option>
+		<?php endforeach; ?></select></label>
 		<label>اللون<select data-property="ink"><option value="auto">لون البطاقة</option><option value="wine">عنابي</option><option value="green">زيتي</option><option value="brown">بني</option><option value="black">أسود</option></select></label>
+	</div>
+	<div class="wj-text-actions" role="group" aria-label="أدوات النص السريعة" data-studio-enhanced hidden>
+		<button type="button" data-size-step="-5" aria-label="تصغير الخط">−</button>
+		<button type="button" data-center-text>توسيط النص</button>
+		<button type="button" data-size-step="5" aria-label="تكبير الخط">+</button>
 	</div>
 	<label>المحاذاة<select data-property="align"><option value="center">وسط</option><option value="right">يمين</option><option value="left">يسار</option></select></label>
 	<?php foreach ( [ 'size' => [ 'حجم الخط', 70, 140, 100 ], 'spacing' => [ 'تباعد الأسطر', 120, 170, 133 ], 'x' => [ 'الموضع الأفقي', -400, 400, 0 ], 'y' => [ 'الموضع الرأسي', -120, 120, 0 ] ] as $property => [ $label, $min, $max, $initial ] ) : ?>

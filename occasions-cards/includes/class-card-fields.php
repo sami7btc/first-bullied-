@@ -62,6 +62,10 @@ final class Card_Fields {
 				if ( ! is_string( $value ) || ! isset( $choice['options'][ $value ] ) ) {
 					return new \WP_Error( 'wajhat_style', 'اختر لونًا وخطًا وحجمًا من الخيارات المتاحة.' );
 				}
+				// Keep the previous field structure for unchanged classic cards.
+				if ( ( 'fit' === $key && 'legacy' === $value ) || ( 'frame' === $key && 'original' === $value ) ) {
+					continue;
+				}
 				$values[ $key ] = $value;
 			}
 		}
@@ -93,7 +97,7 @@ final class Card_Fields {
 		}
 		$ranges = [ 'size' => [ 70, 140 ], 'x' => [ -400, 400 ], 'y' => [ -120, 120 ], 'spacing' => [ 120, 170 ] ];
 		$options = [
-			'font' => [ 'auto', 'naskh', 'tajawal' ],
+			'font' => array_merge( [ 'auto' ], array_keys( Design::choices()['font']['options'] ) ),
 			'align' => [ 'center', 'right', 'left' ],
 			'ink' => [ 'auto', 'wine', 'green', 'brown', 'black' ],
 		];

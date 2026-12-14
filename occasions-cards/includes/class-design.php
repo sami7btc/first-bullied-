@@ -16,8 +16,10 @@ final class Design {
 
 	public static function choices() {
 		return [
-			'palette'   => [ 'label' => 'لون البطاقة', 'options' => [ 'ivory' => 'عاجي', 'rose' => 'وردي ترابي', 'olive' => 'زيتوني' ] ],
-			'font'      => [ 'label' => 'الخط', 'options' => [ 'naskh' => 'نسخ', 'tajawal' => 'تجوال' ] ],
+			'palette'   => [ 'label' => 'لون البطاقة', 'options' => [ 'ivory' => 'عاجي', 'rose' => 'وردي ترابي', 'olive' => 'زيتوني', 'pearl' => 'لؤلؤي', 'sand' => 'رملي' ] ],
+			'font'      => [ 'label' => 'الخط', 'options' => [ 'naskh' => 'نسخ', 'tajawal' => 'تجوال', 'amiri' => 'أميري', 'ruqaa' => 'عارف رقعة' ] ],
+			'frame'     => [ 'label' => 'إطار الدعوة', 'options' => [ 'original' => 'الأصلي', 'arch' => 'قوس', 'sprig' => 'غصن', 'minimal' => 'بسيط' ] ],
+			'fit'       => [ 'label' => 'توزيع الأسطر', 'options' => [ 'legacy' => 'عادي', 'balanced' => 'متوازن' ] ],
 			'text_size' => [ 'label' => 'حجم الكتابة', 'options' => [ 'normal' => 'عادي', 'large' => 'أكبر' ] ],
 		];
 	}

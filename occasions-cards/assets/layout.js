@@ -131,6 +131,21 @@ window.wajhatLayout = (studio, record, openTab) => {
 		});
 		control.addEventListener('change', record);
 	}
+	for (const step of tools.querySelectorAll('[data-size-step]')) {
+		step.onclick = () => {
+			record();
+			const size = find('[data-property="size"]');
+			size.value = Number(size.value) + Number(step.dataset.sizeStep);
+			size.dispatchEvent(new Event('input', { bubbles: true }));
+			record();
+		};
+	}
+	find('[data-center-text]').onclick = () => {
+		record();
+		layout[picker.value] = { ...layout[picker.value], x: 0, align: 'center' };
+		save();
+		record();
+	};
 	find('[data-layout-reset]').addEventListener('click', () => {
 		record();
 		const initial = JSON.parse(JSON.parse(studio.dataset.blueprint || '{}').layout || '{}')[picker.value];

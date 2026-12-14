@@ -10,6 +10,18 @@
 	font-weight: 400;
 	font-display: swap;
 }
+@font-face {
+	font-family: "Wajhat Amiri";
+	src: url("../templates/cards/wedding-noor/v2/fonts/Amiri-Regular.ttf") format("truetype");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Wajhat Ruqaa";
+	src: url("../templates/cards/wedding-noor/v2/fonts/ArefRuqaa-Regular.ttf") format("truetype");
+	font-display: swap;
+}
+.wajhat-swatch--pearl { background:#fffdfa; }
+.wajhat-swatch--sand { background:#f2e6d1; }
 .wajhat-swatch { display: inline-block; width: 1rem; height: 1rem; border: 1px solid #49343635; border-radius: 50%; }
 .wajhat-swatch--ivory { background: #f6ecdf; }
 .wajhat-swatch--rose { background: #f4dfe2; }
@@ -28,6 +40,26 @@
 	background: #fff;
 	cursor: pointer;
 }
+.wajhat-studio [data-choice="font"] .wajhat-studio-choice__options,
+.wajhat-studio [data-choice="frame"] .wajhat-studio-choice__options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.wajhat-studio [data-choice="frame"] .wajhat-studio-choice__options { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.wajhat-studio [data-choice] label { min-width:0; cursor:pointer; }
+.wajhat-studio [data-choice]:is([data-choice="font"],[data-choice="frame"]) label { position:relative; padding:10px 4px; justify-content:center; }
+.wajhat-studio :is([data-choice="font"],[data-choice="frame"]) label span { display:grid; justify-items:center; min-width:0; font-size:.8rem; }
+.wajhat-studio :is([data-choice="font"],[data-choice="frame"]) input { position:absolute; top:5px; right:5px; width:14px; height:14px; margin:0; }
+.wajhat-studio [data-choice] label:focus-within { outline:2px solid var(--studio-accent); }
+.wajhat-studio [data-choice] canvas { width:100%; max-width:66px; margin-top:12px; box-shadow:0 2px 6px #5325371f; }
+.wajhat-studio [data-font-sample] { font-size:1.35rem; margin-top:10px; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; line-height:1.9; }
+[data-font-sample="naskh"] { font-family:"Wajhat Naskh v1"; }
+[data-font-sample="tajawal"] { font-family:"Wajhat Tajawal"; }
+[data-font-sample="amiri"] { font-family:"Wajhat Amiri"; }
+[data-font-sample="ruqaa"] { font-family:"Wajhat Ruqaa"; }
+.wj-text-actions { display:grid; grid-template-columns:44px 1fr 44px; gap:6px; margin:10px 0; }
+.wajhat-studio .wj-text-actions button { min-height:44px; padding:4px; }
+.wj-transfer,.wj-alternatives { padding:12px; border:1px solid var(--studio-border); border-radius:12px; margin-bottom:12px; }
+.wj-alternatives summary { cursor:pointer; color:var(--studio-accent); font-weight:700; }
+.wj-alternatives a { display:flex; justify-content:space-between; gap:8px; padding-block:10px; border-top:1px solid var(--studio-border); }
+.wj-transfer button { margin:5px; padding:8px; border-radius:8px; color:white; background:var(--studio-accent); }
 .wajhat-studio-choice__options input { accent-color: var(--wajhat-accent, #702f43); }
 .wajhat-studio-choice__options label:has(input:checked) { border-color: var(--wajhat-accent, #702f43); background: #faedef; }
 .wajhat-studio-choice__options span { display: inline-flex; align-items: center; gap: .3rem; }

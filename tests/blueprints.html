@@ -15,7 +15,8 @@
 	ctx.fillRect(0, 0, bg.width, bg.height);
 	for (const [motif, title] of Object.entries({classic:'دعوة زفاف', cap:'دعوة تخرج', moon:'دعوة العيد', stars:'استقبال مولود', plain:'دعوة خاصة'})) {
 		const fields = {
-			font: motif === 'cap' ? 'tajawal' : 'naskh', date: '2028-02-29', venue: 'الرياض',
+			font: ({cap:'tajawal',moon:'amiri',stars:'ruqaa'})[motif] || 'naskh',
+			frame: ({moon:'arch',stars:'sprig'})[motif], fit: motif === 'classic' ? undefined : 'balanced', date: '2028-02-29', venue: 'الرياض',
 			_template: { motif, title, names:'ندى', background: motif === 'plain' ? bg.toDataURL() : '' }
 		};
 		const preview = await wajhatRenderCard(fields, {preview:true});

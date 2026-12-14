@@ -4,18 +4,37 @@
 	const palettes = {
 		ivory: { paper: '#f6ecdf', ink: '#392925', line: '#996b53' },
 		rose: { paper: '#f4dfe2', ink: '#512636', line: '#945766' },
+		pearl: { paper: '#fffdfa', ink: '#522035', line: '#b09169' },
+		sand: { paper: '#f2e6d1', ink: '#402820', line: '#936440' },
 		olive: { paper: '#e8eadf', ink: '#313d32', line: '#6d7b5c' }
 	};
-	const fonts = { naskh: '"Wajhat Naskh v1"', tajawal: '"Wajhat Tajawal"' };
+	const fonts = { naskh: '"Wajhat Naskh v1"', tajawal: '"Wajhat Tajawal"', amiri: '"Wajhat Amiri"', ruqaa: '"Wajhat Ruqaa"' };
 	const sizes = { normal: 1, large: 1.14 };
 	const requestedFonts = new Map();
 
-	function wrap(ctx, value, maxWidth, maxLines) {
+	// Only new balanced cards use these rules. Never reflow an existing order.
+	const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter('ar') : null;
+	function balance(ctx, lines, maxWidth) {
+		if (lines.length !== 2 || !lines[0] || !lines[1]) return lines;
+		const words = lines.join(' ').split(' ');
+		let best = lines;
+		let score = Infinity;
+		for (let index = 1; index < words.length; index++) {
+			const pair = [words.slice(0, index).join(' '), words.slice(index).join(' ')];
+			const widths = pair.map(line => ctx.measureText(line).width);
+			if (Math.max(...widths) > maxWidth) continue;
+			const penalty = Math.abs(widths[0] - widths[1]) + (words[index - 1] === 'و' ? maxWidth : 0);
+			if (penalty < score) { best = pair; score = penalty; }
+		}
+		return best;
+	}
+	function wrap(ctx, value, maxWidth, maxLines, smart) {
 		const paragraphs = value.split('\n').map((line) => line.trim()).filter(Boolean);
 		if (paragraphs.length > maxLines) paragraphs.push(paragraphs.splice(maxLines - 1).join(' '));
 
 		return paragraphs.flatMap((paragraph) => {
 			const lines = [];
+			let splitWord = false;
 			let line = '';
 			for (const word of paragraph.split(/\s+/)) {
 				const combined = line ? line + ' ' + word : word;
@@ -25,7 +44,13 @@
 				}
 				if (line) lines.push(line);
 				line = '';
-				for (const character of word) {
+				if (smart && ctx.measureText(word).width <= maxWidth) {
+					line = word;
+					continue;
+				}
+				splitWord = true;
+				const characters = smart && segmenter ? Array.from(segmenter.segment(word), part => part.segment) : word;
+				for (const character of characters) {
 					if (line && ctx.measureText(line + character).width > maxWidth) {
 						lines.push(line);
 						line = '';
@@ -33,21 +58,22 @@
 					line += character;
 				}
 			}
-			return [...lines, line];
+			lines.push(line);
+			return smart && !splitWord && lines.length <= maxLines ? balance(ctx, lines, maxWidth) : lines;
 		});
 	}
 
 	const inks = { wine: '#792544', green: '#344d36', brown: '#724328', black: '#191719' };
 	const clamp = (n, low, high) => Math.max(low, Math.min(high, n));
 
-	function drawText(ctx, family, value, y, targetSize, maxWidth, maxLines, maxHeight, style, top, bottom) {
+	function drawText(ctx, family, value, y, targetSize, maxWidth, maxLines, maxHeight, style, top, bottom, smart) {
 		targetSize *= (style.size || 100) / 100;
 		let size = targetSize;
 		let lines = [];
 		let spacing;
 		for (; size >= 14; size -= 2) {
 			ctx.font = size + 'px ' + family;
-			lines = wrap(ctx, value, maxWidth, maxLines);
+			lines = wrap(ctx, value, maxWidth, maxLines, smart);
 			spacing = size * ((style.spacing || 133) / 100);
 			if (lines.length <= maxLines && lines.length * spacing <= maxHeight) break;
 		}
@@ -178,6 +204,34 @@
 		return lastImage.ready;
 	}
 
+	function drawFrame(ctx, frame) {
+		ctx.save();
+		ctx.lineWidth = 3;
+		ctx.fillStyle = ctx.strokeStyle;
+		if (frame === 'arch') {
+			const arch = new Path2D('M55 1625V320 C55 -20 1145 -20 1145 320V1625Z');
+			ctx.stroke(arch);
+			ctx.lineWidth = 1.5;
+			ctx.stroke(new Path2D('M70 1610V320 C70 0 1130 0 1130 320V1610Z'));
+		} else if (frame === 'sprig') {
+			for (let i = 0; i < 2; i++) {
+				ctx.stroke(new Path2D('M55 365 Q38 82 370 54 M90 206 Q112 100 210 55'));
+				for (const [x,y,a] of [[56,310,-.36],[60,268,.74],[75,220,-.22],[118,155,1.65],[160,110,.38],[220,85,1.97],[290,65,1.35]]) {
+					ctx.save();
+					ctx.translate(x, y);
+					ctx.rotate(a);
+					ctx.fill(new Path2D('M0 0Q-26 -31 0 -68Q22 -26 0 0Z'));
+					ctx.restore();
+				}
+				ctx.translate(width, height);
+				ctx.rotate(Math.PI);
+			}
+		} else {
+			ctx.stroke(new Path2D('M500 128H700 M500 1552H700'));
+		}
+		ctx.restore();
+	}
+
 	function motif(ctx, kind) {
 		if (!kind || kind === 'classic') return ornaments(ctx);
 		if (kind === 'plain') return;
@@ -231,7 +285,9 @@
 			const w = image.naturalWidth * ratio, h = image.naturalHeight * ratio;
 			ctx.drawImage(image, (width - w) / 2, (height - h) / 2, w, h);
 		}
-		motif(ctx, design.motif);
+		if (fields.frame === 'arch' || fields.frame === 'sprig' || fields.frame === 'minimal') {
+			drawFrame(ctx, fields.frame);
+		} else motif(ctx, design.motif);
 		ctx.fillStyle = palette.ink;
 		ctx.textAlign = 'center';
 		ctx.textBaseline = 'middle';
@@ -240,7 +296,7 @@
 		function line(key, text, y, size, maxWidth, lines, maxHeight, top, bottom) {
 			const style = layout[key] || {};
 			ctx.fillStyle = inks[style.ink] || palette.ink;
-			canvas.regions[key] = drawText(ctx, fonts[style.font] || family, text, y, size * scale, maxWidth, lines, maxHeight, style, top, bottom);
+			canvas.regions[key] = drawText(ctx, fonts[style.font] || family, text, y, size * scale, maxWidth, lines, maxHeight, style, top, bottom, fields.fit === 'balanced');
 		}
 		const layers = JSON.parse(fields.layers || '["text"]');
 		const text = layers.indexOf('text');

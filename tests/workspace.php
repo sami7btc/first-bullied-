@@ -4,6 +4,21 @@ if ( PHP_SAPI !== 'cli' ) exit;
 define( 'ABSPATH', __DIR__ );
 $root = dirname( __DIR__ ) . '/occasions-cards/';
 foreach ( [ 'design', 'blueprints', 'card-fields' ] as $name ) require $root . "includes/class-$name.php";
+function get_posts($args) { return [10002]; }
+function wp_kses_post($v) { return $v; }
+function esc_url($v) { return esc_attr($v); }
+function wc_get_product($id) { return new WC_Product(); }
+class WC_Product {
+	public function is_type($type) { return $type === 'simple'; }
+	public function get_meta($key) { return 'graduation'; }
+	public function get_id() { return 10002; }
+	public function is_visible() { return true; }
+	public function is_purchasable() { return true; }
+	public function is_in_stock() { return true; }
+	public function get_name() { return 'فرحة التخرج'; }
+	public function get_price_html() { return '39 ر.س'; }
+	public function get_permalink() { return '#target'; }
+}
 function esc_attr($v) { return htmlspecialchars($v); }
 function esc_html($v) { return esc_attr($v); }
 function esc_textarea($v) { return esc_attr($v); }
@@ -26,7 +41,13 @@ $product = new class {
 <div class="wajhat-purchase-bar"><span>39 ر.س</span><button class="single_add_to_cart_button">مراجعة</button></div>
 </form>
 <script src="../occasions-cards/templates/cards/wedding-noor/v2/render.js"></script>
-<?php foreach ( [ 'draft','layers','layout','editor','workspace' ] as $file ) : ?>
+<script>
+if (location.hash === '#test') {
+	localStorage.setItem('wajhat-card:10001-wedding-noor-2', JSON.stringify({names:'مسودة'}));
+	sessionStorage.setItem('wajhat:transfer:1', JSON.stringify({ to:'10001-wedding-noor',values:{names:'جديد'},expires:Date.now()+120000 }));
+}
+</script>
+<?php foreach ( [ 'draft','layers','layout','editor','workspace','designs' ] as $file ) : ?>
 <script src="../occasions-cards/assets/<?= $file ?>.js"></script>
 <?php endforeach; ?>
 <output id="result">waiting</output>
@@ -38,6 +59,11 @@ const wait = () => new Promise(resolve => setTimeout(resolve, 250));
 async function run() {
 	const dialog = get('.wj-workspace');
 	const field = get('[data-card-field=names]');
+	check(field.value === 'مسودة','existing draft');
+	get('.wj-transfer button').click();
+	check(field.value === 'جديد','import');
+	get('[data-studio-undo]').click();
+	check(field.value === 'مسودة','undo import');
 	get('[data-studio-reset]').click();
 	get('[data-workspace]').click();
 	await wait();
@@ -54,9 +80,27 @@ async function run() {
 	get('[data-studio-undo]').click();
 	check(!get('[data-card-field=venue]').value,'undo');
 	get('[data-studio-redo]').click();
+	get('[data-studio-tab=style]').click();
+	await wait();
+	check(get('[data-font-sample=amiri]').textContent === field.value,'font preview');
+	for (const font of ['amiri','ruqaa']) {
+		get('[value='+font+'][type=radio]').click();
+		for (const frame of ['sprig','arch','minimal']) {
+			get('[value='+frame+'][type=radio]').click();
+			const data = { names:'عبدالله بن عبدالعزيز وآلاء بنت عبدالرحمن',font,frame,fit:'balanced' };
+			const preview = await window.wajhatRenderCard(data,{preview:true});
+			const full = await window.wajhatRenderCard(data);
+			check(JSON.stringify(preview.regions) === JSON.stringify(full.regions),'layout parity');
+		}
+	}
+	await wait();
+	check(!get('[data-frame=arch]').hidden && field.value === 'ريم وخالد', 'frame preview and names');
 	get('[data-mode=advanced]').click();
 	get('[data-focus-field=names]').click();
 	check(get('[data-layout-copy]').contains(field), 'advanced selection');
+	get('[data-size-step="5"]').click();
+	check(get('[data-property=size]').value === '105','size');
+	get('[data-center-text]').click();
 	get('[data-mode=quick]').click();
 	let submitted = 0;
 	get('form').addEventListener('submit', e => { e.preventDefault(); submitted++; });
@@ -68,6 +112,10 @@ async function run() {
 	get('[data-workspace]').click();
 	await wait();
 	check(get('form').contains(field) && !dialog.contains(field) && field.value === 'ريم وخالد','preservation ' + dialog.contains(field) + field.value);
+	get('[data-switch-to]').click();
+	const transfer = JSON.parse(sessionStorage.getItem('wajhat:transfer:1'));
+	check(transfer.to === '10002-graduation' && transfer.values.names === 'ريم وخالد' && !transfer.values.photo, 'transfer');
+	sessionStorage.removeItem('wajhat:transfer:1');
 	get('[data-studio-reset]').click();
 	result.textContent = 'PASS';
 }

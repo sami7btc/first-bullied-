@@ -7,6 +7,7 @@ $version = Design::VERSION;
 $design_id = $product->get_meta( Design::PRODUCT_META );
 $config = \Wajhat\Cards\Blueprints::for_view( \Wajhat\Cards\Blueprints::find( $design_id ) );
 $values = array_intersect_key( $config, array_flip( [ 'title', 'message', 'palette', 'font', 'layout' ] ) );
+$values['fit'] = 'balanced';
 $prefix = wp_unique_id( 'wajhat-studio-' );
 $example_fields = Card_Fields::schema( $version );
 ?>
@@ -69,6 +70,7 @@ $example_fields = Card_Fields::schema( $version );
 			</div>
 			<div class="wajhat-studio__fields" id="<?php echo esc_attr( $prefix ); ?>-style" data-studio-panel="style">
 				<?php require __DIR__ . '/editor-controls.php'; ?>
+				<?php require __DIR__ . '/switch-design.php'; ?>
 			</div>
 			<div class="wajhat-studio__draft" data-studio-enhanced hidden>
 				<span data-studio-draft-status role="status">تُحفظ المسودة على جهازك.</span>

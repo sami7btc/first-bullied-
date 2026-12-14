@@ -8,7 +8,7 @@ $choices_style = Design::choices();
 $choices_style['motif'] = [ 'label' => 'الزخرفة', 'options' => [
 	'classic' => 'كلاسيكية', 'cap' => 'قبعة التخرج', 'moon' => 'هلال', 'stars' => 'نجوم', 'plain' => 'بدون زخرفة',
 ] ];
-unset( $choices_style['text_size'] );
+unset( $choices_style['text_size'], $choices_style['fit'], $choices_style['frame'] );
 ?>
 <div class="wrap wajhat-builder" dir="rtl">
 	<h1>استوديو البطاقات</h1>
