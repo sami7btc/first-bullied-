@@ -14,10 +14,24 @@ final class Design {
 			&& null !== Blueprints::find( $product->get_meta( self::PRODUCT_META ) );
 	}
 
+	public static function stationery() {
+		return [
+			'peony'    => [ 'ورد عنابي', 'wedding-noor' ],
+			'orchid'   => [ 'أوركيد اللؤلؤ', 'wedding-noor' ],
+			'laurel'   => [ 'فخر التخرّج', 'graduation' ],
+			'diploma'  => [ 'وشاح الإنجاز', 'graduation' ],
+			'balloon'  => [ 'منطاد الغيم', 'newborn' ],
+			'fawn'     => [ 'غزال الورد', 'newborn' ],
+			'crescent' => [ 'هلال وذهب', 'eid' ],
+			'lantern'  => [ 'فوانيس العيد', 'eid' ],
+		];
+	}
+
 	public static function choices() {
 		return [
 			'palette'   => [ 'label' => 'لون البطاقة', 'options' => [ 'ivory' => 'عاجي', 'rose' => 'وردي ترابي', 'olive' => 'زيتوني', 'pearl' => 'لؤلؤي', 'sand' => 'رملي' ] ],
 			'font'      => [ 'label' => 'الخط', 'options' => [ 'naskh' => 'نسخ', 'tajawal' => 'تجوال', 'amiri' => 'أميري', 'ruqaa' => 'عارف رقعة' ] ],
+			'paper'     => [ 'label' => 'خلفية الدعوة', 'options' => [ 'base' => 'التصميم الأصلي' ] + array_map( static function ( $item ) { return $item[0]; }, self::stationery() ) ],
 			'frame'     => [ 'label' => 'إطار الدعوة', 'options' => [ 'original' => 'الأصلي', 'arch' => 'قوس', 'sprig' => 'غصن', 'minimal' => 'بسيط' ] ],
 			'fit'       => [ 'label' => 'توزيع الأسطر', 'options' => [ 'legacy' => 'عادي', 'balanced' => 'متوازن' ] ],
 			'text_size' => [ 'label' => 'حجم الكتابة', 'options' => [ 'normal' => 'عادي', 'large' => 'أكبر' ] ],

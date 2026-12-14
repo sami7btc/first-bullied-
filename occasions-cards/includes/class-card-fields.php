@@ -63,7 +63,7 @@ final class Card_Fields {
 					return new \WP_Error( 'wajhat_style', 'اختر لونًا وخطًا وحجمًا من الخيارات المتاحة.' );
 				}
 				// Keep the previous field structure for unchanged classic cards.
-				if ( ( 'fit' === $key && 'legacy' === $value ) || ( 'frame' === $key && 'original' === $value ) ) {
+				if ( ( 'paper' === $key && 'base' === $value ) || ( 'fit' === $key && 'legacy' === $value ) || ( 'frame' === $key && 'original' === $value ) ) {
 					continue;
 				}
 				$values[ $key ] = $value;

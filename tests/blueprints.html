@@ -44,9 +44,18 @@
 	const back = await render(shapes.reverse());
 	const green = canvas => canvas.getContext('2d').getImageData(300, 480, 1, 1).data[1];
 	if (green(front) >= green(back)) throw Error('Layer order');
+	for (const paper of ['peony','orchid','laurel','diploma','balloon','fawn','crescent','lantern']) {
+		const data = {paper, fit:'balanced', font:'amiri', title:'يسرنا أن ندعوكم إلى حفل زفافنا', names:'عبدالرحمن بن عبدالله وسمية بنت عبدالعزيز', venue:'قاعة الاحتفالات الكبرى في مدينة الرياض', message:'نحتفل معكم في أجمل ليالينا وننتظر حضوركم بكل حب ومودّة وفرح وسرور'};
+		const small = await wajhatRenderCard(data,{preview:true});
+		const big = await wajhatRenderCard(data);
+		if (JSON.stringify(small.regions) !== JSON.stringify(big.regions)) throw Error(paper);
+		const doc = new jspdf.jsPDF({unit:'mm',format:[100,140]});
+		doc.addImage(big.toDataURL('image/png'),'PNG',0,0,100,140,undefined,'FAST');
+		if (doc.output('blob').size < 5000) throw Error('PDF ' + paper);
+	}
 	const layeredPdf = new jspdf.jsPDF({unit:'mm',format:[100,140]});
 	layeredPdf.addImage(front.toDataURL(), 'PNG', 0, 0, 100, 140);
 	if (layeredPdf.output('blob').size < 5000) throw Error('Layered PDF');
-	document.querySelector('output').textContent = 'PASS 5 previews PNG PDF + photo and layer order';
+	document.querySelector('output').textContent = 'PASS 8 stationery + 5 previews PNG PDF + photo and layer order';
 })().catch(error => document.querySelector('output').textContent = 'FAIL ' + error);
 </script>

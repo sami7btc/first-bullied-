@@ -33,7 +33,7 @@ $product = new class {
 ?>
 <!doctype html><html dir="rtl" lang="ar"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<?php foreach ( [ 'card-fonts','customizer','editor','layers','workspace' ] as $file ) : ?>
+<?php foreach ( [ 'card-fonts','customizer','editor','layers','workspace','library' ] as $file ) : ?>
 <link rel="stylesheet" href="../occasions-cards/assets/<?= $file ?>.css">
 <?php endforeach; ?>
 <style>body,button,input,select,textarea{font:16px 'Wajhat Tajawal',sans-serif}</style>
@@ -47,7 +47,7 @@ if (location.hash === '#test') {
 	sessionStorage.setItem('wajhat:transfer:1', JSON.stringify({ to:'10001-wedding-noor',values:{names:'جديد'},expires:Date.now()+120000 }));
 }
 </script>
-<?php foreach ( [ 'draft','layers','layout','editor','workspace','designs' ] as $file ) : ?>
+<?php foreach ( [ 'draft','layers','layout','editor','workspace','designs','library' ] as $file ) : ?>
 <script src="../occasions-cards/assets/<?= $file ?>.js"></script>
 <?php endforeach; ?>
 <output id="result">waiting</output>
@@ -80,6 +80,23 @@ async function run() {
 	get('[data-studio-undo]').click();
 	check(!get('[data-card-field=venue]').value,'undo');
 	get('[data-studio-redo]').click();
+	get('[data-studio-tab=library]').click();
+	for (let i = 0; i < 30 && document.querySelectorAll('[data-state=ready]').length !== 8; i++) await wait();
+	check(document.querySelectorAll('[data-state=ready]').length === 8, 'gallery loaded');
+	get('[data-occasion=eid]').click();
+	check(document.querySelectorAll('[data-paper-group]:not([hidden])').length === 2, 'filter');
+	get('[value=crescent]').click();
+	check(get('[data-card-field=title]').value === 'دعوة العيد' && field.value === 'ريم وخالد', 'eid title');
+	check(get('[data-phrase=graduation]').disabled && !get('[data-phrase=eid]').disabled,'wording');
+	get('[data-studio-undo]').click();
+	check(get('[value=base]').checked, 'undo paper');
+	get('[data-studio-redo]').click();
+	check(get('[value=crescent]').checked, 'redo paper');
+	get('[data-paper-reset]').click();
+	check(get('[value=base]').checked && get('[data-card-field=title]').value === '', 'reset paper');
+	get('[data-occasion=all]').click();
+	get('[value=orchid]').click();
+	check(new FormData(get('form')).get('wajhat_card[paper]') === 'orchid','posted paper');
 	get('[data-studio-tab=style]').click();
 	await wait();
 	check(get('[data-font-sample=amiri]').textContent === field.value,'font preview');

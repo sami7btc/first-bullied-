@@ -52,7 +52,8 @@ $example_fields = Card_Fields::schema( $version );
 			<?php wp_nonce_field( 'wajhat_card_' . $product->get_id(), 'wajhat_nonce' ); ?>
 			<?php require __DIR__ . '/layout-tools.php'; ?>
 			<div class="wajhat-studio__tabs" role="tablist" aria-label="أدوات التخصيص" data-studio-enhanced hidden>
-				<button type="button" role="tab" aria-selected="true" aria-controls="<?php echo esc_attr( $prefix ); ?>-details" id="<?php echo esc_attr( $prefix ); ?>-details-tab" data-studio-tab="details">تفاصيل الدعوة</button>
+				<button type="button" role="tab" aria-selected="true" aria-controls="<?php echo esc_attr( $prefix ); ?>-details" id="<?php echo esc_attr( $prefix ); ?>-details-tab" data-studio-tab="details">التفاصيل</button>
+				<button type="button" role="tab" aria-selected="false" aria-controls="<?php echo esc_attr( $prefix ); ?>-library" id="<?php echo esc_attr( $prefix ); ?>-library-tab" data-studio-tab="library" tabindex="-1">التصاميم</button>
 				<button type="button" role="tab" aria-selected="false" aria-controls="<?php echo esc_attr( $prefix ); ?>-style" id="<?php echo esc_attr( $prefix ); ?>-style-tab" data-studio-tab="style" tabindex="-1">المظهر</button>
 			</div>
 			<div class="wajhat-studio__fields" id="<?php echo esc_attr( $prefix ); ?>-details" data-studio-panel="details">
@@ -68,8 +69,9 @@ $example_fields = Card_Fields::schema( $version );
 					</select>
 				</label>
 			</div>
+			<?php require __DIR__ . '/library.php'; ?>
 			<div class="wajhat-studio__fields" id="<?php echo esc_attr( $prefix ); ?>-style" data-studio-panel="style">
-				<?php require __DIR__ . '/editor-controls.php'; ?>
+				<?php $library_panel = true; require __DIR__ . '/editor-controls.php'; unset( $library_panel ); ?>
 				<?php require __DIR__ . '/switch-design.php'; ?>
 			</div>
 			<div class="wajhat-studio__draft" data-studio-enhanced hidden>

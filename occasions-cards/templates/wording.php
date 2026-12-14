@@ -8,10 +8,8 @@ $phrases = [
 	'eid'          => [ 'عيدنا أجمل بجمعتكم، ننتظركم بكل حب', 'كل عام وأنتم بخير، نتشرّف بحضوركم لقاء العيد', 'يا زين عيدنا بشوفتكم، حيّاكم الله' ],
 ];
 foreach ( $phrases as $occasion => $items ) {
-	if ( isset( $phrases[ $design_id ] ) && $occasion !== $design_id ) {
-		continue;
-	}
+	$hidden = isset( $phrases[ $design_id ] ) && $occasion !== $design_id;
 	foreach ( $items as $phrase ) {
-		echo '<option>' . esc_html( $phrase ) . '</option>';
+		echo '<option data-phrase="' . esc_attr( $occasion ) . '"' . ( $hidden ? ' hidden disabled' : '' ) . '>' . esc_html( $phrase ) . '</option>';
 	}
 }

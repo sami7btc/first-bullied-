@@ -66,7 +66,7 @@
 	const inks = { wine: '#792544', green: '#344d36', brown: '#724328', black: '#191719' };
 	const clamp = (n, low, high) => Math.max(low, Math.min(high, n));
 
-	function drawText(ctx, family, value, y, targetSize, maxWidth, maxLines, maxHeight, style, top, bottom, smart) {
+	function drawText(ctx, family, value, y, targetSize, maxWidth, maxLines, maxHeight, style, top, bottom, smart, inset) {
 		targetSize *= (style.size || 100) / 100;
 		let size = targetSize;
 		let lines = [];
@@ -82,7 +82,7 @@
 		const radius = lines.length * spacing / 2;
 		const alignment = style.align || 'center';
 		const base = alignment === 'center' ? 600 : alignment === 'right' ? 1060 - half : 140 + half;
-		const x = clamp(base + (style.x || 0), 100 + half, 1100 - half);
+		const x = clamp(base + (style.x || 0), inset + half, width - inset - half);
 		const cy = clamp(y + (style.y || 0), top + radius, bottom - radius);
 		ctx.textAlign = alignment;
 		const anchor = alignment === 'center' ? x : alignment === 'right' ? x + half : x - half;
@@ -193,6 +193,36 @@
 		}
 	}
 
+	// Versioned IDs are stored with orders. Never use a submitted URL as an asset path.
+	const artRoot = new URL('art/', document.currentScript.src);
+	const papers = new Map([
+		['peony',    [380, 1280, 510, 520]],
+		['orchid',   [395, 1290, 530, 510]],
+		['laurel',   [365, 1310, 800, 820]],
+		['diploma',  [340, 1310, 750, 740]],
+		['balloon',  [320, 1310, 560, 640]],
+		['fawn',     [390, 1290, 840, 580]],
+		['crescent', [350, 1290, 510, 840]],
+		['lantern',  [335, 1310, 650, 840]]
+	]);
+	const artwork = new Map();
+	function stationery(id) {
+		if (!artwork.has(id)) {
+			const image = new Image();
+			if (artRoot.protocol !== 'file:') image.crossOrigin = 'anonymous';
+			const loaded = new Promise((resolve, reject) => {
+				image.onload = () => resolve(image);
+				image.onerror = () => reject(new Error('Unable to load stationery'));
+				image.src = new URL(id + '.webp', artRoot).href;
+			});
+			artwork.set(id, loaded.catch(error => {
+				artwork.delete(id);
+				throw error;
+			}));
+		}
+		return artwork.get(id);
+	}
+
 	let lastImage;
 	function background(url) {
 		if (!lastImage || lastImage.url !== url) {
@@ -279,7 +309,10 @@
 		ctx.fillRect(0, 0, width, height);
 		ctx.strokeStyle = palette.line;
 		const design = fields._template || {};
-		if (design.background) {
+		const bounds = papers.get(fields.paper);
+		if (bounds) {
+			ctx.drawImage(await stationery(fields.paper), 0, 0, width, height);
+		} else if (design.background) {
 			const image = await background(design.background);
 			const ratio = Math.max(width / image.naturalWidth, height / image.naturalHeight);
 			const w = image.naturalWidth * ratio, h = image.naturalHeight * ratio;
@@ -287,16 +320,29 @@
 		}
 		if (fields.frame === 'arch' || fields.frame === 'sprig' || fields.frame === 'minimal') {
 			drawFrame(ctx, fields.frame);
-		} else motif(ctx, design.motif);
+		} else if (!bounds) motif(ctx, design.motif);
 		ctx.fillStyle = palette.ink;
 		ctx.textAlign = 'center';
 		ctx.textBaseline = 'middle';
 		ctx.direction = 'rtl';
 		canvas.regions = {};
 		function line(key, text, y, size, maxWidth, lines, maxHeight, top, bottom) {
+			let inset = 100;
+			if (bounds) {
+				const [heading, place, headingWidth, placeWidth] = bounds;
+				[y, top, bottom, maxWidth] = {
+					title: [heading, heading - 100, 490, headingWidth],
+					names: [625, 500, 755, 900],
+					message: [890, 765, 1020, 900],
+					date: [1110, 1030, 1195, 830],
+					venue: [place, 1205, place + 90, placeWidth]
+				}[key];
+				maxHeight = Math.min(maxHeight, bottom - top);
+				inset = (width - maxWidth) / 2;
+			}
 			const style = layout[key] || {};
 			ctx.fillStyle = inks[style.ink] || palette.ink;
-			canvas.regions[key] = drawText(ctx, fonts[style.font] || family, text, y, size * scale, maxWidth, lines, maxHeight, style, top, bottom, fields.fit === 'balanced');
+			canvas.regions[key] = drawText(ctx, fonts[style.font] || family, text, y, size * scale, maxWidth, lines, maxHeight, style, top, bottom, fields.fit === 'balanced', inset);
 		}
 		const layers = JSON.parse(fields.layers || '["text"]');
 		const text = layers.indexOf('text');
@@ -313,7 +359,13 @@
 			ctx.textAlign = 'left';
 			ctx.fillStyle = palette.ink;
 			ctx.font = '30px ' + family;
-			ctx.fillText('معاينة', 96, 108);
+			if (bounds) {
+				ctx.fillStyle = '#fffc';
+				ctx.fillRect(510, 1530, 180, 60);
+				ctx.fillStyle = palette.ink;
+				ctx.textAlign = 'center';
+			}
+			ctx.fillText('معاينة', bounds ? 600 : 96, bounds ? 1560 : 108);
 			ctx.restore();
 		}
 		return canvas;

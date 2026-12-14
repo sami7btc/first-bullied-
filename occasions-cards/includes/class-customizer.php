@@ -36,6 +36,8 @@ final class Customizer {
 			wp_enqueue_style( 'wajhat-workspace', plugins_url( 'assets/workspace.css', WAJHAT_CARDS_FILE ), [ 'wajhat-layers' ], WAJHAT_CARDS_VERSION );
 			wp_enqueue_script( 'wajhat-workspace', plugins_url( 'assets/workspace.js', WAJHAT_CARDS_FILE ), [ 'wajhat-studio' ], WAJHAT_CARDS_VERSION, true );
 			wp_enqueue_script( 'wajhat-designs', plugins_url( 'assets/designs.js', WAJHAT_CARDS_FILE ), [ 'wajhat-workspace' ], WAJHAT_CARDS_VERSION, true );
+			wp_enqueue_style( 'wajhat-library', plugins_url( 'assets/library.css', WAJHAT_CARDS_FILE ), [ 'wajhat-workspace' ], WAJHAT_CARDS_VERSION );
+			wp_enqueue_script( 'wajhat-library', plugins_url( 'assets/library.js', WAJHAT_CARDS_FILE ), [ 'wajhat-designs' ], WAJHAT_CARDS_VERSION, true );
 		} elseif ( is_front_page() ) {
 			self::enqueue_editor();
 		}

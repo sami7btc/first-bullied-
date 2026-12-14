@@ -6,6 +6,9 @@ defined( 'ABSPATH' ) || exit;
 <input type="hidden" name="wajhat_card[layout]" maxlength="1600" value="<?php echo esc_attr( $values['layout'] ?? '' ); ?>" data-card-layout>
 <?php
 foreach ( Design::choices() as $key => $choice ) :
+	if ( 'paper' === $key && ! empty( $library_panel ) ) {
+		continue;
+	}
 	$value = $values[ $key ] ?? array_key_first( $choice['options'] );
 	?>
 	<fieldset class="wajhat-studio-choice" data-choice="<?php echo esc_attr( $key ); ?>">

@@ -159,7 +159,7 @@
 			tab.addEventListener('keydown', (event) => {
 				if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
 				event.preventDefault();
-				const next = event.key === 'Home' ? tabs[0] : event.key === 'End' ? tabs.at(-1) : tabs.find((choice) => choice !== tab);
+				const next = event.key === 'Home' ? tabs[0] : event.key === 'End' ? tabs.at(-1) : tabs[(tabs.indexOf(tab) + (event.key === 'ArrowLeft' ? 1 : -1) + tabs.length) % tabs.length];
 				openTab(next.dataset.studioTab, true);
 			});
 		}
