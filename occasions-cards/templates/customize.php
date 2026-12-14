@@ -12,6 +12,7 @@ $example_fields = Card_Fields::schema( $version );
 ?>
 <section class="wajhat-studio" dir="rtl" data-wajhat-studio data-blueprint="<?php echo esc_attr( wp_json_encode( $config ) ); ?>" data-draft="<?php echo esc_attr( $product->get_id() . '-' . $design_id ); ?>" aria-labelledby="<?php echo esc_attr( $prefix ); ?>-heading">
 	<header class="wajhat-studio__toolbar">
+		<button type="button" data-workspace hidden>تخصيص بملء الشاشة</button>
 		<h2 id="<?php echo esc_attr( $prefix ); ?>-heading">محرّر الدعوة</h2>
 		<div class="wajhat-modes" role="group" aria-label="وضع التخصيص" data-studio-enhanced hidden>
 			<button type="button" data-mode="quick" aria-pressed="true">تخصيص سريع</button>
@@ -31,12 +32,17 @@ $example_fields = Card_Fields::schema( $version );
 				<?php endforeach; ?>
 			</div>
 			<div class="wajhat-studio__stage-footer">
+				<div data-zoom-bar>
+					<input type="range" min="75" max="200" value="100" step="5" data-zoom aria-label="تكبير البطاقة">
+					<button type="button" data-fit aria-label="إعادة التكبير إلى الحجم الأصلي">100%</button>
+				</div>
 				<span data-studio-hint>اضغط على النص لتعدّله</span>
 				<button type="button" data-studio-enlarge>معاينة مكبّرة</button>
 			</div>
 			<p class="wajhat-studio__error" data-studio-render-error role="status" hidden>تعذّر تحميل المعاينة. حدّث الصفحة وحاول مرة ثانية.</p>
 		</div>
 		<div class="wajhat-studio__panel">
+			<div data-progress role="status"></div>
 			<button class="wajhat-studio__mini" type="button" data-studio-enlarge data-studio-enhanced hidden>
 				<canvas data-studio-thumbnail width="65" height="91" aria-hidden="true"></canvas>
 				<span>عرض المعاينة</span>
@@ -57,10 +63,7 @@ $example_fields = Card_Fields::schema( $version );
 						<option>بحضوركم تكتمل فرحتنا</option>
 						<option>يسرّنا حضوركم ومشاركتكم فرحتنا</option>
 						<option>بكل الحب ندعوكم لمشاركتنا أجمل لحظاتنا</option>
-						<option>بفرحٍ يملأ قلوبنا ندعوكم لحضور حفل زفافنا</option>
-						<option>بكل فخر أدعوكم لمشاركتي فرحة تخرجي</option>
-						<option>بكل حب ندعوكم لمشاركتنا فرحة استقبال مولودنا</option>
-						<option>عيدنا أجمل بجمعتكم، ننتظركم بكل حب</option>
+						<?php require __DIR__ . '/wording.php'; ?>
 					</select>
 				</label>
 			</div>

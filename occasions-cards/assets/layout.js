@@ -156,11 +156,15 @@ window.wajhatLayout = (studio, record, openTab) => {
 			drag.moved = true;
 			const style = layout[picker.value] ||= {};
 			style.x = Math.max(-400, Math.min(400, Math.round(drag.x + dx * 1200 / art.clientWidth)));
+			const centered = Math.abs(style.x) * art.clientWidth / 1200 < 5 && (!style.align || style.align === 'center');
+			art.classList.toggle('wj-snap', centered);
+			if (centered) style.x = 0;
 			style.y = Math.max(-120, Math.min(120, Math.round(drag.y + dy * 1680 / art.clientHeight)));
 			save();
 		});
 		button.addEventListener('lostpointercapture', event => {
 			if (drag?.id !== event.pointerId) return;
+			art.classList.remove('wj-snap');
 			drag = null;
 			record();
 		});
