@@ -19,9 +19,13 @@ foreach ( Design::stationery() as $paper => [ $name, $group ] ) {
 (async () => {
 	for (const [paper, fields] of Object.entries(<?= json_encode($examples) ?>)) {
 		const art = await wajhatRenderCard(fields);
+		const cover = document.createElement('canvas');
+		cover.width = 650;
+		cover.height = 910;
+		cover.getContext('2d').drawImage(art, 0, 0, cover.width, cover.height);
 		const image = new Image();
 		image.alt = paper;
-		image.src = art.toDataURL('image/jpeg', .91);
+		image.src = cover.toDataURL('image/jpeg', .82);
 		document.body.append(image);
 	}
 })();
