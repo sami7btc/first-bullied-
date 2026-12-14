@@ -27,7 +27,11 @@ function wp_json_encode($v) { return json_encode($v); }
 function wp_nonce_field() {}
 function checked($v,$other) { if ($v === $other) echo 'checked'; }
 $product = new class {
-	public function get_meta($key) { return 'wedding-noor'; }
+	public function get_meta($key) {
+		global $argv;
+		$paper = $argv[1] ?? 'base';
+		return $key === \Wajhat\Cards\Design::PAPER_META ? $paper : ( \Wajhat\Cards\Design::stationery()[$paper][1] ?? 'wedding-noor' );
+	}
 	public function get_id() { return 10001; }
 };
 ?>
@@ -135,6 +139,14 @@ async function run() {
 	sessionStorage.removeItem('wajhat:transfer:1');
 	get('[data-studio-reset]').click();
 	result.textContent = 'PASS';
+}
+if (location.hash === '#paper') {
+	const original = get('[data-studio-panel=library] input[checked]').value;
+	get('[data-workspace]').click();
+	get('[data-studio-tab=library]').click();
+	get(original === 'orchid' ? '[value=peony]' : '[value=orchid]').click();
+	get('[data-paper-reset]').click();
+	result.textContent = new FormData(get('form')).get('wajhat_card[paper]') === original ? 'PASS '+original : 'FAIL';
 }
 if(location.hash === '#test') run().catch(e => result.textContent = 'FAIL ' + e.message);
 </script></html>

@@ -2,7 +2,7 @@
 	for (const studio of document.querySelectorAll('[data-wajhat-studio].is-ready')) {
 		const gallery = studio.querySelector('[data-studio-panel="library"]');
 		if (!gallery) continue;
-		const base = gallery.querySelector('[value="base"]');
+		const base = gallery.querySelector('input[checked]');
 		const items = [...gallery.querySelectorAll('[data-paper-group]')];
 		const filters = [...gallery.querySelectorAll('[data-occasion]')];
 		const original = JSON.parse(studio.dataset.blueprint);
@@ -36,7 +36,7 @@
 		function sync() {
 			current = gallery.querySelector('input:checked')?.closest('label');
 			gallery.querySelector('[data-current-paper]').textContent = current?.dataset.paperName || 'التصميم الأصلي';
-			gallery.querySelector('[data-paper-reset]').disabled = !current;
+			gallery.querySelector('[data-paper-reset]').disabled = base.checked;
 			const suggestion = sample(current);
 			const occasion = current?.dataset.paperGroup || studio.querySelector('[name="wajhat_template"]').value;
 			for (const option of studio.querySelectorAll('[data-phrase]')) {
@@ -49,8 +49,8 @@
 			const next = event.target.closest('label');
 			for (const key of ['title','message']) {
 				const control = field(key);
-				const previous = current ? sample(current)[key] : control.defaultValue;
-				if (control.value === previous) control.value = next ? sample(next)[key] : control.defaultValue;
+				const previous = current && !current.contains(base) ? sample(current)[key] : control.defaultValue;
+				if (control.value === previous) control.value = next && !next.contains(base) ? sample(next)[key] : control.defaultValue;
 			}
 			sync();
 		});

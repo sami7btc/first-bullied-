@@ -17,6 +17,12 @@ final class Admin {
 			'options'       => [ '' => 'منتج عادي' ] + Blueprints::choices(),
 			'wrapper_class' => 'show_if_simple',
 		] );
+		woocommerce_wp_select( [
+			'id' => Design::PAPER_META,
+			'label' => 'الخلفية الافتراضية',
+			'options' => Design::choices()['paper']['options'],
+			'wrapper_class' => 'show_if_simple',
+		] );
 	}
 
 	public static function save( $product ) {
@@ -27,10 +33,15 @@ final class Admin {
 		}
 		if ( $product->is_type( 'simple' ) && '' !== $selected ) {
 			$product->update_meta_data( Design::PRODUCT_META, $selected );
+			$paper = $_POST[ Design::PAPER_META ] ?? null;
+			if ( is_string( $paper ) && isset( Design::choices()['paper']['options'][ $paper ] ) ) {
+				$product->update_meta_data( Design::PAPER_META, $paper );
+			}
 			$product->set_virtual( true );
 			return;
 		}
 
 		$product->delete_meta_data( Design::PRODUCT_META );
+		$product->delete_meta_data( Design::PAPER_META );
 	}
 }

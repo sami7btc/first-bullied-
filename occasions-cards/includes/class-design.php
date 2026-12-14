@@ -6,6 +6,7 @@ defined( 'ABSPATH' ) || exit;
 final class Design {
 	public const ID = 'wedding-noor';
 	public const VERSION = 2;
+	public const PAPER_META = '_wajhat_default_paper';
 	public const PRODUCT_META = '_wajhat_card_design';
 
 	public static function matches( $product ) {

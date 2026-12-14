@@ -19,6 +19,8 @@ final class Plugin {
 
 		require_once __DIR__ . '/class-blueprints.php';
 		require_once __DIR__ . '/class-studio.php';
+		require_once __DIR__ . '/class-catalog.php';
+		Catalog::register();
 		Studio::register();
 		Admin::register();
 		Customizer::register();
