@@ -1,21 +1,14 @@
 <?php
 defined( 'ABSPATH' ) || exit;
-$compact = is_front_page() && ! wajhat_is_favorites();
 ?>
-<?php if ( ! $compact ) : ?>
 <div class="wajhat-notice" dir="rtl">صمّم دعوتك في دقائق <span aria-hidden="true">✦</span> حمّلها صورة أو PDF</div>
-<?php endif; ?>
-<div class="wajhat-header<?php echo $compact ? ' wajhat-compact' : ''; ?>" id="wajhat-site-top" dir="rtl" data-wajhat-header>
+<div class="wajhat-header" id="wajhat-site-top" dir="rtl" data-wajhat-header>
 	<div class="wajhat-container wajhat-header__row">
 		<?php get_template_part( 'template-parts/header/mobile' ); ?>
 		<?php get_template_part( 'template-parts/chrome/wordmark' ); ?>
-		<?php if ( $compact ) : ?>
-			<?php get_template_part( 'template-parts/header/desktop', null, [ 'compact' => true ] ); ?>
-		<?php else : ?>
 		<div class="wajhat-header__search wajhat-desktop">
 			<?php get_template_part( 'template-parts/header/search', null, [ 'label' => 'البحث عن التصاميم' ] ); ?>
 		</div>
-		<?php endif; ?>
 		<div class="wajhat-header__actions">
 			<a class="wajhat-header__action wajhat-header__search-mobile" href="<?php echo esc_url( wajhat_catalog_url() ); ?>" data-wajhat-open-search>
 				<span class="wajhat-icon wajhat-icon--search" aria-hidden="true"></span>
@@ -39,7 +32,7 @@ $compact = is_front_page() && ! wajhat_is_favorites();
 			<?php endif; ?>
 		</div>
 	</div>
-	<?php if ( ! $compact ) { get_template_part( 'template-parts/header/desktop' ); } ?>
+	<?php get_template_part( 'template-parts/header/desktop' ); ?>
 	<?php get_template_part( 'template-parts/header/suggestions' ); ?>
 	<dialog class="wajhat-header-dialog wajhat-header-dialog--menu" data-wajhat-menu-dialog aria-label="قائمة الجوال"></dialog>
 	<dialog class="wajhat-header-dialog wajhat-header-dialog--search" data-wajhat-search-dialog aria-labelledby="wajhat-search-title">

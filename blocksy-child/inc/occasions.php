@@ -35,7 +35,7 @@ function wajhat_occasion_children( $parent_id ) {
 	static $groups = null;
 	if ( null === $groups ) {
 		$groups = [];
-		$terms = taxonomy_exists( 'product_cat' ) ? get_terms( [ 'taxonomy' => 'product_cat', 'hide_empty' => false ] ) : [];
+		$terms = taxonomy_exists( 'product_cat' ) ? get_terms( [ 'taxonomy' => 'product_cat', 'hide_empty' => true, 'hierarchical' => true, 'pad_counts' => true ] ) : [];
 		if ( is_wp_error( $terms ) ) {
 			return [];
 		}

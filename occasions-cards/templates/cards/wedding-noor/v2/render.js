@@ -77,7 +77,7 @@
 			spacing = size * ((style.spacing || 133) / 100);
 			if (lines.length <= maxLines && lines.length * spacing <= maxHeight) break;
 		}
-		if (size < 14) throw new Error('Card copy exceeds the layout.');
+		if (size < 14) throw new RangeError('Card copy exceeds the layout.');
 		const half = Math.max(...lines.map(line => ctx.measureText(line).width), 0) / 2;
 		const radius = lines.length * spacing / 2;
 		const alignment = style.align || 'center';
@@ -89,7 +89,7 @@
 		lines.forEach((line, index) => {
 			ctx.fillText(line, anchor, cy + (index - (lines.length - 1) / 2) * spacing);
 		});
-		return { x, cy, half, radius, adjusted: x !== base + (style.x || 0) || cy !== y + (style.y || 0) || size < targetSize };
+		return { x, cy, half, radius, reduced: size < targetSize * .72, adjusted: x !== base + (style.x || 0) || cy !== y + (style.y || 0) || size < targetSize };
 	}
 
 	function dateLine(date, time) {
@@ -205,6 +205,8 @@
 		['crescent', [350, 1290, 510, 840]],
 		['lantern',  [335, 1310, 650, 840]]
 	]);
+	const vectors = new Set(["iris","jasmine","silk","olive","pearls","vows","honor","summit","orbit","ivy","cloud","bloom","dream","moon","oasis","dawn","lattice","stars","confetti","feast","grace","forum"]);
+	for (const id of vectors) papers.set(id, [365, 1290, 840, 840]);
 	const artwork = new Map();
 	function stationery(id) {
 		if (!artwork.has(id)) {
@@ -213,7 +215,7 @@
 			const loaded = new Promise((resolve, reject) => {
 				image.onload = () => resolve(image);
 				image.onerror = () => reject(new Error('Unable to load stationery'));
-				image.src = new URL(id + '.webp', artRoot).href;
+				image.src = new URL(id + (vectors.has(id) ? '.svg' : '.webp'), artRoot).href;
 			});
 			artwork.set(id, loaded.catch(error => {
 				artwork.delete(id);
@@ -291,7 +293,7 @@
 		ctx.restore();
 	}
 
-	window.wajhatRenderCard = window.wajhatRenderWeddingNoorV2 = async (fields, { preview = false } = {}) => {
+	window.wajhatRenderCard = window.wajhatRenderWeddingNoorV2 = async (fields, { preview = false, fullSize = false } = {}) => {
 		const palette = palettes[fields.palette] || palettes.ivory;
 		const family = fonts[fields.font] || fonts.naskh;
 		const scale = sizes[fields.text_size] || sizes.normal;
@@ -301,8 +303,8 @@
 		await Promise.all([...families].map(loadFont));
 
 		const canvas = document.createElement('canvas');
-		canvas.width = preview ? width / 2 : width;
-		canvas.height = preview ? height / 2 : height;
+		canvas.width = preview && !fullSize ? width / 2 : width;
+		canvas.height = preview && !fullSize ? height / 2 : height;
 		const ctx = canvas.getContext('2d');
 		ctx.scale(canvas.width / width, canvas.height / height);
 		ctx.fillStyle = palette.paper;

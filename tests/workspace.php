@@ -85,10 +85,12 @@ async function run() {
 	check(!get('[data-card-field=venue]').value,'undo');
 	get('[data-studio-redo]').click();
 	get('[data-studio-tab=library]').click();
-	for (let i = 0; i < 30 && document.querySelectorAll('[data-state=ready]').length !== 8; i++) await wait();
-	check(document.querySelectorAll('[data-state=ready]').length === 8, 'gallery loaded');
+	for (let i = 0; i < 30 && document.querySelectorAll('[data-state=ready]').length !== 30; i++) await wait();
+	check(document.querySelectorAll('[data-state=ready]').length === 30, 'gallery loaded');
+	const filters = get('.wj-gallery__filters');
+	check(filters.scrollWidth <= filters.clientWidth + 1, 'gallery filter width');
 	get('[data-occasion=eid]').click();
-	check(document.querySelectorAll('[data-paper-group]:not([hidden])').length === 2, 'filter');
+	check(document.querySelectorAll('[data-paper-group]:not([hidden])').length === 6, 'filter');
 	get('[value=crescent]').click();
 	check(get('[data-card-field=title]').value === 'دعوة العيد' && field.value === 'ريم وخالد', 'eid title');
 	check(get('[data-phrase=graduation]').disabled && !get('[data-phrase=eid]').disabled,'wording');
@@ -128,6 +130,9 @@ async function run() {
 	get('.single_add_to_cart_button').click();
 	await wait();
 	check(get('[data-studio-review]').open && !submitted, 'review');
+	get('[data-review-zoom]').click();
+	check(get('[data-studio-review]').classList.contains('is-magnified') && get('[data-review-canvas]').width===1200, 'full review');
+	get('[data-review-zoom]').click();
 	get('[data-studio-confirm]').click();
 	check(submitted === 1,'single confirmation');
 	get('[data-workspace]').click();

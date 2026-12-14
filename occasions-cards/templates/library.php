@@ -7,7 +7,7 @@ $default_paper = $product->get_meta( Design::PAPER_META );
 if ( ! is_string( $default_paper ) || ! isset( Design::stationery()[ $default_paper ] ) ) {
 	$default_paper = 'base';
 }
-$groups = [ 'all' => 'الكل', 'wedding-noor' => 'زواج', 'graduation' => 'تخرج', 'newborn' => 'مواليد', 'eid' => 'عيد' ];
+$groups = [ 'all' => 'الكل', 'wedding-noor' => 'زواج', 'graduation' => 'تخرج', 'newborn' => 'مواليد', 'eid' => 'عيد', 'birthday' => 'ميلاد', 'gatherings' => 'تجمعات', 'congratulations' => 'شكر', 'business' => 'عمل' ];
 ?>
 <div id="<?php echo esc_attr( $prefix ); ?>-library" data-studio-panel="library" class="wj-gallery" hidden>
 	<div class="wj-gallery__filters" role="group" aria-label="تصفية التصاميم حسب المناسبة">

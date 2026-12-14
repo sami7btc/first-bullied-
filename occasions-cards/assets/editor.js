@@ -27,6 +27,22 @@
 		const reviewStatus = dialog.querySelector('[data-review-status]');
 		const confirm = dialog.querySelector('[data-studio-confirm]');
 		const close = dialog.querySelector('[data-studio-close]');
+		const warning = studio.querySelector('[data-copy-warning]');
+		const zoom = dialog.querySelector('[data-review-zoom]');
+		const fields = { title:'العنوان', names:'الأسماء', message:'نص الدعوة', date:'التاريخ والوقت', venue:'المكان' };
+		function copyHint(art) {
+			const reduced = Object.keys(fields).filter(k => art.regions[k]?.reduced).map(k => fields[k]);
+			return reduced.length ? 'صغّرنا الخط ليتّسع النص في ' + reduced.join(' و') + '. اختصر النص لقراءة أوضح.' : '';
+		}
+		function magnify(on) {
+			dialog.classList.toggle('is-magnified', on);
+			zoom.setAttribute('aria-pressed', String(on));
+			zoom.textContent = on ? 'تصغير' : 'تكبير';
+			const box = review.parentElement;
+			box.scrollTop = 0;
+			box.scrollLeft = -(box.scrollWidth - box.clientWidth) / 2;
+		}
+		zoom.onclick = () => magnify(!dialog.classList.contains('is-magnified'));
 		const enlarge = studio.querySelectorAll('[data-studio-enlarge]');
 		const submit = form.querySelector('.single_add_to_cart_button');
 		let history = [];
@@ -83,9 +99,14 @@
 					thumbnail.getContext('2d').drawImage(artwork, 0, 0, thumbnail.width, thumbnail.height);
 					stage.setAttribute('aria-label', artworkLabel(values));
 					layout.position(artwork.regions);
+					warning.textContent = copyHint(artwork);
+					warning.hidden = !warning.textContent;
 					renderError.hidden = true;
-				} catch {
-					if (generation === revision) renderError.hidden = false;
+				} catch (error) {
+					if (generation !== revision) return;
+					warning.hidden = true;
+					renderError.textContent = error instanceof RangeError ? 'النص أطول من المساحة المتاحة. اختصره لتحديث المعاينة.' : 'تعذّر تحديث المعاينة. حاول مرة ثانية.';
+					renderError.hidden = false;
 				}
 			});
 		}
@@ -121,17 +142,20 @@
 			confirm.disabled = true;
 			review.hidden = true;
 			reviewStatus.textContent = 'جاري تجهيز المعاينة…';
+			zoom.disabled = true;
+			magnify(false);
 			if (!dialog.open) dialog.showModal();
 			try {
-				const artwork = await window.wajhatRenderCard({ ...values, _template: blueprint }, { preview: true });
+				const artwork = await window.wajhatRenderCard({ ...values, _template: blueprint }, { preview: true, fullSize: true });
 				if (!dialog.open || current !== reviewRequest) return;
 				review.getContext('2d').drawImage(artwork, 0, 0);
 				review.setAttribute('aria-label', artworkLabel(values));
 				review.hidden = false;
-				reviewStatus.textContent = '';
+				zoom.disabled = false;
+				reviewStatus.textContent = copyHint(artwork);
 				confirm.disabled = false;
-			} catch {
-				if (dialog.open && current === reviewRequest) reviewStatus.textContent = 'تعذّر تحميل المعاينة. ارجع وحاول مرة ثانية.';
+			} catch (error) {
+				if (dialog.open && current === reviewRequest) reviewStatus.textContent = error instanceof RangeError ? 'اختصر النص ليظهر كاملًا داخل البطاقة.' : 'تعذّر تحميل المعاينة. ارجع وحاول مرة ثانية.';
 			}
 		}
 

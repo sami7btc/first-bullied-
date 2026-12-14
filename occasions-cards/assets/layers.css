@@ -54,3 +54,9 @@
 	.wajhat-studio.is-advanced .wajhat-studio__stage-footer button { white-space:nowrap; }
 	.wajhat-studio.is-advanced .wajhat-studio__panel { padding:10px; }
 }
+
+.wajhat-studio [data-copy-warning] { background:#fff3da; color:#643a18; padding:.6rem 1rem; border-radius:.75rem; font-size:.9rem; }
+.wajhat-studio .wajhat-studio-review header { flex-wrap:wrap; gap:.4rem; }
+.wajhat-studio dialog.wajhat-studio-review.is-magnified { width:100vw; max-width:100vw; height:100dvh; max-height:100dvh; border-radius:0; margin:0; }
+.wajhat-studio .is-magnified .wajhat-studio-review__art { width:100%; max-height:calc(100dvh - 12rem); overflow:auto; overscroll-behavior:contain; direction:rtl; }
+.wajhat-studio .is-magnified .wajhat-studio-review__art canvas { width:1200px; min-width:1200px; max-width:none; height:auto; }

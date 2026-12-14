@@ -6,7 +6,7 @@ if ( ! is_shop() || '' === $search ) {
 }
 $matches = get_terms( [
 	'taxonomy' => 'product_cat',
-	'hide_empty' => false,
+	'hide_empty' => true,
 	'name__like' => $search,
 	'number' => 8,
 ] );

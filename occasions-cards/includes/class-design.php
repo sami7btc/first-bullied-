@@ -25,6 +25,28 @@ final class Design {
 			'fawn'     => [ 'غزال الورد', 'newborn' ],
 			'crescent' => [ 'هلال وذهب', 'eid' ],
 			'lantern'  => [ 'فوانيس العيد', 'eid' ],
+			'iris' => [ 'سوسن', 'wedding-noor' ],
+			'jasmine' => [ 'ياسمين', 'wedding-noor' ],
+			'silk' => [ 'حرير', 'wedding-noor' ],
+			'olive' => [ 'زيتون', 'wedding-noor' ],
+			'pearls' => [ 'لآلئ', 'wedding-noor' ],
+			'vows' => [ 'ميثاق', 'wedding-noor' ],
+			'honor' => [ 'وسام', 'graduation' ],
+			'summit' => [ 'القمة', 'graduation' ],
+			'orbit' => [ 'مدارات', 'graduation' ],
+			'ivy' => [ 'إكليل', 'graduation' ],
+			'cloud' => [ 'غيمة', 'newborn' ],
+			'bloom' => [ 'براعم', 'newborn' ],
+			'dream' => [ 'حلم', 'newborn' ],
+			'moon' => [ 'قمر', 'newborn' ],
+			'oasis' => [ 'واحة', 'eid' ],
+			'dawn' => [ 'فجر', 'eid' ],
+			'lattice' => [ 'مشربية', 'eid' ],
+			'stars' => [ 'نجوم', 'eid' ],
+			'confetti' => [ 'بهجة', 'birthday' ],
+			'feast' => [ 'لمّة', 'gatherings' ],
+			'grace' => [ 'امتنان', 'congratulations' ],
+			'forum' => [ 'آفاق', 'business' ],
 		];
 	}
 
@@ -47,7 +69,7 @@ final class Design {
 		$version = (int) ( $card['design_version'] ?? 0 );
 		if ( self::ID !== $card['design'] ) {
 			return self::VERSION === $version && 1 === ( $card['template']['schema'] ?? null )
-				&& preg_match( '/^(graduation|newborn|eid|studio-[1-9][0-9]*)$/D', $card['design'] ) ? $version : 0;
+				&& preg_match( '/^(graduation|newborn|eid|birthday|gatherings|congratulations|business|studio-[1-9][0-9]*)$/D', $card['design'] ) ? $version : 0;
 		}
 		return in_array( $version, [ 1, self::VERSION ], true ) ? $version : 0;
 	}

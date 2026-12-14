@@ -40,6 +40,7 @@ $example_fields = Card_Fields::schema( $version );
 				<span data-studio-hint>اضغط على النص لتعدّله</span>
 				<button type="button" data-studio-enlarge>معاينة مكبّرة</button>
 			</div>
+			<p data-copy-warning role="status" hidden></p>
 			<p class="wajhat-studio__error" data-studio-render-error role="status" hidden>تعذّر تحميل المعاينة. حدّث الصفحة وحاول مرة ثانية.</p>
 		</div>
 		<div class="wajhat-studio__panel">
@@ -83,10 +84,11 @@ $example_fields = Card_Fields::schema( $version );
 	<dialog class="wajhat-studio-review" data-studio-review aria-labelledby="<?php echo esc_attr( $prefix ); ?>-review">
 		<header>
 			<h2 id="<?php echo esc_attr( $prefix ); ?>-review" data-review-title>راجع دعوتك</h2>
+			<button type="button" data-review-zoom aria-pressed="false">تكبير</button>
 			<button type="button" data-studio-close autofocus>رجوع للتعديل</button>
 		</header>
 		<div class="wajhat-studio-review__art">
-			<canvas data-review-canvas width="600" height="840" aria-label="معاينة الدعوة"></canvas>
+			<canvas data-review-canvas width="1200" height="1680" aria-label="معاينة الدعوة"></canvas>
 		</div>
 		<p role="status" data-review-status></p>
 		<button class="button wajhat-studio-review__add" data-studio-confirm type="button">أضف البطاقة إلى السلة</button>

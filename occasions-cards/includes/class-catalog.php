@@ -35,7 +35,11 @@ final class Catalog {
 			'wedding-noor' => [ 'wedding-invitation', 'wedding' ],
 			'graduation' => [ 'graduation-party', 'graduation' ],
 			'newborn' => [ 'baby-shower', 'newborn' ],
-			'eid' => [ 'crescent' === $key ? 'eid-fitr' : 'eid-adha', 'eid' ],
+			'birthday' => [ 'kids-birthday', 'birthday' ],
+			'gatherings' => [ 'family-gathering', 'gatherings' ],
+			'congratulations' => [ 'thank-you', 'congratulations' ],
+			'business' => [ 'corporate-event', 'business' ],
+			'eid' => [ in_array( $key, [ 'crescent', 'dawn', 'stars' ], true ) ? 'eid-fitr' : 'eid-adha', 'eid' ],
 		];
 		foreach ( $slugs[ $group ] as $slug ) {
 			$term = get_term_by( 'slug', $slug, 'product_cat' );
@@ -72,11 +76,11 @@ final class Catalog {
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 		require_once ABSPATH . 'wp-admin/includes/image.php';
 		require_once ABSPATH . 'wp-admin/includes/media.php';
-		$file = dirname( __DIR__ ) . '/assets/covers/' . $key . '.jpg';
+		$file = dirname( __DIR__ ) . '/assets/covers/' . $key . '.webp';
 		$temp = wp_tempnam( basename( $file ) );
 		if ( ! $temp || ! copy( $file, $temp ) ) throw new \RuntimeException( 'تعذّر نسخ صورة التصميم.' );
 		try {
-			$id = media_handle_sideload( [ 'name' => 'wajhat-' . $key . '.jpg', 'tmp_name' => $temp ], 0, $name );
+			$id = media_handle_sideload( [ 'name' => 'wajhat-' . $key . '.webp', 'tmp_name' => $temp ], 0, $name );
 			if ( is_wp_error( $id ) ) throw new \RuntimeException( $id->get_error_message() );
 			update_post_meta( $id, '_wp_attachment_image_alt', $name );
 			return $id;
