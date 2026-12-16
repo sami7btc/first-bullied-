@@ -37,6 +37,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	}
 
 	$styles[] = 'storefront';
+	$styles[] = 'collection';
 	if ( is_front_page() || ( function_exists( 'is_product' ) && is_product() ) ) {
 		$path = '/assets/js/demo-handoff.js';
 		wp_enqueue_script( 'wajhat-demo-handoff', get_stylesheet_directory_uri() . $path, [], (string) filemtime( get_stylesheet_directory() . $path ), true );

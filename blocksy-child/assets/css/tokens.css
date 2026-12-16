@@ -11,16 +11,16 @@
 	font-display: swap;
 }
 :root {
-	--wajhat-ink: #35282b;
+	--wajhat-ink: #321e25;
 	--wajhat-muted: #6d575b;
-	--wajhat-paper: #faf8f5;
+	--wajhat-paper: #fcfaf7;
 	--wajhat-ivory: #f5efea;
-	--wajhat-accent: #702f43;
-	--wajhat-accent-hover: #542132;
+	--wajhat-accent: #691e36;
+	--wajhat-accent-hover: #441125;
 	--wajhat-rose: #c99598;
 	--wajhat-blush: #f1dfdf;
-	--wajhat-border: #e6d8d3;
-	--wajhat-surface: #fffefa;
+	--wajhat-border: #e8ddd5;
+	--wajhat-surface: #fffdf9;
 	--wajhat-radius: .85rem;
 	--wajhat-radius-control: .55rem;
 	--wajhat-shadow: 0 8px 24px #35282b0d;
