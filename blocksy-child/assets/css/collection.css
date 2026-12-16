@@ -17,32 +17,48 @@
 .wajhat-featured + .wajhat-featured { padding-top:.5rem; }
 #main .wajhat-design-grid { row-gap:2rem; }
 #main .wajhat-design-grid .wajhat-design-card { background:none; border:0; border-radius:0; box-shadow:none; margin:0; }
-.wajhat-design-card { --stock:#f2e6e2; }
-.wajhat-design-card[data-tone="1"] { --stock:#edf0e8; }
-.wajhat-design-card[data-tone="2"] { --stock:#eee6df; }
-.wajhat-design-card[data-tone="3"] { --stock:#e7edf1; }
-.wajhat-design-card[data-tone="4"] { --stock:#f3eae8; }
-.wajhat-design-card { scroll-margin-top:10rem; }
-.wajhat-design-card__image { border-radius:3px; background:linear-gradient(132deg,#fff6,transparent 55%,#401c160a),var(--stock); }
-.wajhat-design-card__image .wj-paper { display:grid; place-items:center; aspect-ratio:4/5; position:relative; }
-.wajhat-design-card .wj-paper img { width:78%; aspect-ratio:5/7; object-fit:contain; background:white; box-shadow:0 10px 16px -8px #412b2455,0 1px 3px #37211825; transform:none; }
+.wajhat-design-card { --envelope:url(envelope-0.svg); scroll-margin-top:10rem; }
+.wajhat-design-card[data-tone="1"] { --envelope:url(envelope-1.svg); }
+.wajhat-design-card[data-tone="2"] { --envelope:url(envelope-2.svg); }
+.wajhat-design-card[data-tone="3"] { --envelope:url(envelope-3.svg); }
+.wajhat-design-card[data-tone="4"] { --envelope:url(envelope-4.svg); }
+.wajhat-design-card__image .wj-paper { display:block; position:relative; aspect-ratio:390/414; }
+.wj-envelope { position:absolute; width:71%; right:1%; bottom:6%; aspect-ratio:280/390; background:var(--envelope) center/contain no-repeat; filter:drop-shadow(0 1px 1px #301b1320); }
+.wj-print { position:absolute; width:59%; left:1.5%; bottom:1.8%; background:white; box-shadow:0 2px 4px #241b1530,2px 4px 8px #382b2312; }
+.wj-letter { display:grid; place-content:center; text-align:center; padding:12%; aspect-ratio:5/7; font-size:clamp(.85rem,1.5vw,1.5rem); background:#fff9f1; color:#623244; outline:3px double #c8ab82; outline-offset:-7px; }
+.wj-letter:before,.wj-letter:after { content:"✧"; color:#a58150; }
+.wj-pick { position:absolute; top:0; left:1%; background:#f3eedb; color:#4c4033; font-size:.78rem; padding:1px 8px; border-radius:2px; }
+.wajhat-design-card .wj-print img { width:100%; height:auto; aspect-ratio:5/7; object-fit:contain; background:white; }
+.wajhat-design-card__image:hover .wj-print img { transform:none; }
 .wj-paper:focus-visible { outline:2px solid var(--wajhat-accent); outline-offset:-3px; }
-.wj-actions { display:flex; align-items:center; padding-top:.35rem; }
-.wj-actions .wajhat-design-card__category { position:static; padding:0; background:transparent; color:var(--wajhat-muted); margin-inline-end:auto; font-size:.86rem; }
-.wj-actions :is(.wajhat-preview,.wajhat-favorite-toggle) { position:static; display:inline-flex; align-items:center; justify-content:center; gap:.3rem; min-width:40px; min-height:42px; border:0; color:var(--wajhat-accent); background:transparent; cursor:pointer; padding:0; }
-.wj-actions .wajhat-preview { font:700 .82rem var(--wajhat-font); }
-.wj-actions .wajhat-favorite-toggle { font-size:1.5rem; }
-.wj-actions button[hidden] { display:none; }
-.wj-actions button:hover { color:var(--wajhat-accent-hover); text-decoration:underline; }
-.wajhat-design-card .wajhat-design-card__body { padding:0; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.25rem .4rem; align-content:start; align-items:baseline; }
-.wajhat-design-card__body h2 { grid-column:1; font-size:1.16rem; line-height:1.5; overflow-wrap:anywhere; }
-.wajhat-design-card__body .wajhat-design-card__price { grid-column:2; margin:0; font-size:.95rem; white-space:normal; }
-.wajhat-design-card__rating { grid-column:1/-1; order:1; }
-#main .wajhat-design-card__body .wajhat-button { order:2; grid-column:1/-1; background:transparent; color:var(--wajhat-accent); border:0; padding:0; gap:.6rem; justify-content:flex-start; min-height:42px; font-size:.96rem; }
-.wajhat-design-card__body .wajhat-button::after { content:'←'; font-size:1.15em; }
+[data-shade="pearl"],[data-colour="pearl"] { --tint:#f9fbff; }
+[data-shade="rose"],[data-colour="rose"] { --tint:#f7cdd6; }
+[data-shade="olive"],[data-colour="olive"] { --tint:#ccdabc; }
+.wj-print,.wj-proof { isolation:isolate; background:var(--tint,white); }
+.wj-print img,.wj-proof img { mix-blend-mode:multiply; }
+.wj-proof { width:min(100%,40dvh,21.43rem); margin:auto; }
+.wajhat-lightbox .wj-proof img { height:auto; aspect-ratio:5/7; }
+.wj-colours:not([hidden]),.wj-actions { display:flex; justify-content:center; align-items:center; }
+.wj-colours button { background:none; width:36px; height:36px; padding:0; border:0; cursor:pointer; display:grid; place-items:center; }
+.wj-colours button:before { content:""; width:22px; height:22px; border-radius:50%; background:var(--tint); box-shadow:inset 0 0 0 1px #32181822; }
+.wj-colours button:is(:hover,[aria-pressed=true]):before { outline:2px solid #3d2d2e; outline-offset:2px; }
+.wj-actions :is(.wajhat-preview,.wajhat-favorite-toggle) { position:static; display:inline-flex; align-items:center; justify-content:center; min-width:40px; min-height:38px; border:0; color:#796962; background:transparent; cursor:pointer; padding:0; }
+.wj-actions .wajhat-preview span,.wj-actions button[hidden] { display:none; }
+.wj-actions button:hover,.wj-actions button[aria-pressed=true] { color:var(--wajhat-accent); }
+.wajhat-design-card .wajhat-design-card__body { order:-1; flex:none; padding:.75rem 0 0; display:grid; text-align:center; gap:0; }
+.wajhat-design-card__image { order:-2; }
+.wajhat-design-card__body h2 { font-size:1.12rem; line-height:1.5; overflow-wrap:anywhere; }
+.wajhat-design-card__body .wajhat-design-card__price { margin:0; color:#76645f; font-size:.9rem; }
+#main .wajhat-design-card__body .wajhat-button { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+#main .wajhat-design-card__body .wajhat-button:focus-visible { position:static; width:auto; height:auto; clip-path:none; }
 .wajhat-design-card__body a:hover { text-decoration:underline; text-underline-offset:4px; }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
- .wajhat-design-card .wj-paper:hover img { transform:scale(1.065); }
+ .wj-print { transition:transform .25s; }
+ .wj-paper:hover .wj-print { transform:translateY(-3%); }
+}
+@media(min-width:768px) {
+ #main .wajhat-featured .wajhat-design-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+ #main .wajhat-design-grid { column-gap:clamp(1rem,3vw,3rem); }
 }
 @media(max-width:767px) {
  .wj-kicker { justify-content:center; font-size:.85rem; }
@@ -55,7 +71,6 @@
  .wajhat-occasion-card__cover { gap:.45rem; font-size:1rem; }
  #main .wajhat-design-grid { row-gap:1.1rem; }
  .wajhat-design-card__body h2 { font-size:1rem; }
- .wajhat-design-card__body .wajhat-design-card__price { grid-column:1/-1; font-size:.88rem; }
 }
 @media(max-width:1023px) {
  .wajhat-preview span { display:none; }
@@ -94,10 +109,7 @@
  .has-drawer + .wajhat-catalog__results .wajhat-design-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
  .has-drawer + .wajhat-catalog__results .wajhat-design-grid.is-large { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
-@media(min-width:1050px) {
- .has-drawer + .wajhat-catalog__results .wajhat-design-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
- .has-drawer + .wajhat-catalog__results .wajhat-design-grid.is-large { grid-template-columns:repeat(3,minmax(0,1fr)); }
-}
+
 @media(max-width:767px) {
  .wajhat-catalog.wajhat-container { width:100%; padding-block:1.1rem; gap:.8rem; }
  .wajhat-catalog__header::before { display:none; }
@@ -106,11 +118,7 @@
  .has-drawer .wajhat-catalog__sort { flex:1; }
  .wajhat-catalog__tools .wajhat-button { padding-inline:.95rem; }
  .wajhat-catalog .wajhat-design-grid.is-large { grid-template-columns:1fr; }
- .wj-actions .wajhat-design-card__category { font-size:.77rem; line-height:1.3; }
- .wj-actions .wajhat-favorite-toggle { width:40px; }
- .wajhat-design-card .wj-paper img { width:83%; }
  .wj-grid-options { margin-bottom:.65rem; }
  .wajhat-design-card__body h2 { font-size:1.04rem; }
- .wajhat-design-card__body .wajhat-design-card__price { grid-column:2; font-size:.83rem; }
  .wajhat-catalog__discovery .wajhat-catalog__categories { gap:1rem; }
 }

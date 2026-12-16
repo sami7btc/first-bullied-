@@ -6,7 +6,7 @@ if ( ! function_exists( 'wc_get_products' ) ) {
 $query = [
 	'status'     => 'publish',
 	'visibility' => 'catalog',
-	'limit'      => 4,
+	'limit'      => 6,
 	'orderby'    => 'date',
 	'order'      => 'DESC',
 ];
@@ -25,16 +25,16 @@ $popular_ids = get_posts( [
 	'orderby'        => 'meta_value_num',
 	'order'          => 'DESC',
 ] );
-$popular = array_slice( array_filter( array_map( 'wc_get_product', $popular_ids ), $visible ), 0, 4 );
+$popular = array_slice( array_filter( array_map( 'wc_get_product', $popular_ids ), $visible ), 0, 6 );
 $heading = 'الأكثر طلبًا';
 if ( ! $popular ) {
 	$popular = array_filter( wc_get_products( $query + [ 'featured' => true ] ), $visible );
 	$heading = 'تصاميم مختارة لك';
 }
-if ( count( $popular ) < 4 ) {
+if ( count( $popular ) < 6 ) {
 	$heading = 'تصاميم مختارة لك';
 	$fill = array_filter( wc_get_products( $query + [ 'exclude' => array_map( static function ( $item ) { return $item->get_id(); }, $popular ) ] ), $visible );
-	$popular = array_slice( array_merge( $popular, $fill ), 0, 4 );
+	$popular = array_slice( array_merge( $popular, $fill ), 0, 6 );
 }
 $recent = array_filter( wc_get_products( $query + [ 'exclude' => array_map( static function ( $product ) { return $product->get_id(); }, $popular ) ] ), $visible );
 foreach ( [ $heading => $popular, 'أحدث التصاميم' => $recent ] as $heading => $designs ) :

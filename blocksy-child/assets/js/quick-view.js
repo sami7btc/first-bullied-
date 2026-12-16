@@ -4,7 +4,7 @@
 	dialog.dir = 'rtl';
 	dialog.className = 'wajhat-lightbox';
 	dialog.setAttribute('aria-labelledby', 'wajhat-preview-title');
-	dialog.innerHTML = '<header><strong id="wajhat-preview-title"></strong><button type="button" aria-label="إغلاق">×</button></header><img alt=""><nav aria-label="تصفّح المجموعة"><button type="button" data-prev aria-label="التصميم السابق">→</button><span aria-live="polite"></span><button type="button" data-next aria-label="التصميم التالي">←</button></nav><a class="wajhat-button"></a>';
+	dialog.innerHTML = '<header><strong id="wajhat-preview-title"></strong><button type="button" aria-label="إغلاق">×</button></header><div class="wj-proof"><img alt=""></div><nav aria-label="تصفّح المجموعة"><button type="button" data-prev aria-label="التصميم السابق">→</button><span aria-live="polite"></span><button type="button" data-next aria-label="التصميم التالي">←</button></nav><a class="wajhat-button"></a>';
 	dialog.querySelector('button').onclick = () => dialog.close();
 	dialog.addEventListener('click', event => {
 		if (event.target !== dialog) return;
@@ -35,6 +35,7 @@
 		const image = dialog.querySelector('img');
 		image.alt = card.querySelector('h2').textContent.trim();
 		image.src = trigger.dataset.preview;
+		image.parentElement.dataset.shade = card.dataset.shade || '';
 		nav.hidden = items.length < 2;
 		nav.querySelector('span').textContent = (current + 1) + ' من ' + items.length;
 		link.href = action.href;
