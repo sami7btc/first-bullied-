@@ -26,8 +26,11 @@ foreach ( $tones as $index => $papers ) {
 <li class="wajhat-design-card" data-tone="<?php echo esc_attr( (string) $tone ); ?>">
 	<div class="wajhat-design-card__image">
 		<a class="wj-paper" href="<?php echo esc_url( $link ); ?>" aria-label="<?php echo esc_attr( $design->get_name() ); ?>">
-			<?php echo wp_kses_post( $design->get_image( 'woocommerce_single' ) ); ?>
+			<?php echo wp_kses_post( $design->get_image( 'woocommerce_single', [ 'decoding' => 'async', 'sizes' => '(max-width: 767px) 48vw, 320px' ] ) ); ?>
 		</a>
+	</div>
+	<div class="wj-actions">
+		<span class="wajhat-design-card__category"><?php echo esc_html( $category ); ?></span>
 		<?php if ( $design->get_image_id() ) : ?>
 			<button type="button" class="wajhat-preview" hidden data-preview="<?php echo esc_url( wp_get_attachment_image_url( $design->get_image_id(), 'large' ) ); ?>" aria-label="<?php echo esc_attr( 'معاينة ' . $design->get_name() ); ?>"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg><span>معاينة</span></button>
 		<?php endif; ?>
@@ -35,9 +38,6 @@ foreach ( $tones as $index => $papers ) {
 		<?php get_template_part( 'template-parts/catalog/favorite-button', null, [ 'product_id' => $design->get_id() ] ); ?>
 	</div>
 	<div class="wajhat-design-card__body">
-		<?php if ( $category ) : ?>
-			<span class="wajhat-design-card__category"><?php echo esc_html( $category ); ?></span>
-		<?php endif; ?>
 		<h2><a href="<?php echo esc_url( $link ); ?>"><?php echo esc_html( $design->get_name() ); ?></a></h2>
 		<?php if ( $design->get_rating_count() ) : ?>
 			<p class="wajhat-design-card__rating"><span aria-label="التقييم">&#9733;</span> <?php echo esc_html( number_format_i18n( (float) $design->get_average_rating(), 1 ) ); ?></p>

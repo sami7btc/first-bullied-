@@ -17,6 +17,7 @@
 		});
 	}
 	enable();
+	document.addEventListener('wajhat:append', enable);
 	const saved = document.querySelector('.wajhat-favorites');
 	if (saved) new MutationObserver(enable).observe(saved, { childList:true, subtree:true });
 	let items = [];

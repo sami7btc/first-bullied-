@@ -11,6 +11,7 @@
 		catch { return []; }
 	};
 	let saved = readSaved();
+	document.addEventListener('wajhat:append', refreshButtons);
 	let activeRequest;
 	let visibleIds = [];
 	const status = page?.querySelector('[data-favorites-status]');

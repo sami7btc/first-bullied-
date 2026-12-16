@@ -18,5 +18,5 @@ $order_by = wajhat_catalog_input( 'orderby' ) ?: get_option( 'woocommerce_defaul
 			<?php endforeach; ?>
 		</select>
 	</label>
-	<button class="wajhat-button wajhat-button--outline wajhat-filter-open" type="button" data-filter-open hidden>تصفية</button>
+	<button class="wajhat-button wajhat-button--outline wajhat-filter-open" type="button" data-filter-open hidden><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" aria-hidden="true"><path d="M2 7h5m5 0h10M2 17h11m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg> تصفية</button>
 </div>

@@ -34,7 +34,7 @@ $scope = $term_link && ! is_wp_error( $term_link ) ? $term_link : $shop;
 		<?php if ( $term instanceof WP_Term && $term->description ) : ?>
 			<?php echo wp_kses_post( wpautop( $term->description ) ); ?>
 		<?php else : ?>
-			<p>اختر بطاقة رقمية وأضف عليها تفاصيل مناسبتك.</p>
+			<p>اختر دعوتك، وجرّب تفاصيلها قبل الطلب.</p>
 		<?php endif; ?>
 	</header>
 	<?php get_template_part( 'template-parts/catalog/categories', null, [ 'category' => $category ] ); ?>
@@ -50,7 +50,12 @@ $scope = $term_link && ! is_wp_error( $term_link ) ? $term_link : $shop;
 		<?php get_template_part( 'template-parts/catalog/active-filters', null, [ 'scope' => $scope ] ); ?>
 		<?php get_template_part( 'template-parts/catalog/matching-occasions' ); ?>
 		<?php if ( woocommerce_product_loop() && have_posts() ) : ?>
-			<p class="wajhat-catalog__count"><?php printf( '%s تصميم', esc_html( number_format_i18n( wc_get_loop_prop( 'total' ) ) ) ); ?></p>
+			<div class="wj-grid-options"><p class="wajhat-catalog__count"><?php printf( '%s تصميم', esc_html( number_format_i18n( wc_get_loop_prop( 'total' ) ) ) ); ?></p>
+				<div class="wj-density" role="group" aria-label="حجم عرض التصاميم" hidden>
+					<button type="button" aria-pressed="true" data-view="grid">شبكة</button>
+					<button type="button" aria-pressed="false" data-view="large">عرض مكبّر</button>
+				</div>
+			</div>
 			<ul class="wajhat-design-grid">
 				<?php while ( have_posts() ) : ?>
 					<?php

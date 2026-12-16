@@ -96,3 +96,25 @@ add_action( 'woocommerce_before_shop_loop_item', function () {
 		get_template_part( 'template-parts/catalog/favorite-button', null, [ 'product_id' => $product->get_id() ] );
 	}
 }, 5 );
+
+
+// Fetch product suggestions only when a visitor uses search.
+add_action( 'rest_api_init', static function () {
+	if ( ! function_exists( 'wc_get_products' ) ) return;
+	register_rest_route( 'wajhat-store/v1', '/suggestions', [
+		'methods' => WP_REST_Server::READABLE,
+		'permission_callback' => '__return_true',
+		'callback' => static function () {
+			$results = [];
+			foreach ( wc_get_products( [ 'limit' => 60, 'status' => 'publish', 'visibility' => 'visible', 'orderby' => 'date' ] ) as $item ) {
+				if ( 'visible' !== $item->get_catalog_visibility() || ! $item->is_visible() || '' !== get_post_field( 'post_password', $item->get_id() ) ) continue;
+				$results[] = [
+					'name' => $item->get_name(),
+					'url' => esc_url_raw( $item->get_permalink() ),
+					'image' => wp_get_attachment_image_url( $item->get_image_id(), 'thumbnail' ),
+				];
+			}
+			return rest_ensure_response( $results );
+		},
+	] );
+} );

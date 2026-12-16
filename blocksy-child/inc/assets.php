@@ -2,7 +2,7 @@
 defined( 'ABSPATH' ) || exit;
 
 add_action( 'wp_enqueue_scripts', function () {
-	$styles = [ 'tokens', 'base', 'header', 'occasion-navigation', 'footer', 'discovery' ];
+	$styles = [ 'shell' ];
 	if ( is_front_page() ) {
 		$styles[] = 'home';
 	}
@@ -32,21 +32,16 @@ add_action( 'wp_enqueue_scripts', function () {
 		$styles[] = 'info';
 	}
 
-	if ( wp_script_is( 'wc-cart-fragments', 'registered' ) ) {
+	if ( wp_script_is( 'wc-cart-fragments', 'registered' ) && function_exists( 'is_product' ) && ( ! empty( $_COOKIE['woocommerce_items_in_cart'] ) || wajhat_cart_count() || is_product() || is_cart() || is_checkout() ) ) {
 		wp_enqueue_script( 'wc-cart-fragments' );
 	}
 
-	$styles[] = 'storefront';
-	$styles[] = 'collection';
+	$styles[] = 'identity';
 	if ( is_front_page() || ( function_exists( 'is_product' ) && is_product() ) ) {
 		$path = '/assets/js/demo-handoff.js';
 		wp_enqueue_script( 'wajhat-demo-handoff', get_stylesheet_directory_uri() . $path, [], (string) filemtime( get_stylesheet_directory() . $path ), true );
 	}
-	foreach ( [ 'suggestions', 'quick-view' ] as $feature ) {
-		$path = '/assets/js/' . $feature . '.js';
-		wp_enqueue_script( 'wajhat-' . $feature, get_stylesheet_directory_uri() . $path, [], (string) filemtime( get_stylesheet_directory() . $path ), true );
-	}
-	$script = '/assets/js/storefront.js';
+	$script = '/assets/js/navigation.js';
 	wp_enqueue_script( 'wajhat-storefront', get_stylesheet_directory_uri() . $script, [], (string) filemtime( get_stylesheet_directory() . $script ), true );
 
 	$dependencies = [];
