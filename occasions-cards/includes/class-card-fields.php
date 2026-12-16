@@ -57,6 +57,10 @@ final class Card_Fields {
 			if ( '' !== $values['time'] && ! preg_match( '/\A(?:[01][0-9]|2[0-3]):[0-5][0-9]\z/', $values['time'] ) ) {
 				return new \WP_Error( 'wajhat_time', 'أدخل وقتًا صحيحًا للمناسبة.' );
 			}
+			// Orders created before paper tinting retain their original artwork.
+			if ( '1' === ( $input['tint'] ?? '' ) ) {
+				$values['tint'] = '1';
+			}
 			foreach ( Design::choices() as $key => $choice ) {
 				$value = $input[ $key ] ?? array_key_first( $choice['options'] );
 				if ( ! is_string( $value ) || ! isset( $choice['options'][ $value ] ) ) {

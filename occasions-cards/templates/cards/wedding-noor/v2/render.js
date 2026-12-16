@@ -293,8 +293,11 @@
 		ctx.restore();
 	}
 
-	window.wajhatRenderCard = window.wajhatRenderWeddingNoorV2 = async (fields, { preview = false, fullSize = false } = {}) => {
+	window.wajhatRenderCard = window.wajhatRenderWeddingNoorV2 = async (fields, { preview = false, fullSize = false, miniature = false } = {}) => {
 		const palette = palettes[fields.palette] || palettes.ivory;
+		const tint = fields.tint === '1' && ({
+			ivory:'#fff3df', rose:'#f7cdd6', olive:'#ccdabc', pearl:'#f9fbff', sand:'#eac99e'
+		})[fields.palette];
 		const family = fonts[fields.font] || fonts.naskh;
 		const scale = sizes[fields.text_size] || sizes.normal;
 		const layout = JSON.parse(fields.layout || '{}');
@@ -303,11 +306,11 @@
 		await Promise.all([...families].map(loadFont));
 
 		const canvas = document.createElement('canvas');
-		canvas.width = preview && !fullSize ? width / 2 : width;
-		canvas.height = preview && !fullSize ? height / 2 : height;
+		canvas.width = preview && miniature ? 120 : preview && !fullSize ? width / 2 : width;
+		canvas.height = preview && miniature ? 168 : preview && !fullSize ? height / 2 : height;
 		const ctx = canvas.getContext('2d');
 		ctx.scale(canvas.width / width, canvas.height / height);
-		ctx.fillStyle = palette.paper;
+		ctx.fillStyle = tint || palette.paper;
 		ctx.fillRect(0, 0, width, height);
 		ctx.strokeStyle = palette.line;
 		const design = fields._template || {};
@@ -319,6 +322,14 @@
 			const ratio = Math.max(width / image.naturalWidth, height / image.naturalHeight);
 			const w = image.naturalWidth * ratio, h = image.naturalHeight * ratio;
 			ctx.drawImage(image, (width - w) / 2, (height - h) / 2, w, h);
+		}
+		// Tint the printed paper, never the text, uploaded photos or decorations.
+		if (tint && (bounds || design.background)) {
+			ctx.save();
+			ctx.globalCompositeOperation = 'multiply';
+			ctx.fillStyle = tint;
+			ctx.fillRect(0, 0, width, height);
+			ctx.restore();
 		}
 		if (fields.frame === 'arch' || fields.frame === 'sprig' || fields.frame === 'minimal') {
 			drawFrame(ctx, fields.frame);

@@ -48,6 +48,9 @@ final class Invitation_Links {
 					break;
 				case 'edit':
 					$fields = Card_Fields::from_request( Design::order_item_version( $item ) );
+					if ( ! is_wp_error( $fields ) && isset( $fields['palette'] ) && $fields['palette'] !== ( $original['palette'] ?? 'ivory' ) ) {
+						$fields['tint'] = '1';
+					}
 					$result = is_wp_error( $fields )
 						? 'invalid'
 						: Card_Revisions::revise( $item_id, $order_id, self::request_number( 'revision' ), $original, $fields );

@@ -8,7 +8,7 @@
 		const blueprint = JSON.parse(studio.dataset.blueprint);
 		const names = find('[data-card-field="names"]');
 		const samples = all('[data-font-sample]');
-		const frames = all('[data-frame]');
+		const frames = all('[data-tone], [data-frame]');
 		let revision = 0;
 		let timer;
 		function refresh() {
@@ -22,7 +22,8 @@
 				for (const preview of frames) {
 					if (generation !== revision || panel.hidden) return;
 					try {
-						const art = await window.wajhatRenderCard({ ...data, frame: preview.dataset.frame, _template: blueprint }, { preview:true });
+						const variant = preview.dataset.tone ? { palette:preview.dataset.tone } : { frame:preview.dataset.frame };
+						const art = await window.wajhatRenderCard({ ...data, ...variant, _template: blueprint }, { preview:true, miniature:true });
 						if (generation !== revision) return;
 						preview.getContext('2d').drawImage(art, 0, 0, preview.width, preview.height);
 						preview.hidden = false;
