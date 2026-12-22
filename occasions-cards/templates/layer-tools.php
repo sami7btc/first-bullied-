@@ -16,13 +16,13 @@ $tools_nav = [
 	<?php endforeach; ?>
 </div>
 <div class="wj-layers">
-	<input type="hidden" name="wajhat_card[layers]" maxlength="1800" value="" data-stack>
+	<input type="hidden" name="wajhat_card[layers]" maxlength="8192" value="" data-stack>
 	<input type="hidden" name="wajhat_card[photo]" maxlength="131072" value="" data-photo>
 	<div data-pane="photo" hidden>
 		<strong>صورتك على الدعوة</strong>
 		<button type="button" data-upload>＋ صورة</button>
 		<input type="file" hidden data-file accept="image/png,image/jpeg,image/webp">
-		<small>نقصّ وسط الصورة بشكل دائري. اختر صورة JPG أو PNG أو WebP حتى ٨ ميغابايت.</small>
+		<small>حدّد الجزء الذي تريده داخل الإطار الدائري. اختر صورة JPG أو PNG أو WebP حتى ٨ ميغابايت.</small>
 		<small>تُحفظ الصورة في مسودة هذا الجهاز ومع الطلب، وتظهر لمن تشاركه الدعوة.</small>
 	</div>
 	<div data-pane="art" hidden>
@@ -44,8 +44,17 @@ $tools_nav = [
 	</div>
 	<div role="status" data-layer-status></div>
 	<div data-pane="layers" hidden>
-		<div data-empty>بطاقتك تحتوي على النصوص فقط. أضف صورة أو زخرفة للتحكم بحجمها وترتيبها هنا.</div>
+		<div data-empty>بطاقتك تحتوي على النصوص فقط. أضف نصًا حرًا أو صورة أو زخرفة للتحكم بحجمها وترتيبها هنا.</div>
 	<div data-layer-tools hidden>
+		<div data-caption-tools hidden>
+			<label>النص الحر<input type="text" data-caption maxlength="48" autocomplete="off" placeholder="اكتب عبارتك هنا"></label>
+			<label>الخط<select data-prop="font">
+				<?php foreach ( \Wajhat\Cards\Design::choices()['font']['options'] as $id => $label ) : ?>
+					<option value="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $label ); ?></option>
+				<?php endforeach; ?>
+			</select></label>
+			<small>اسحب النص على البطاقة. للعبارات الطويلة أضف سطرًا آخر.</small>
+		</div>
 		<label>الطبقات من الأمام إلى الخلف<select size="3" data-list></select></label>
 		<div class="wj-actions">
 			<button type="button" data-step="1">تقديم</button>
@@ -58,11 +67,12 @@ $tools_nav = [
 				<button type="button" data-clone>تكرار</button>
 				<button type="button" data-reset-shape>ضبط الحجم والدوران</button>
 			</div>
-			<label>لون الزخرفة أو إطار الصورة
+			<label>لون العنصر
 				<select data-prop="ink">
-					<option value="gold">ذهبي</option><option value="wine">عنابي</option><option value="green">زيتوني</option><option value="white">أبيض</option><option value="black">أسود</option>
+					<option value="custom" disabled>لون مخصص</option><option value="gold">ذهبي</option><option value="wine">عنابي</option><option value="green">زيتوني</option><option value="white">أبيض</option><option value="black">أسود</option>
 				</select>
 			</label>
+			<label class="wj-colour-field">اختر لونًا آخر<input type="color" data-layer-ink value="#792544"></label>
 			<?php foreach ( [ 'size' => [ 'الحجم', 60, 600 ], 'angle' => [ 'الدوران', -180, 180 ], 'x' => [ 'أفقي', 0, 1200 ], 'y' => [ 'رأسي', 0, 1680 ] ] as $key => [ $label, $min, $max ] ) : ?>
 				<label><span><?php echo esc_html( $label ); ?> <output dir="ltr"></output></span>
 					<input dir="ltr" type="range" data-prop="<?php echo esc_attr( $key ); ?>" min="<?php echo esc_attr( $min ); ?>" max="<?php echo esc_attr( $max ); ?>">

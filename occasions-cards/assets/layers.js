@@ -10,13 +10,19 @@ window.wajhatLayers = (studio, record, openTool) => {
 	const props = [...studio.querySelectorAll('[data-prop]')];
 	const order = [...studio.querySelectorAll('[data-step]')];
 	const remove = find('[data-remove]');
-	const labels = { photo: 'الصورة', bloom: 'زهرة', heart: 'قلب', spark: 'نجمة', leaf: 'غصن' };
+	const caption = find('[data-caption]');
+	const ink = find('[data-layer-ink]');
+	const colours = { wine:'#792544', green:'#344d36', black:'#191719', gold:'#ae8246', white:'#ffffff' };
+	const labels = { caption:'نص حر', photo: 'الصورة', bloom: 'زهرة', heart: 'قلب', spark: 'نجمة', leaf: 'غصن' };
 	let items = ['text'], selected = 0, handles = [], request = 0;
 	const clamp = (value, min, max) => Math.max(min, Math.min(max, Math.round(value)));
 	const hasPhoto = () => items.some(item => item.kind === 'photo');
 
 	function refresh() {
 		const active = items[selected];
+		find('[data-caption-tools]').hidden = active.kind !== 'caption';
+		if (active.kind === 'caption' && caption.value !== active.label) caption.value = active.label;
+		if (active !== 'text') ink.value = colours[active.ink] || active.ink;
 		find('[data-empty]').hidden = items.length > 1;
 		find('[data-clone]').disabled = active.kind === 'photo' || items.length >= 9;
 		find('[data-layer-tools]').hidden = items.length === 1;
@@ -34,7 +40,7 @@ window.wajhatLayers = (studio, record, openTool) => {
 					control.min = radius;
 					control.max = (key === 'x' ? 1200 : 1680) - radius;
 				}
-				control.value = active[key];
+				control.value = key === 'ink' && !colours[active.ink] ? 'custom' : active[key];
 				if (control.type === 'range') control.closest('label').querySelector('output').value = active[key];
 			}
 		}
@@ -44,7 +50,8 @@ window.wajhatLayers = (studio, record, openTool) => {
 			button.style.left = item.x / 12 + '%';
 			button.style.top = item.y / 16.8 + '%';
 			button.style.width = item.size / 12 + '%';
-			button.style.height = item.size / 16.8 + '%';
+			button.style.transform = 'translate(-50%,-50%) rotate(' + (item.kind === 'caption' ? item.angle : 0) + 'deg)';
+			button.style.height = (item.kind === 'caption' ? Math.max(100,item.size * .4) : item.size) / 16.8 + '%';
 			button.style.zIndex = index === selected ? 12 : index + 1;
 			button.setAttribute('aria-pressed', String(index === selected));
 		});
@@ -100,7 +107,7 @@ window.wajhatLayers = (studio, record, openTool) => {
 		for (const node of handles) node?.remove();
 		handles = items.map(handle);
 		list.size = Math.min(4, items.length);
-		list.replaceChildren(...items.map((item, i) => new Option((i + 1) + ' · ' + (item === 'text' ? 'نصوص البطاقة' : labels[item.kind]), i)).reverse());
+		list.replaceChildren(...items.map((item, i) => new Option((i + 1) + ' · ' + (item === 'text' ? 'نصوص البطاقة' : item.label || labels[item.kind]), i)).reverse());
 		refresh();
 	}
 	function commit() {
@@ -121,12 +128,33 @@ window.wajhatLayers = (studio, record, openTool) => {
 		if (existing >= 0) selected = existing;
 		else {
 			selected = items.length;
-			items.push({ kind, x: selected % 2 ? 944 : 256, y: 220 + Math.floor((selected - 1) / 2) * 400,
+			if (kind === 'caption') {
+				items.push({kind, x:600, y:Math.min(1370, 771 + 125 * (selected - 1)), size:360, angle:0, ink:'wine', label:'نص جديد', font:'naskh'});
+			} else items.push({ kind, x: selected % 2 ? 944 : 256, y: 220 + Math.floor((selected - 1) / 2) * 400,
 				size: kind === 'photo' ? 320 : 148, angle: 0, ink: 'gold' });
 		}
 		commit();
+		if (kind === 'caption') {
+			caption.focus();
+			caption.select();
+		}
 	}
 
+	caption.oninput = () => {
+		if (items[selected].kind !== 'caption') return;
+		items[selected].label = caption.value;
+		const option = [...list.options].find(o => o.value === String(selected));
+		if (option) option.textContent = (selected + 1) + ' · ' + caption.value;
+		save();
+	};
+	caption.onchange = record;
+	caption.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); caption.blur(); } };
+	ink.oninput = () => {
+		if (items[selected] === 'text') return;
+		items[selected].ink = ink.value;
+		save();
+	};
+	ink.onchange = record;
 	for (const button of studio.querySelectorAll('[data-add]')) button.onclick = () => add(button.dataset.add);
 	list.onchange = () => { selected = Number(list.value); refresh(); };
 	for (const control of props) {
@@ -152,7 +180,7 @@ window.wajhatLayers = (studio, record, openTool) => {
 			record();
 			if (tool === 'center') active.x = 600;
 			if (tool === 'reset-shape') {
-				active.size = active.kind === 'photo' ? 320 : 148;
+				active.size = active.kind === 'caption' ? 360 : active.kind === 'photo' ? 320 : 148;
 				active.angle = 0;
 			}
 			if (tool === 'clone') {
@@ -170,6 +198,57 @@ window.wajhatLayers = (studio, record, openTool) => {
 		status.textContent = '';
 		commit();
 	};
+	function chooseCrop(image) {
+		const box = document.createElement('dialog');
+		box.className = 'wj-crop';
+		box.dir = 'rtl';
+		box.setAttribute('aria-label','ضبط الصورة');
+		box.innerHTML = '<strong>اضبط صورتك</strong><canvas width="480" height="480" aria-label="معاينة القص"></canvas><small>اسحب الصورة داخل الدائرة أو استخدم الأسهم</small><label>التكبير<input type="range" min="100" max="350" value="100" dir="ltr"></label><div><button type="button" data-ok>إضافة الصورة</button><button type="button" data-back>إلغاء</button></div>';
+		studio.append(box);
+		const canvas = box.querySelector('canvas');
+		const ctx = canvas.getContext('2d');
+		const zoom = box.querySelector('input');
+		canvas.tabIndex = 0;
+		let x = image.width / 2, y = image.height / 2, side, drag;
+		function paint() {
+			side = Math.min(image.width, image.height) * 100 / zoom.value;
+			x = Math.max(side / 2, Math.min(image.width - side / 2, x));
+			y = Math.max(side / 2, Math.min(image.height - side / 2, y));
+			ctx.fillStyle = 'white';
+			ctx.fillRect(0,0,480,480);
+			ctx.drawImage(image,x-side/2,y-side/2,side,side,0,0,480,480);
+		}
+		canvas.onpointerdown = e => {
+			canvas.setPointerCapture(e.pointerId);
+			drag = {x,y,left:e.clientX,top:e.clientY};
+		};
+		canvas.onpointermove = e => {
+			if (!drag || !canvas.hasPointerCapture(e.pointerId)) return;
+			x = drag.x - (e.clientX - drag.left)*side/canvas.clientWidth;
+			y = drag.y - (e.clientY - drag.top)*side/canvas.clientHeight;
+			paint();
+		};
+		canvas.onlostpointercapture = () => { drag = null; };
+		canvas.onkeydown = e => {
+			const move = {ArrowLeft:[1,0],ArrowRight:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];
+			if (!move) return;
+			e.preventDefault();
+			x += move[0]*side/30;
+			y += move[1]*side/30;
+			paint();
+		};
+		zoom.oninput = paint;
+		box.querySelector('[data-ok]').onclick = () => box.close('save');
+		box.querySelector('[data-back]').onclick = () => box.close();
+		paint();
+		box.showModal();
+		return new Promise(resolve => {
+			box.onclose = () => {
+				box.remove();
+				resolve(box.returnValue === 'save' ? {x:x-side/2,y:y-side/2,side} : null);
+			};
+		});
+	}
 	upload.onclick = () => file.click();
 	file.onchange = async () => {
 		const source = file.files[0];
@@ -183,7 +262,9 @@ window.wajhatLayers = (studio, record, openTool) => {
 			if (!['image/jpeg','image/png','image/webp'].includes(source.type) || source.size > 8388608) throw Error();
 			bitmap = await createImageBitmap(source);
 			if (token !== request) return;
-			const side = Math.min(bitmap.width, bitmap.height);
+			const crop = await chooseCrop(bitmap);
+			if (!crop || token !== request) { status.textContent = ''; return; }
+			const {x,y,side} = crop;
 			const tile = document.createElement('canvas');
 			tile.width = tile.height = 600;
 			const ctx = tile.getContext('2d');
@@ -192,7 +273,7 @@ window.wajhatLayers = (studio, record, openTool) => {
 			ctx.beginPath();
 			ctx.arc(300,300,300,0,Math.PI * 2);
 			ctx.clip();
-			ctx.drawImage(bitmap, (bitmap.width-side)/2, (bitmap.height-side)/2, side, side, 0,0,600,600);
+			ctx.drawImage(bitmap, x, y, side, side, 0,0,600,600);
 			for (const quality of [.9,.78,.6,.42,.26]) {
 				const data = tile.toDataURL('image/jpeg', quality).split(',')[1];
 				if (data && data.length <= 131072) return add('photo', data);

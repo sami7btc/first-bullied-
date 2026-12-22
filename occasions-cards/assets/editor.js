@@ -105,7 +105,7 @@
 				} catch (error) {
 					if (generation !== revision) return;
 					warning.hidden = true;
-					renderError.textContent = error instanceof RangeError ? 'النص أطول من المساحة المتاحة. اختصره لتحديث المعاينة.' : 'تعذّر تحديث المعاينة. حاول مرة ثانية.';
+					renderError.textContent = error.message === 'Empty caption' ? 'اكتب نصًا حرًا دون أقواس زاوية أو احذف طبقته.' : error instanceof RangeError ? 'النص أطول من المساحة المتاحة. اختصره لتحديث المعاينة.' : 'تعذّر تحديث المعاينة. حاول مرة ثانية.';
 					renderError.hidden = false;
 				}
 			});
@@ -155,7 +155,7 @@
 				reviewStatus.textContent = copyHint(artwork);
 				confirm.disabled = false;
 			} catch (error) {
-				if (dialog.open && current === reviewRequest) reviewStatus.textContent = error instanceof RangeError ? 'اختصر النص ليظهر كاملًا داخل البطاقة.' : 'تعذّر تحميل المعاينة. ارجع وحاول مرة ثانية.';
+				if (dialog.open && current === reviewRequest) reviewStatus.textContent = error.message === 'Empty caption' ? 'اكتب نصًا حرًا دون أقواس زاوية أو احذف طبقته.' : error instanceof RangeError ? 'اختصر النص ليظهر كاملًا داخل البطاقة.' : 'تعذّر تحميل المعاينة. ارجع وحاول مرة ثانية.';
 			}
 		}
 

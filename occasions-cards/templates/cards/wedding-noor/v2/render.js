@@ -144,7 +144,7 @@
 	let lastPortrait;
 	async function drawLayers(ctx, layers, photo) {
 		for (const item of layers) {
-			const color = inks[item.ink] || ({ gold: '#ae8246', white: '#fff' })[item.ink];
+			const color = /^#[0-9a-f]{6}$/i.test(item.ink) ? item.ink : inks[item.ink] || ({ gold: '#ae8246', white: '#fff' })[item.ink];
 			ctx.save();
 			ctx.translate(item.x, item.y);
 			ctx.scale(item.size / 100, item.size / 100);
@@ -154,6 +154,20 @@
 			ctx.lineCap = 'round';
 			ctx.beginPath();
 			switch (item.kind) {
+				case 'caption': {
+					const label = String(item.label || '').trim();
+					if (!label || /[<>]/.test(label)) throw new RangeError('Empty caption');
+					const family = fonts[item.font] || fonts.naskh;
+					await loadFont(family);
+					ctx.direction = 'rtl';
+					ctx.textAlign = 'center';
+					ctx.textBaseline = 'middle';
+					ctx.font = '100px ' + family;
+					const factor = Math.min(.36, 90 / Math.max(1, ctx.measureText(label).width));
+					ctx.scale(factor, factor);
+					ctx.fillText(label, 0, 0);
+					break;
+				}
 				case 'photo': {
 					if (!photo || photo.length > 131072) throw Error('Missing photo');
 					if (lastPortrait?.photo !== photo) {
@@ -354,7 +368,7 @@
 				inset = (width - maxWidth) / 2;
 			}
 			const style = layout[key] || {};
-			ctx.fillStyle = inks[style.ink] || palette.ink;
+			ctx.fillStyle = /^#[0-9a-f]{6}$/i.test(style.ink) ? style.ink : inks[style.ink] || palette.ink;
 			canvas.regions[key] = drawText(ctx, fonts[style.font] || family, text, y, size * scale, maxWidth, lines, maxHeight, style, top, bottom, fields.fit === 'balanced', inset);
 		}
 		const layers = JSON.parse(fields.layers || '["text"]');

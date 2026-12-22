@@ -6,7 +6,7 @@ defined( 'ABSPATH' ) || exit;
 final class Layers {
 	public static function validate( $raw, $photo ) {
 		$error = new \WP_Error( 'wajhat_layers', 'راجع عناصر البطاقة أو احذف الصورة وأضفها من جديد.' );
-		if ( ! is_string( $raw ) || strlen( $raw ) > 1800 || ! is_string( $photo ) || strlen( $photo ) > 131072 ) {
+		if ( ! is_string( $raw ) || strlen( $raw ) > 8192 || ! is_string( $photo ) || strlen( $photo ) > 131072 ) {
 			return $error;
 		}
 		$layers = json_decode( $raw, true, 4 );
@@ -20,10 +20,18 @@ final class Layers {
 				++$texts;
 				continue;
 			}
-			if ( ! is_array( $layer ) || count( $layer ) !== 6
-				|| ! in_array( $layer['kind'] ?? null, [ 'photo', 'heart', 'bloom', 'spark', 'leaf' ], true )
-				|| ! in_array( $layer['ink'] ?? null, [ 'wine', 'green', 'gold', 'white', 'black' ], true ) ) {
+			if ( ! is_array( $layer ) || count( $layer ) !== ( 'caption' === ( $layer['kind'] ?? null ) ? 8 : 6 )
+				|| ! in_array( $layer['kind'] ?? null, [ 'caption', 'photo', 'heart', 'bloom', 'spark', 'leaf' ], true )
+				|| ! is_string( $layer['ink'] ?? null )
+				|| ( ! preg_match( '/^#[0-9a-f]{6}$/iD', $layer['ink'] ) && ! in_array( $layer['ink'] ?? null, [ 'wine', 'green', 'gold', 'white', 'black' ], true ) ) ) {
 				return $error;
+			}
+			if ( 'caption' === $layer['kind'] ) {
+				$label = $layer['label'] ?? null;
+				if ( ! is_string( $label ) || '' === trim( $label ) || preg_match( '/[<>\x00-\x1f]/u', $label )
+					|| preg_match_all( '/./us', $label ) > 48 || ! in_array( $layer['font'] ?? null, [ 'naskh', 'tajawal', 'amiri', 'ruqaa' ], true ) ) {
+					return $error;
+				}
 			}
 			$photos += (int) ( 'photo' === $layer['kind'] );
 			foreach ( [ 'size' => [ 60, 600 ], 'angle' => [ -180, 180 ], 'x' => [ 0, 1200 ], 'y' => [ 0, 1680 ] ] as $key => $bounds ) {
@@ -39,7 +47,7 @@ final class Layers {
 		if ( 1 !== $texts || $photos !== (int) ( '' !== $photo ) ) {
 			return $error;
 		}
-		$values = [ 'layers' => wp_json_encode( $layers ) ];
+		$values = [ 'layers' => wp_json_encode( $layers, JSON_UNESCAPED_UNICODE ) ];
 		if ( $photos ) {
 			$bytes = base64_decode( $photo, true );
 			$info = $bytes ? @getimagesizefromstring( $bytes ) : false;

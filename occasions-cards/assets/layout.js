@@ -29,11 +29,20 @@ window.wajhatLayout = (studio, record, openTab) => {
 	for (const tab of tools.querySelectorAll('[data-tool]')) tab.onclick = () => openTool(tab.dataset.tool);
 	openTool('text');
 
+	const colour = find('[data-text-ink]');
+	colour.oninput = () => {
+		const style = layout[picker.value] ||= {};
+		style.ink = colour.value;
+		save();
+	};
+	colour.onchange = record;
 	function refresh() {
 		const style = layout[picker.value] || {};
+		const custom = /^#[0-9a-f]{6}$/i.test(style.ink);
+		colour.value = custom ? style.ink : ({black:'#191719',brown:'#724328',wine:'#792544',green:'#344d36'})[style.ink] || '#392925';
 		for (const control of properties) {
 			const prop = control.dataset.property;
-			control.value = style[prop] ?? (control.type === 'range' ? control.defaultValue : control.options[0].value);
+			control.value = prop === 'ink' && custom ? 'custom' : style[prop] ?? (control.type === 'range' ? control.defaultValue : control.options[0].value);
 			if (control.type === 'range') {
 				control.closest('label').querySelector('output').value = control.value + (['size','spacing'].includes(prop) ? '%' : '');
 			}
@@ -53,6 +62,7 @@ window.wajhatLayout = (studio, record, openTab) => {
 				for (const [name, value] of Object.entries(style)) {
 					const field = properties.find(control => control.dataset.property === name);
 					if (!field) throw new Error();
+					if (name === 'ink' && /^#[0-9a-f]{6}$/i.test(value)) continue;
 					if (field.type === 'range') {
 						if (!Number.isInteger(value) || value < Number(field.min) || value > Number(field.max)) throw new Error();
 					} else if (![...field.options].some(option => option.value === value)) throw new Error();

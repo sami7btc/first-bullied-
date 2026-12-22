@@ -110,6 +110,9 @@ final class Card_Fields {
 				return false;
 			}
 			foreach ( $style as $key => $value ) {
+				if ( 'ink' === $key && is_string( $value ) && preg_match( '/^#[0-9a-f]{6}$/iD', $value ) ) {
+					continue;
+				}
 				if ( isset( $ranges[ $key ] ) ) {
 					if ( ! is_int( $value ) || $value < $ranges[ $key ][0] || $value > $ranges[ $key ][1] ) {
 						return false;
