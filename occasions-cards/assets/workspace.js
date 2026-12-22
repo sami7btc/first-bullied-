@@ -15,8 +15,10 @@
 		const launch = find('[data-workspace]');
 		launch.hidden = false;
 		const progress = find('[data-progress]');
+		const desk = window.wjDesk(studio, panel);
 		function updateProgress() {
 			const missing = required.filter(field => !field.value.trim() || !field.validity.valid);
+			desk.progress(required.length - missing.length, required.length);
 			progress.textContent = missing.length
 				? 'باقي ' + missing.map(field => field.closest('label').querySelector('span').textContent).join('، ')
 				: 'تفاصيلك جاهزة للمراجعة';
@@ -36,7 +38,8 @@
 		function open() {
 			if (workspace.open) return;
 			workspace.append(studio, bar);
-			launch.textContent = 'رجوع للمنتج';
+			desk.mount();
+			launch.textContent = 'رجوع';
 			workspace.showModal();
 			resize();
 			window.visualViewport?.addEventListener('resize', resize);
@@ -50,6 +53,7 @@
 			window.visualViewport?.removeEventListener('resize', resize);
 			window.visualViewport?.removeEventListener('scroll', resize);
 			window.removeEventListener('resize', resize);
+			desk.unmount();
 			workspace.after(studio);
 			anchor.after(bar);
 			launch.textContent = 'تخصيص بملء الشاشة';
@@ -74,7 +78,7 @@
 			if (target) {
 				const field = fields.find(item => item.dataset.cardField === target.dataset.focusField);
 				if (field) panel.scrollTop += field.getBoundingClientRect().top - panel.getBoundingClientRect().top - 50;
-			} else if (event.target.closest('[data-mode],[data-tool],[data-studio-tab],.wj-handle')) {
+			} else if (event.target.closest('[data-mode],[data-tool],[data-studio-tab],.wj-handle,[data-add]')) {
 				panel.scrollTop = 0;
 			}
 		});

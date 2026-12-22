@@ -19,14 +19,14 @@ window.wajhatLayout = (studio, record, openTab) => {
 
 	function openTool(name) {
 		studio.dataset.toolActive = name;
-		for (const tab of tools.querySelectorAll('[data-tool]')) {
+		for (const tab of studio.querySelectorAll('[data-tool]')) {
 			tab.setAttribute('aria-pressed', String(tab.dataset.tool === name));
 		}
 		for (const pane of tools.querySelectorAll('[data-pane]')) pane.hidden = pane.dataset.pane !== name;
 		find('[data-layer-status]').textContent = '';
 		if (regions) position(regions);
 	}
-	for (const tab of tools.querySelectorAll('[data-tool]')) tab.onclick = () => openTool(tab.dataset.tool);
+	for (const tab of studio.querySelectorAll('[data-tool]')) tab.onclick = () => openTool(tab.dataset.tool);
 	openTool('text');
 
 	const colour = find('[data-text-ink]');

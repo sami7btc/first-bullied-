@@ -14,15 +14,16 @@ $example_fields = Card_Fields::schema( $version );
 <section class="wajhat-studio" dir="rtl" data-wajhat-studio data-blueprint="<?php echo esc_attr( wp_json_encode( $config ) ); ?>" data-draft="<?php echo esc_attr( $product->get_id() . '-' . $design_id ); ?>" aria-labelledby="<?php echo esc_attr( $prefix ); ?>-heading">
 	<header class="wajhat-studio__toolbar">
 		<button type="button" data-workspace hidden>تخصيص بملء الشاشة</button>
-		<h2 id="<?php echo esc_attr( $prefix ); ?>-heading">محرّر الدعوة</h2>
+		<h2 id="<?php echo esc_attr( $prefix ); ?>-heading">محرّر الدعوة <small><?php echo esc_html( $product->get_name() ); ?></small></h2>
 		<div class="wajhat-modes" role="group" aria-label="وضع التخصيص" data-studio-enhanced hidden>
 			<button type="button" data-mode="quick" aria-pressed="true">تخصيص سريع</button>
 			<button type="button" data-mode="advanced" aria-pressed="false">تخصيص متقدم</button>
 		</div>
+		<button type="button" class="wj-proof-button" data-studio-enlarge aria-label="معاينة مكبّرة" title="معاينة مكبّرة"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.3"/></svg><span>معاينة</span></button>
 		<?php require __DIR__ . '/save-draft.php'; ?>
 		<div class="wajhat-studio__history" data-studio-enhanced hidden>
-			<button type="button" data-studio-undo disabled>تراجع</button>
-			<button type="button" data-studio-redo disabled>إعادة</button>
+			<button type="button" data-studio-undo disabled aria-label="تراجع" title="تراجع"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 4L21 10L15 16M21 10H10Q3 10 3 19"/></svg></button>
+			<button type="button" data-studio-redo disabled aria-label="إعادة" title="إعادة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 4L3 10L9 16M3 10H14Q21 10 21 19"/></svg></button>
 		</div>
 	</header>
 	<div class="wajhat-studio__layout">
