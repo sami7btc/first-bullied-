@@ -100,7 +100,9 @@
 					thumbnail.getContext('2d').drawImage(artwork, 0, 0, thumbnail.width, thumbnail.height);
 					stage.setAttribute('aria-label', artworkLabel(values));
 					layout.position(artwork.regions);
-					warning.textContent = copyHint(artwork);
+					const note = copyHint(artwork);
+					warning.textContent = note && matchMedia('(max-width:767px)').matches ? 'صغّرنا الخط تلقائيًا. اختصر النص لقراءة أوضح.' : note;
+					warning.title = note;
 					warning.hidden = !warning.textContent;
 					renderError.hidden = true;
 				} catch (error) {

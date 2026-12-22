@@ -10,4 +10,6 @@
 .wj-inline button {background:#681e37;color:white;border:none;border-radius:8px;width:32px;min-height:32px;padding:0;cursor:pointer}
 .wajhat-studio.is-advanced .wj-handle[aria-pressed=true]::after {display:none}
 .wajhat-studio[data-tool-active=layers] .wj-handle[aria-pressed=true] {background:#ffffff10}
-@media(max-width:767px){.wajhat-studio .wj-direct [data-grip]{width:32px;height:32px}}
+@media (max-width:767px), (pointer:coarse) {
+	.wajhat-studio .wj-direct [data-grip] {width:44px;height:44px;font-size:25px}
+}

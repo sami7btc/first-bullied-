@@ -43,7 +43,13 @@
 .wj-workspace .wajhat-purchase-bar {display:grid;grid-template-columns:minmax(0,1fr) min(60%,320px);align-items:center}
 .wj-workspace .wajhat-purchase-bar .single_add_to_cart_button {width:100%;max-width:none;min-height:46px;margin:0}
 .wj-workspace .wj-desk .wajhat-studio__toolbar [data-workspace]:before {content:"→ ";font-size:1.1rem}
-.wj-desk .wajhat-studio__stage [data-copy-warning] {position:absolute;bottom:52px;max-width:90%;z-index:3;pointer-events:none}
+.wj-desk .wajhat-studio__stage [data-copy-warning] {
+	justify-self:center;max-width:100%;margin:0;padding:3px 12px;font-size:.8rem;line-height:1.55;text-align:center;
+}
+@media (max-width:767px) {
+	.wj-workspace .wj-desk.is-ready .wajhat-studio__stage-footer:has(+ [data-copy-warning]:not([hidden])) {display:none}
+	.wj-desk .wajhat-studio__stage [data-copy-warning] {padding:0 8px;font-size:.75rem;line-height:1.6}
+}
 @media(min-width:768px) {
  .wj-workspace .wj-desk.is-ready .wajhat-studio__layout:has(.is-folded) {grid-template-columns:90px 46px minmax(0,1fr)}
  .wj-sheet.is-folded {display:flex}

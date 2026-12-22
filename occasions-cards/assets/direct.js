@@ -34,10 +34,11 @@ window.wjDirect = (studio, record) => {
 		if (!target || editing || !a.width) return;
 		const r = target.getBoundingClientRect();
 		const [x,y] = center(r);
-		const offset = Math.max(24,r.width/2);
+		const pad = grips[0].offsetWidth / 2;
+		const offset = Math.max(pad + 10,r.width/2) + (pad >= 22 ? pad - 2 : 0);
 		grips.forEach((button,i)=>{
-			button.style.left = clamp(x-a.left+(i ? -offset : offset),12,a.width-12)+'px';
-			button.style.top = clamp(y-a.top+(i ? -1 : 1)*Math.max(19,r.height/2),12,a.height-12)+'px';
+			button.style.left = clamp(x-a.left+(i ? -offset : offset),pad,a.width-pad)+'px';
+			button.style.top = clamp(y-a.top+(i ? -1 : 1)*Math.max(pad + 4,r.height/2),pad,a.height-pad)+'px';
 		});
 	}
 	let raf;
@@ -137,8 +138,9 @@ window.wjDirect = (studio, record) => {
 			change(field);
 			output.textContent = field.value + (key==='angle' ? '°' : field.dataset.property ? '%' : ' px');
 			output.hidden = false;
-			button.style.left = clamp(event.clientX-art.getBoundingClientRect().left,12,art.clientWidth-12)+'px';
-			button.style.top = clamp(event.clientY-art.getBoundingClientRect().top,12,art.clientHeight-12)+'px';
+			const pad = button.offsetWidth / 2;
+			button.style.left = clamp(event.clientX-art.getBoundingClientRect().left,pad,art.clientWidth-pad)+'px';
+			button.style.top = clamp(event.clientY-art.getBoundingClientRect().top,pad,art.clientHeight-pad)+'px';
 		};
 		button.onlostpointercapture = () => {
 			gesture = null;
