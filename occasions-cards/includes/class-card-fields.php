@@ -34,7 +34,7 @@ final class Card_Fields {
 		return self::validate( wp_unslash( $input ), $version );
 	}
 
-	public static function validate( array $input, $version = 1 ) {
+	public static function validate( array $input, $version = 1, $draft = false ) {
 		$values = [];
 		foreach ( self::schema( $version ) as $key => $field ) {
 			$value = $input[ $key ] ?? '';
@@ -43,14 +43,14 @@ final class Card_Fields {
 			}
 
 			$value = 'textarea' === $field['type'] ? sanitize_textarea_field( $value ) : sanitize_text_field( $value );
-			if ( preg_match_all( '/./us', $value ) > $field['limit'] || ( empty( $field['optional'] ) && '' === $value ) ) {
+			if ( preg_match_all( '/./us', $value ) > $field['limit'] || ( ! $draft && empty( $field['optional'] ) && '' === $value ) ) {
 				return new \WP_Error( 'wajhat_field', sprintf( 'أدخل قيمة صالحة في حقل %s.', $field['label'] ) );
 			}
 			$values[ $key ] = $value;
 		}
 
 		$date = \DateTimeImmutable::createFromFormat( '!Y-m-d', $values['date'] );
-		if ( ! $date || $date->format( 'Y-m-d' ) !== $values['date'] ) {
+		if ( ( ! $draft || '' !== $values['date'] ) && ( ! $date || $date->format( 'Y-m-d' ) !== $values['date'] ) ) {
 			return new \WP_Error( 'wajhat_date', 'أدخل تاريخًا صحيحًا للمناسبة.' );
 		}
 		if ( 2 === $version ) {
@@ -67,7 +67,7 @@ final class Card_Fields {
 					return new \WP_Error( 'wajhat_style', 'اختر لونًا وخطًا وحجمًا من الخيارات المتاحة.' );
 				}
 				// Keep the previous field structure for unchanged classic cards.
-				if ( ( 'paper' === $key && 'base' === $value ) || ( 'fit' === $key && 'legacy' === $value ) || ( 'frame' === $key && 'original' === $value ) ) {
+				if ( ! $draft && ( ( 'paper' === $key && 'base' === $value ) || ( 'fit' === $key && 'legacy' === $value ) || ( 'frame' === $key && 'original' === $value ) ) ) {
 					continue;
 				}
 				$values[ $key ] = $value;

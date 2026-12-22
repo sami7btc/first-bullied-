@@ -14,6 +14,17 @@ window.wajhatLayers = (studio, record, openTool) => {
 	const ink = find('[data-layer-ink]');
 	const colours = { wine:'#792544', green:'#344d36', black:'#191719', gold:'#ae8246', white:'#ffffff' };
 	const labels = { caption:'نص حر', photo: 'الصورة', bloom: 'زهرة', heart: 'قلب', spark: 'نجمة', leaf: 'غصن' };
+	const tiles = find('.wj-add');
+	for (const [kind, [label, path]] of Object.entries(window.wajhatOrnaments || {})) {
+		labels[kind] = label;
+		const tile = document.createElement('button');
+		tile.type = 'button';
+		tile.dataset.add = kind;
+		tile.innerHTML = '<svg aria-hidden="true" width="40" height="40" viewBox="-50 -50 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path/></svg>';
+		tile.querySelector('path').setAttribute('d', path);
+		tile.append(label);
+		tiles.append(tile);
+	}
 	let items = ['text'], selected = 0, handles = [], request = 0;
 	const clamp = (value, min, max) => Math.max(min, Math.min(max, Math.round(value)));
 	const hasPhoto = () => items.some(item => item.kind === 'photo');

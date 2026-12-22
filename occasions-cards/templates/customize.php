@@ -19,6 +19,7 @@ $example_fields = Card_Fields::schema( $version );
 			<button type="button" data-mode="quick" aria-pressed="true">تخصيص سريع</button>
 			<button type="button" data-mode="advanced" aria-pressed="false">تخصيص متقدم</button>
 		</div>
+		<?php require __DIR__ . '/save-draft.php'; ?>
 		<div class="wajhat-studio__history" data-studio-enhanced hidden>
 			<button type="button" data-studio-undo disabled>تراجع</button>
 			<button type="button" data-studio-redo disabled>إعادة</button>
@@ -44,6 +45,9 @@ $example_fields = Card_Fields::schema( $version );
 			<p class="wajhat-studio__error" data-studio-render-error role="status" hidden>تعذّر تحميل المعاينة. حدّث الصفحة وحاول مرة ثانية.</p>
 		</div>
 		<div class="wajhat-studio__panel">
+			<?php if ( isset( $_GET['wj_draft'] ) && ! $entry ) : ?>
+				<p role="alert">تعذّر فتح المسودة. تأكد من دخولك بالحساب الذي حفظتها فيه.</p>
+			<?php endif; ?>
 			<div data-progress role="status"></div>
 			<button class="wajhat-studio__mini" type="button" data-studio-enlarge data-studio-enhanced hidden>
 				<canvas data-studio-thumbnail width="65" height="91" aria-hidden="true"></canvas>
@@ -77,7 +81,7 @@ $example_fields = Card_Fields::schema( $version );
 			</div>
 			<div class="wajhat-studio__draft" data-studio-enhanced hidden>
 				<span data-studio-draft-status role="status">تُحفظ المسودة على جهازك.</span>
-				<button type="button" data-studio-reset>مسح المسودة</button>
+				<button type="button" data-studio-reset>إعادة ضبط التصميم</button>
 			</div>
 		</div>
 	</div>

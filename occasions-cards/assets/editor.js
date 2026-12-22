@@ -13,7 +13,8 @@
 		const defaults = gather();
 		const blueprint = JSON.parse(studio.dataset.blueprint || '{}');
 		const draft = window.wajhatStudioDraft;
-		const key = studio.dataset.draft;
+		const owner = studio.querySelector('.wj-cloud').dataset.user;
+		const key = studio.dataset.draft + (owner === '0' ? '' : '-account-' + owner);
 		const stage = studio.querySelector('[data-studio-canvas]');
 		const thumbnail = studio.querySelector('[data-studio-thumbnail]');
 		const renderError = studio.querySelector('[data-studio-render-error]');
@@ -112,6 +113,7 @@
 		}
 
 		function store() {
+			if (cloud.changed()) return;
 			const values = gather();
 			const changed = JSON.stringify(values) !== JSON.stringify(defaults);
 			const saved = changed ? draft.save(key, values) : draft.clear(key);
@@ -161,7 +163,15 @@
 
 		const layout = window.wajhatLayout(studio, record, openTab);
 		const layers = window.wajhatLayers(studio, record, layout.openTool);
-		const saved = draft.load(key);
+		const cloud = window.wjAccountDraft(studio, gather, layers);
+		let saved = cloud.initial || draft.load(key);
+		if (!cloud.initial && owner !== '0') {
+			try {
+				const transfer = 'wj-login-' + studio.dataset.draft;
+				if (Number(sessionStorage.getItem(transfer)) > Date.now()) saved = draft.load(studio.dataset.draft);
+				sessionStorage.removeItem(transfer);
+			} catch {}
+		}
 		if (Object.keys(saved).length && !saved.fit) saved.fit = 'legacy';
 		apply(saved);
 		layout.sync();
@@ -268,6 +278,8 @@
 				confirm.disabled = true;
 				dialog.close();
 				approved = true;
+				form.dataset.wjSubmitting = '1';
+				setTimeout(() => { delete form.dataset.wjSubmitting; }, 2000);
 				try {
 					form.requestSubmit(submit);
 				} finally {

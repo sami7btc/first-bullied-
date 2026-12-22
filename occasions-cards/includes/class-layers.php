@@ -21,7 +21,7 @@ final class Layers {
 				continue;
 			}
 			if ( ! is_array( $layer ) || count( $layer ) !== ( 'caption' === ( $layer['kind'] ?? null ) ? 8 : 6 )
-				|| ! in_array( $layer['kind'] ?? null, [ 'caption', 'photo', 'heart', 'bloom', 'spark', 'leaf' ], true )
+				|| ! in_array( $layer['kind'] ?? null, [ 'caption', 'photo', 'heart', 'bloom', 'spark', 'leaf', 'lotus', 'butterfly', 'palm', 'rings', 'bow', 'crown', 'moonstar', 'lantern', 'rosette', 'cap', 'balloons', 'gift' ], true )
 				|| ! is_string( $layer['ink'] ?? null )
 				|| ( ! preg_match( '/^#[0-9a-f]{6}$/iD', $layer['ink'] ) && ! in_array( $layer['ink'] ?? null, [ 'wine', 'green', 'gold', 'white', 'black' ], true ) ) ) {
 				return $error;

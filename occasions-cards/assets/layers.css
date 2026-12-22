@@ -22,8 +22,8 @@
 .wj-layers [data-empty] { padding:24px; border:1px dashed var(--studio-border); border-radius:12px; text-align:center; }
 .wj-layers [role=status]:empty { display:none; }
 .wj-layers [role=status] { color:var(--studio-accent); font-size:.86rem; margin-bottom:8px; }
-.wj-layers .wj-add { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-.wj-layers .wj-add button { display:grid; gap:8px; justify-items:center; padding:18px; border:1px solid var(--studio-border); border-radius:14px; }
+.wj-layers .wj-add { display:grid; grid-template-columns:repeat(auto-fit,minmax(82px,1fr)); gap:8px; }
+.wj-layers .wj-add button { display:grid; gap:8px; justify-items:center; padding:10px 3px; font-size:.84rem; border:1px solid var(--studio-border); border-radius:12px; }
 .wj-layers .wj-add button svg { color:#a57541; }
 .wj-layers .wj-add button[data-add=heart] svg { color:#983d57; }
 .wj-layers .wj-add button[data-add=leaf] svg { color:#546749; }
