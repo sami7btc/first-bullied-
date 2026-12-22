@@ -24,7 +24,7 @@
 		<button type="button" data-size-step="5" aria-label="تكبير الخط">+</button>
 	</div>
 	<label>المحاذاة<select data-property="align"><option value="center">وسط</option><option value="right">يمين</option><option value="left">يسار</option></select></label>
-	<?php foreach ( [ 'size' => [ 'حجم الخط', 70, 140, 100 ], 'spacing' => [ 'تباعد الأسطر', 120, 170, 133 ], 'x' => [ 'الموضع الأفقي', -400, 400, 0 ], 'y' => [ 'الموضع الرأسي', -120, 120, 0 ] ] as $property => [ $label, $min, $max, $initial ] ) : ?>
+	<?php foreach ( [ 'size' => [ 'حجم الخط', 70, 140, 100 ], 'angle' => [ 'الدوران بالدرجات', -180, 180, 0 ], 'spacing' => [ 'تباعد الأسطر', 120, 170, 133 ], 'x' => [ 'الموضع الأفقي', -400, 400, 0 ], 'y' => [ 'الموضع الرأسي', -120, 120, 0 ] ] as $property => [ $label, $min, $max, $initial ] ) : ?>
 		<label><span><?php echo esc_html( $label ); ?> <output dir="ltr"></output></span>
 			<input type="range" dir="ltr" data-property="<?php echo esc_attr( $property ); ?>" min="<?php echo esc_attr( $min ); ?>" max="<?php echo esc_attr( $max ); ?>" value="<?php echo esc_attr( $initial ); ?>">
 		</label>

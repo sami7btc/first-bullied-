@@ -82,14 +82,27 @@
 		const radius = lines.length * spacing / 2;
 		const alignment = style.align || 'center';
 		const base = alignment === 'center' ? 600 : alignment === 'right' ? 1060 - half : 140 + half;
-		const x = clamp(base + (style.x || 0), inset + half, width - inset - half);
-		const cy = clamp(y + (style.y || 0), top + radius, bottom - radius);
+		// Preserve the old layout at zero degrees. Fit rotated lines inside their reserved area.
+		const angle = (style.angle || 0) * Math.PI / 180;
+		const cos = Math.abs(Math.cos(angle)), sin = Math.abs(Math.sin(angle));
+		const rx = half * cos + radius * sin, ry = radius * cos + half * sin;
+		const fit = angle ? Math.min(1, (bottom - top) / (2 * ry), (width - 2 * inset) / (2 * rx)) : 1;
+		const x = clamp(base + (style.x || 0), inset + rx * fit, width - inset - rx * fit);
+		const cy = clamp(y + (style.y || 0), top + ry * fit, bottom - ry * fit);
+		ctx.save();
+		if (angle) {
+			ctx.translate(x, cy);
+			ctx.rotate(angle);
+			ctx.scale(fit, fit);
+			ctx.translate(-x, -cy);
+		}
 		ctx.textAlign = alignment;
 		const anchor = alignment === 'center' ? x : alignment === 'right' ? x + half : x - half;
 		lines.forEach((line, index) => {
 			ctx.fillText(line, anchor, cy + (index - (lines.length - 1) / 2) * spacing);
 		});
-		return { x, cy, half, radius, reduced: size < targetSize * .72, adjusted: x !== base + (style.x || 0) || cy !== y + (style.y || 0) || size < targetSize };
+		ctx.restore();
+		return { x, cy, base, originY:y, half:half * fit, radius:radius * fit, angle:style.angle || 0, reduced: size * fit < targetSize * .72, adjusted: fit < 1 || x !== base + (style.x || 0) || cy !== y + (style.y || 0) || size < targetSize };
 	}
 
 	function dateLine(date, time) {

@@ -1,0 +1,13 @@
+.wj-direct {position:absolute;inset:0;pointer-events:none;z-index:18;direction:ltr}
+.wj-direct i {position:absolute;display:block;background:#c12e73;box-shadow:0 0 0 .5px #fff9}
+.wj-direct [data-axis=x] {top:0;bottom:0;width:1px}
+.wj-direct [data-axis=y] {left:0;right:0;height:1px}
+.wajhat-studio .wj-direct [data-grip] {position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:30px;height:30px;min-height:0;display:grid;place-content:center;padding:0;pointer-events:auto;touch-action:none;user-select:none;cursor:nwse-resize;background:white;border:1px solid #853d55;box-shadow:0 2px 7px #45263233;color:#681e37;font:20px/1 Arial}
+.wajhat-studio .wj-direct [data-grip=angle] {background:#681e37;color:white;cursor:grab;border-color:white}
+.wj-direct output {position:absolute;bottom:4%;left:50%;transform:translateX(-50%);color:white;background:#43202eee;padding:4px 12px;border-radius:18px;font:14px/1.5 Arial}
+.wj-direct .wj-inline {position:absolute;display:flex;align-items:center;direction:rtl;width:96%;min-width:min(230px,85vw);left:50%;transform:translateX(-50%);pointer-events:auto;background:white;border:1.5px solid #8a465a;border-radius:10px;box-shadow:0 4px 16px #502a3030;padding:3px}
+.wajhat-studio .wj-inline :is(input,textarea) {padding:3px;flex:1;min-width:0;background:white;border:none;color:#41212d;text-align:center;outline:0!important;font:16px/1.45 var(--wajhat-font,sans-serif);resize:none;min-height:34px;max-height:84px}
+.wj-inline button {background:#681e37;color:white;border:none;border-radius:8px;width:32px;min-height:32px;padding:0;cursor:pointer}
+.wajhat-studio.is-advanced .wj-handle[aria-pressed=true]::after {display:none}
+.wajhat-studio[data-tool-active=layers] .wj-handle[aria-pressed=true] {background:#ffffff10}
+@media(max-width:767px){.wajhat-studio .wj-direct [data-grip]{width:32px;height:32px}}

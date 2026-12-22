@@ -1,4 +1,4 @@
-window.wajhatLayers = (studio, record, openTool) => {
+window.wajhatLayers = (studio, record, openTool, direct) => {
 	const find = selector => studio.querySelector(selector);
 	const art = find('.wajhat-studio__art');
 	const stack = find('[data-stack]');
@@ -30,6 +30,7 @@ window.wajhatLayers = (studio, record, openTool) => {
 	const hasPhoto = () => items.some(item => item.kind === 'photo');
 
 	function refresh() {
+		direct.refresh();
 		const active = items[selected];
 		find('[data-caption-tools]').hidden = active.kind !== 'caption';
 		if (active.kind === 'caption' && caption.value !== active.label) caption.value = active.label;
@@ -61,7 +62,7 @@ window.wajhatLayers = (studio, record, openTool) => {
 			button.style.left = item.x / 12 + '%';
 			button.style.top = item.y / 16.8 + '%';
 			button.style.width = item.size / 12 + '%';
-			button.style.transform = 'translate(-50%,-50%) rotate(' + (item.kind === 'caption' ? item.angle : 0) + 'deg)';
+			button.style.transform = 'translate(-50%,-50%) rotate(' + (item.angle || 0) + 'deg)';
 			button.style.height = (item.kind === 'caption' ? Math.max(100,item.size * .4) : item.size) / 16.8 + '%';
 			button.style.zIndex = index === selected ? 12 : index + 1;
 			button.setAttribute('aria-pressed', String(index === selected));
@@ -84,8 +85,15 @@ window.wajhatLayers = (studio, record, openTool) => {
 		node.setAttribute('aria-label', labels[item.kind] + ' ' + (index + 1));
 		art.append(node);
 		let drag;
-		node.onclick = () => { openTool('layers'); selected = index; refresh(); };
+		node.onclick = event => {
+			if (direct.dragged(node,event)) return;
+			openTool('layers');
+			selected = index;
+			refresh();
+			if (item.kind === 'caption') direct.edit(node,caption);
+		};
 		node.onpointerdown = event => {
+			direct.start();
 			if (!event.isPrimary || event.button !== 0) return;
 			record();
 			openTool('layers');
@@ -96,11 +104,15 @@ window.wajhatLayers = (studio, record, openTool) => {
 		};
 		node.onpointermove = event => {
 			if (drag?.id !== event.pointerId || !node.hasPointerCapture(event.pointerId)) return;
+			if (!drag.moved && Math.hypot(event.clientX-drag.left,event.clientY-drag.top)<3) return;
+			drag.moved = true;
+			direct.move(node);
 			item.x = drag.x + (event.clientX - drag.left) * 1200 / art.clientWidth;
 			item.y = drag.y + (event.clientY - drag.top) * 1680 / art.clientHeight;
+			[item.x,item.y] = direct.snap(node,item.x,item.y,event.altKey);
 			save();
 		};
-		node.onlostpointercapture = () => { drag = null; record(); };
+		node.onlostpointercapture = () => { direct.clear(); drag = null; record(); };
 		node.onkeydown = event => {
 			const delta = {ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[event.key];
 			if (!delta) return;

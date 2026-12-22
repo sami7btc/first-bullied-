@@ -1,4 +1,4 @@
-window.wajhatLayout = (studio, record, openTab) => {
+window.wajhatLayout = (studio, record, openTab, direct) => {
 	const find = selector => studio.querySelector(selector);
 	const input = find('[data-card-layout]');
 	const tools = find('[data-layout-tools]');
@@ -82,12 +82,14 @@ window.wajhatLayout = (studio, record, openTab) => {
 			const box = boxes[button.dataset.focusField];
 			const width = Math.min(1120, Math.max(280, box.half * 2 + 60));
 			const height = Math.max(150, box.radius * 2 + 12);
+			button.style.transform = 'rotate(' + box.angle + 'deg)';
 			button.style.width = width / 12 + '%';
 			button.style.height = height / 16.8 + '%';
 			button.style.left = Math.max(0, Math.min(1200 - width, box.x - width / 2)) / 12 + '%';
 			button.style.top = (box.cy - height / 2) / 16.8 + '%';
 		}
-		hint.textContent = advanced ? 'اختر النص واسحبه داخل مساحته' : 'اضغط على النص لتعدّله';
+		direct.refresh();
+		hint.textContent = advanced ? 'اضغط للكتابة أو اسحب المقابض للحجم والتدوير' : 'اضغط على النص لتعدّله';
 		if (advanced && studio.dataset.toolActive !== 'text') {
 			hint.textContent = 'اسحب العنصر لتحريكه أو اضغط عليه لتعديله';
 		} else if (advanced && boxes[picker.value].adjusted) hint.textContent = 'ضُبط الحجم أو الموضع ليتّسع النص داخل مساحته';
@@ -167,10 +169,11 @@ window.wajhatLayout = (studio, record, openTab) => {
 	for (const button of buttons) {
 		button.addEventListener('pointerdown', event => {
 			if (!advanced || !event.isPrimary || event.button !== 0) return;
+			direct.start();
+			if (!regions) return;
 			select(button.dataset.focusField);
 			record();
-			const style = layout[picker.value] || {};
-			drag = { id: event.pointerId, left: event.clientX, top: event.clientY, x: style.x || 0, y: style.y || 0 };
+			drag = { id:event.pointerId, left:event.clientX, top:event.clientY, box:regions[picker.value] };
 			button.setPointerCapture(event.pointerId);
 		});
 		button.addEventListener('pointermove', event => {
@@ -180,16 +183,16 @@ window.wajhatLayout = (studio, record, openTab) => {
 			if (!drag.moved && Math.hypot(dx, dy) < 3) return;
 			drag.moved = true;
 			const style = layout[picker.value] ||= {};
-			style.x = Math.max(-400, Math.min(400, Math.round(drag.x + dx * 1200 / art.clientWidth)));
-			const centered = Math.abs(style.x) * art.clientWidth / 1200 < 5 && (!style.align || style.align === 'center');
-			art.classList.toggle('wj-snap', centered);
-			if (centered) style.x = 0;
-			style.y = Math.max(-120, Math.min(120, Math.round(drag.y + dy * 1680 / art.clientHeight)));
+			direct.move(button);
+			const b = drag.box;
+			const [x,y] = direct.snap(button,b.x+dx*1200/art.clientWidth,b.cy+dy*1680/art.clientHeight,event.altKey,b);
+			style.x = Math.max(-400,Math.min(400,Math.round(x-b.base)));
+			style.y = Math.max(-120,Math.min(120,Math.round(y-b.originY)));
 			save();
 		});
 		button.addEventListener('lostpointercapture', event => {
 			if (drag?.id !== event.pointerId) return;
-			art.classList.remove('wj-snap');
+			direct.clear();
 			drag = null;
 			record();
 		});

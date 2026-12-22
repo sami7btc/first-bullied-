@@ -18,4 +18,5 @@ foreach ( [ [ 'label'=>'' ], [ 'label'=>'<b>' ], [ 'label'=>str_repeat('أ',49) 
 	if ( ! ( Layers::validate( json_encode( [ 'text', $bad + $caption ] ), '' ) instanceof WP_Error ) ) exit( 2 );
 }
 if ( ! Card_Fields::layout( '{"names":{"ink":"#112288"}}' ) || Card_Fields::layout( '{"names":{"ink":"invalid"}}' ) ) exit( 3 );
+if ( ! Card_Fields::layout( '{"names":{"angle":-180}}' ) || Card_Fields::layout( '{"names":{"angle":181}}' ) ) exit( 4 );
 echo "Caption validation passed.\n";

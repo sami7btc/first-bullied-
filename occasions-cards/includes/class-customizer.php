@@ -33,7 +33,9 @@ final class Customizer {
 			wp_enqueue_script( 'wajhat-layers', plugins_url( 'assets/layers.js', WAJHAT_CARDS_FILE ), [], WAJHAT_CARDS_VERSION, true );
 			wp_enqueue_script( 'wajhat-layout', plugins_url( 'assets/layout.js', WAJHAT_CARDS_FILE ), [], WAJHAT_CARDS_VERSION, true );
 			wp_enqueue_script( 'wj-account-drafts', plugins_url( 'assets/account-drafts.js', WAJHAT_CARDS_FILE ), [], WAJHAT_CARDS_VERSION, true );
-			wp_enqueue_script( 'wajhat-studio', plugins_url( 'assets/editor.js', WAJHAT_CARDS_FILE ), [ 'wj-account-drafts', 'wajhat-card-render-v2', 'wajhat-cards-draft', 'wajhat-layout', 'wajhat-layers' ], WAJHAT_CARDS_VERSION, true );
+			wp_enqueue_style( 'wj-direct', plugins_url( 'assets/direct.css', WAJHAT_CARDS_FILE ), [ 'wj-desk' ], WAJHAT_CARDS_VERSION );
+			wp_enqueue_script( 'wj-direct', plugins_url( 'assets/direct.js', WAJHAT_CARDS_FILE ), [], WAJHAT_CARDS_VERSION, true );
+			wp_enqueue_script( 'wajhat-studio', plugins_url( 'assets/editor.js', WAJHAT_CARDS_FILE ), [ 'wj-direct', 'wj-account-drafts', 'wajhat-card-render-v2', 'wajhat-cards-draft', 'wajhat-layout', 'wajhat-layers' ], WAJHAT_CARDS_VERSION, true );
 			wp_enqueue_style( 'wajhat-workspace', plugins_url( 'assets/workspace.css', WAJHAT_CARDS_FILE ), [ 'wajhat-layers' ], WAJHAT_CARDS_VERSION );
 			wp_enqueue_style( 'wj-desk', plugins_url( 'assets/desk.css', WAJHAT_CARDS_FILE ), [ 'wajhat-workspace', 'wajhat-library', 'wj-drafts' ], WAJHAT_CARDS_VERSION );
 			wp_enqueue_script( 'wj-desk', plugins_url( 'assets/desk.js', WAJHAT_CARDS_FILE ), [ 'wajhat-studio' ], WAJHAT_CARDS_VERSION, true );

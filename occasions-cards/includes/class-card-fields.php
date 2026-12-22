@@ -99,7 +99,7 @@ final class Card_Fields {
 		if ( ! is_array( $items ) || array_diff( array_keys( $items ), $keys ) ) {
 			return false;
 		}
-		$ranges = [ 'size' => [ 70, 140 ], 'x' => [ -400, 400 ], 'y' => [ -120, 120 ], 'spacing' => [ 120, 170 ] ];
+		$ranges = [ 'angle' => [ -180, 180 ], 'size' => [ 70, 140 ], 'x' => [ -400, 400 ], 'y' => [ -120, 120 ], 'spacing' => [ 120, 170 ] ];
 		$options = [
 			'font' => array_merge( [ 'auto' ], array_keys( Design::choices()['font']['options'] ) ),
 			'align' => [ 'center', 'right', 'left' ],

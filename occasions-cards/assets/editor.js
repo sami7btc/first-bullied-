@@ -161,8 +161,9 @@
 			}
 		}
 
-		const layout = window.wajhatLayout(studio, record, openTab);
-		const layers = window.wajhatLayers(studio, record, layout.openTool);
+		const direct = window.wjDirect(studio, record);
+		const layout = window.wajhatLayout(studio, record, openTab, direct);
+		const layers = window.wajhatLayers(studio, record, layout.openTool, direct);
 		const cloud = window.wjAccountDraft(studio, gather, layers);
 		let saved = cloud.initial || draft.load(key);
 		if (!cloud.initial && owner !== '0') {
@@ -198,16 +199,19 @@
 			});
 		}
 		for (const button of studio.querySelectorAll('[data-focus-field]')) {
-			button.addEventListener('click', () => {
-				if (layout.select(button.dataset.focusField)) return;
-				openTab('details');
-				studio.querySelector('[data-card-field="' + button.dataset.focusField + '"]').focus();
+			button.addEventListener('click', event => {
+				if (direct.dragged(button,event)) return;
+				const name = button.dataset.focusField;
+				if (!layout.select(name)) openTab('details');
+				const field = studio.querySelector('[data-card-field="' + name + '"]');
+				if (name === 'date') field.focus();
+				else direct.edit(button,field);
 			});
 		}
 		studio.addEventListener('input', (event) => {
 			if (!controls.includes(event.target)) return;
 			clearTimeout(recordDelay);
-			recordDelay = setTimeout(record, 380);
+			if (!direct.busy()) recordDelay = setTimeout(record, 380);
 			undo.disabled = JSON.stringify(gather()) === history[0];
 			render();
 			store();
