@@ -27,7 +27,7 @@
 			button.hidden = false;
 		}
 		for (const count of document.querySelectorAll('[data-favorites-count]')) {
-			count.textContent = saved.length;
+			count.textContent = saved.length || '';
 		}
 	}
 	function updateSaved(ids) {

@@ -1,4 +1,4 @@
-.wajhat-footer { background: #542337; color: var(--wajhat-footer-text); }
+.wajhat-footer { background: var(--wajhat-accent); color: var(--wajhat-footer-text); }
 .wajhat-footer__desktop { display: grid; grid-template-columns: 1.45fr repeat(3,minmax(0,1fr)); gap: clamp(.7rem, 3vw, 2.45rem); padding-block: clamp(2rem, 5vw, 4rem); }
 .wajhat-footer__mobile { padding-block: 1.75rem 1.2rem; }
 .wajhat-footer__intro p { color: var(--wajhat-footer-muted); max-width: 17rem; margin-block: .8rem 0; }

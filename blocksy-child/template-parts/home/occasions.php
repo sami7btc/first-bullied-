@@ -10,7 +10,7 @@ $more = array_diff_key( $categories, $titles );
 		<?php foreach ( $titles as $slug => $title ) : ?>
 			<li class="wajhat-occasion-card">
 				<a class="wajhat-occasion-card__cover" href="<?php echo esc_url( $categories[ $slug ]['url'] ?: wajhat_catalog_url() ); ?>">
-					<img class="wajhat-occasion__image" width="480" height="480" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/arch-' . $slug . '.webp' ) ); ?>" alt="">
+					<img class="wajhat-occasion__image" width="496" height="614" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/olive-' . $slug . '.webp' ) ); ?>" alt="">
 					<span class="wajhat-occasion__label"><?php echo esc_html( $title ); ?></span>
 				</a>
 			</li>

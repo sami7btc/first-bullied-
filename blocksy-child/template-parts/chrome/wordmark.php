@@ -1,8 +1,7 @@
 <?php
 defined( 'ABSPATH' ) || exit;
-$logo = ! empty( $args['footer'] ) ? 'wajhat-reverse.svg' : 'wajhat-signature.svg';
 ?>
 <a class="wajhat-brand wajhat-wordmark" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-	<img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/brand/' . $logo ); ?>"
-		width="828" height="110" alt="واجهة المناسبات">
+	<img src="<?php echo esc_url( get_theme_file_uri( 'assets/brand/olive.svg' ) ); ?>" width="52" height="43" alt="">
+	<span>واجهة المناسبات</span>
 </a>

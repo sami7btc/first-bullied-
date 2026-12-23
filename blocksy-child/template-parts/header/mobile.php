@@ -27,6 +27,7 @@
 		<?php endif; ?>
 		<div class="wajhat-mobile-menu__secondary">
 			<?php if ( function_exists( 'wc_get_page_permalink' ) ) : ?>
+				<a href="<?php echo esc_url( wajhat_favorites_url() ); ?>">المفضلة</a>
 				<a href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>">حسابي وطلباتي</a>
 			<?php endif; ?>
 			<a href="<?php echo esc_url( home_url( '/#how-it-works' ) ); ?>">كيف تعمل؟</a>

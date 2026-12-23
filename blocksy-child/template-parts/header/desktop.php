@@ -9,8 +9,8 @@ $occasions = wajhat_occasion_links();
 				<?php if ( empty( $args['compact'] ) ) : ?>
 				<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>" <?php if ( is_front_page() && ! wajhat_is_favorites() ) : ?>aria-current="page"<?php endif; ?>>الرئيسية</a></li>
 				<?php endif; ?>
-				<li><a href="<?php echo esc_url( wajhat_catalog_url() ); ?>" <?php if ( function_exists( 'is_shop' ) && is_shop() ) : ?>aria-current="page"<?php endif; ?>>جميع التصاميم</a></li>
-				<?php foreach ( array_slice( $occasions, 0, empty( $args['compact'] ) ? 5 : 0 ) as $occasion ) : ?>
+				<li><a href="<?php echo esc_url( wajhat_catalog_url() ); ?>" <?php if ( function_exists( 'is_shop' ) && is_shop() ) : ?>aria-current="page"<?php endif; ?>>التصاميم</a></li>
+				<?php foreach ( array_slice( $occasions, 0, empty( $args['compact'] ) ? 5 : 4 ) as $occasion ) : ?>
 					<?php if ( ! wajhat_occasion_children( $occasion['term']->term_id ) ) : ?>
 						<?php get_template_part( 'template-parts/chrome/occasion-items', null, [ 'items' => [ $occasion ] ] ); ?>
 					<?php else : ?>
@@ -27,7 +27,7 @@ $occasions = wajhat_occasion_links();
 				<?php if ( $occasions || has_nav_menu( 'wajhat_primary' ) ) : ?>
 					<li class="wajhat-occasion-nav__all">
 						<details class="wajhat-nav-disclosure" data-occasion-menu>
-							<summary>كل المناسبات</summary>
+							<summary>المزيد</summary>
 							<div class="wajhat-nav-disclosure__panel wajhat-nav-disclosure__panel--all">
 								<div class="wajhat-nav-disclosure__groups">
 									<?php foreach ( $occasions as $occasion ) : ?>
@@ -43,6 +43,5 @@ $occasions = wajhat_occasion_links();
 				<?php endif; ?>
 			</ul>
 		</nav>
-		<a class="wajhat-header__guide" href="<?php echo esc_url( home_url( '/#how-it-works' ) ); ?>">كيف تعمل؟</a>
 	</div>
 </div>

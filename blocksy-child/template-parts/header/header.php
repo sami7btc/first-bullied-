@@ -1,14 +1,11 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 ?>
-<div class="wajhat-notice" dir="rtl">صمّم دعوتك في دقائق <span aria-hidden="true">✦</span> حمّلها صورة أو PDF</div>
 <div class="wajhat-header" id="wajhat-site-top" dir="rtl" data-wajhat-header>
 	<div class="wajhat-container wajhat-header__row">
 		<?php get_template_part( 'template-parts/header/mobile' ); ?>
 		<?php get_template_part( 'template-parts/chrome/wordmark' ); ?>
-		<div class="wajhat-header__search wajhat-desktop">
-			<?php get_template_part( 'template-parts/header/search', null, [ 'label' => 'البحث عن التصاميم' ] ); ?>
-		</div>
+		<?php get_template_part( 'template-parts/header/desktop', null, [ 'compact' => true ] ); ?>
 		<div class="wajhat-header__actions">
 			<a class="wajhat-header__action wajhat-header__search-mobile" href="<?php echo esc_url( wajhat_catalog_url() ); ?>" data-wajhat-open-search>
 				<span class="wajhat-icon wajhat-icon--search" aria-hidden="true"></span>
@@ -22,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 				<a class="wajhat-header__action wajhat-header__favorites" href="<?php echo esc_url( wajhat_favorites_url() ); ?>">
 					<span class="wajhat-icon wajhat-icon--heart" aria-hidden="true">&#9825;</span>
 					<span class="wajhat-header__action-label">المفضلة</span>
-					<span class="wajhat-header__count--favorite" data-favorites-count>0</span>
+					<span class="wajhat-header__count--favorite" data-favorites-count></span>
 				</a>
 				<a class="wajhat-header__action wajhat-header__cart" href="<?php echo esc_url( wc_get_cart_url() ); ?>">
 					<span class="wajhat-icon wajhat-icon--bag" aria-hidden="true"></span>
@@ -32,7 +29,6 @@ defined( 'ABSPATH' ) || exit;
 			<?php endif; ?>
 		</div>
 	</div>
-	<?php get_template_part( 'template-parts/header/desktop' ); ?>
 	<?php get_template_part( 'template-parts/header/suggestions' ); ?>
 	<dialog class="wajhat-header-dialog wajhat-header-dialog--menu" data-wajhat-menu-dialog aria-label="قائمة الجوال"></dialog>
 	<dialog class="wajhat-header-dialog wajhat-header-dialog--search" data-wajhat-search-dialog aria-labelledby="wajhat-search-title">
@@ -40,7 +36,7 @@ defined( 'ABSPATH' ) || exit;
 			<h2 id="wajhat-search-title">ابحث عن دعوتك</h2>
 			<button class="wajhat-header-dialog__close" type="button" data-wajhat-close-dialog>إغلاق</button>
 		</header>
-		<?php get_template_part( 'template-parts/header/search', null, [ 'label' => 'البحث عن التصاميم على الجوال' ] ); ?>
+		<?php get_template_part( 'template-parts/header/search', null, [ 'label' => 'البحث عن التصاميم في المتجر' ] ); ?>
 		<?php $occasions = wajhat_occasion_links(); ?>
 		<?php if ( $occasions ) : ?>
 			<ul class="wajhat-search-occasions" aria-label="اقتراحات حسب المناسبة">

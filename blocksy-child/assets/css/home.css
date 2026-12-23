@@ -35,58 +35,20 @@
 }
 
 
-.wajhat-home, .wajhat-compact { --wajhat-accent:#67142a; --wajhat-ink:#361c22; background:#fffcfa; }
-.wajhat-compact .wajhat-header__navigation { border:0; background:none; }
-.wajhat-compact .wajhat-header__navigation-row { position:static; width:auto; justify-content:center; gap:clamp(.5rem,2.7vw,3rem); }
-.wajhat-compact .wajhat-occasion-nav__list { gap:clamp(.5rem,2.7vw,3rem); }
-.wajhat-compact .wajhat-header__action-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-.wajhat-compact .wajhat-header__search-mobile { display:inline-flex; }
-.wajhat-compact .wajhat-header__action { min-width:42px; justify-content:center; }
-.wajhat-compact :is(.wajhat-header__count--cart,.wajhat-header__count--favorite) { position:absolute; top:0; inset-inline-end:0; font-size:.65rem; min-width:1rem; min-height:1rem; }
-.wajhat-hero { background:#fcf7f4; }
-.wajhat-hero .wajhat-container { width:min(100%,100rem); }
-.wajhat-hero__grid { display:grid; grid-template-columns:44% 56%; align-items:center; }
-.wajhat-hero__copy { padding:1.4rem clamp(1.4rem,4vw,4.8rem) 1.4rem .65rem; }
-.wajhat-home .wajhat-hero h1 { font:700 clamp(3rem,6vw,6rem)/1.16 "Wajhat Naskh v1",serif; margin:0; color:#35141e; }
-.wajhat-hero h1 span { display:block; color:#701028; font-size:1.16em; }
-.wajhat-hero__copy p { font-size:clamp(1rem,1.48vw,1.4rem); margin:.8rem 0 1.4rem; }
-.wajhat-hero__photo { display:block; width:100%; height:auto; mask-image:linear-gradient(to right,black 72%,transparent); }
-.wajhat-hero__actions { display:flex; align-items:center; flex-wrap:wrap; gap:.7rem 2rem; }
-.wajhat-home .wajhat-button { gap:1rem; padding-inline:clamp(1rem,2vw,2rem); border-radius:7px; font-size:1.1rem; }
-.wajhat-browse { color:var(--wajhat-ink); text-decoration:underline; text-underline-offset:6px; font-weight:700; }
-#occasions { padding-block:1.5rem; }
-.wajhat-occasions { list-style:none; grid-template-columns:repeat(4,minmax(0,1fr)); }
-.wajhat-occasion-card__cover { display:grid; justify-items:center; gap:.6rem; color:var(--wajhat-ink); font-size:clamp(1.1rem,1.6vw,1.5rem); font-weight:700; }
-.wajhat-occasions .wajhat-occasion__image { width:min(80%,13rem); height:auto; aspect-ratio:1; object-fit:cover; border-radius:50%; }
 .wajhat-extra { text-align:center; color:var(--wajhat-accent); margin-top:.75rem; }
 .wajhat-extra summary { cursor:pointer; padding:.3rem; font-weight:700; }
 .wajhat-extra a { display:inline-block; padding:.55rem 1rem; }
 .wajhat-home-types { padding-block:1.5rem; }
-.wajhat-home-demo { background:linear-gradient(115deg,#f5e4e0,#fbf1ed 48%,#f7e7e4); }
 .wajhat-sample { display:grid; align-items:center; grid-template-columns:1fr 1fr; padding-block:2rem; }
 .wajhat-sample__inputs { width:min(100%,29rem); justify-self:center; }
 .wajhat-sample label { display:grid; grid-template-columns:5rem minmax(0,1fr); align-items:center; font-size:1.06rem; margin-bottom:.75rem; }
-.wajhat-sample input { background:#fffcfa; border:1px solid #decac4; border-radius:7px; width:100%; min-width:0; min-height:44px; padding:0 .75rem; text-align:right; font-size:1rem; }
+.wajhat-sample input { background:var(--wajhat-surface); border:1px solid var(--wajhat-border); border-radius:7px; width:100%; min-width:0; min-height:44px; padding:0 .75rem; text-align:right; font-size:1rem; }
 .wajhat-sample .wajhat-button { width:100%; margin:.3rem 0; }
-.wajhat-sample small { color:#695054; display:block; text-align:center; }
-.wajhat-arch { width:min(100%,16rem); min-height:18rem; padding:5rem 1.6rem 2.8rem; border-radius:10rem 10rem 0 0; display:grid; align-content:center; gap:.5rem; margin:auto; text-align:center; color:#641e31; background:linear-gradient(118deg,#fffbf3,#f0dfce); box-shadow:inset 0 1px white,-7px 14px 24px #4b2b2726; }
-.wajhat-arch strong { font:400 2.2rem/1.45 "Wajhat Naskh v1",serif; overflow-wrap:anywhere; min-width:0; }
+.wajhat-sample small { color:var(--wajhat-muted); display:block; text-align:center; }
+.wajhat-arch { width:min(100%,16rem); min-height:18rem; padding:5rem 1.6rem 2.8rem; border-radius:10rem 10rem 0 0; display:grid; align-content:center; gap:.5rem; margin:auto; text-align:center; color:var(--wajhat-ink); background:linear-gradient(118deg,#fffbf3,#f0dfce); box-shadow:inset 0 1px white,-7px 14px 24px #4b2b2726; }
+.wajhat-arch strong { font:400 2.2rem/1.45 var(--wj-display); overflow-wrap:anywhere; min-width:0; }
 .wajhat-arch time { direction:ltr; }
-@media(min-width:768px) and (max-width:1000px) {
- .wajhat-compact .wajhat-header__row { grid-template-columns:10rem 1fr auto; gap:.25rem; font-size:.88rem; }
- .wajhat-compact .wajhat-occasion-nav__list,.wajhat-compact .wajhat-header__navigation-row { gap:.45rem; }
- .wajhat-hero__actions { gap:1rem; }
-}
 @media(max-width:767px) {
- .wajhat-hero__stack.wajhat-mobile { display:flex; flex-direction:column-reverse; text-align:center; }
- .wajhat-hero__copy { padding:1.25rem .85rem; }
- .wajhat-home .wajhat-hero h1 { font-size:clamp(2.4rem,10vw,3rem); }
- .wajhat-hero__copy p { margin:.45rem 0 .85rem; font-size:.95rem; }
- .wajhat-hero__actions { flex-direction:column; }
- .wajhat-hero__actions .wajhat-button { width:min(85%,17rem); }
- .wajhat-hero__photo { mask-image:none; }
- .wajhat-occasions { grid-template-columns:repeat(2,minmax(0,1fr)); }
- .wajhat-occasions .wajhat-occasion__image { width:min(76%,9rem); }
  .wajhat-sample { grid-template-columns:minmax(0,1fr); text-align:center; gap:1rem; }
  .wajhat-sample__inputs { display:contents; }
  .wajhat-sample label { width:100%; margin:0; }

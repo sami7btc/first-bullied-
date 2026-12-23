@@ -22,7 +22,7 @@ while ( have_posts() ) :
 					<a class="wajhat-button wajhat-button--outline" href="<?php echo esc_url( wajhat_catalog_url() ); ?>">تصفّح التصاميم</a>
 				</div>
 			</div>
-			<img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/stationery-hero.jpg' ) ); ?>" alt="" width="1536" height="1024">
+			<img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/olive.webp' ) ); ?>" alt="" width="1536" height="1024">
 		</div>
 		<section class="wajhat-about-benefits">
 			<h2>ليش واجهة المناسبات؟</h2>

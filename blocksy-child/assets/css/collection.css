@@ -1,16 +1,9 @@
 
 /* Shared stationery styling for the shop, home and saved designs. */
 .wajhat-notice { background:#54172c; padding-block:.3rem; }
-.wajhat-home { --wajhat-accent:#691e36; background:var(--wajhat-paper); }
-.wajhat-home .wajhat-hero { background:linear-gradient(105deg,#f7eae3,#fbf5ef); }
 .wj-kicker { display:flex; gap:.8rem; align-items:center; color:#754a3c; font-weight:700; }
 .wj-kicker:before { content:""; width:2.6rem; height:1px; background:#a47851; }
-.wajhat-home .wajhat-hero h1 { margin-top:.35em; font-size:clamp(3rem,5.35vw,5.6rem); }
-.wajhat-hero__copy p { color:#624c4a; max-width:26em; line-height:1.7; }
-.wajhat-hero__actions .wajhat-button { border-radius:2rem; min-height:52px; }
 .wajhat-home #occasions { padding-top:clamp(2rem,4vw,4rem); }
-.wajhat-occasions .wajhat-occasion__image { width:100%; aspect-ratio:1.42; border-radius:.45rem; }
-.wajhat-occasion-card__cover { gap:.85rem; font-size:1.15rem; }
 .wj-shelf { display:flex; align-items:center; justify-content:space-between; gap:.6rem; margin-bottom:1.5rem; }
 .wj-shelf .wajhat-section__title { margin:0; }
 .wj-shelf > a { font-weight:700; white-space:nowrap; }
@@ -63,12 +56,6 @@
 @media(max-width:767px) {
  .wj-kicker { justify-content:center; font-size:.85rem; }
  .wj-kicker:after { content:""; width:2.6rem; height:1px; background:#a47851; }
- .wajhat-home .wajhat-hero h1 { margin:.25em 0; font-size:clamp(2rem,8vw,3.1rem); }
- .wajhat-hero h1 span { display:inline; font-size:inherit; }
- .wajhat-hero__copy p { margin-inline:auto; }
- .wajhat-home .wajhat-hero__actions { gap:.8rem; }
- .wajhat-occasions .wajhat-occasion__image { width:100%; }
- .wajhat-occasion-card__cover { gap:.45rem; font-size:1rem; }
  #main .wajhat-design-grid { row-gap:1.1rem; }
  .wajhat-design-card__body h2 { font-size:1rem; }
 }
@@ -86,8 +73,8 @@
 /* Collection browsing */
 .wajhat-catalog.wajhat-container { width:min(94%,84rem); padding-block:2rem; gap:1.1rem; }
 .wajhat-catalog__header { text-align:center; }
-.wajhat-catalog__header h1 { font-weight:700; font-size:clamp(1.75rem,3.2vw,2.8rem); color:#51182b; }
-.wajhat-catalog__header::before { content:""; display:block; margin:0 auto .55rem; width:30px; aspect-ratio:1; background:url(../brand/wajhat-seal.svg) center/contain no-repeat; }
+.wajhat-catalog__header h1 { font-weight:700; font-size:clamp(1.75rem,3.2vw,2.8rem); color:var(--wajhat-accent); }
+.wajhat-catalog__header::before { content:""; display:block; margin:0 auto .55rem; width:30px; aspect-ratio:1; background:url(../brand/olive.svg) center/contain no-repeat; }
 .wajhat-catalog__discovery .wajhat-catalog__categories { justify-content:safe center; gap:1.3rem; padding:0 0 .4rem; border-bottom:1px solid var(--wajhat-border); scrollbar-width:thin; }
 .wajhat-catalog__discovery .wajhat-catalog__categories a { padding:.3rem .05rem; border:0; border-radius:0; background:transparent; color:var(--wajhat-ink); }
 .wajhat-catalog__discovery a:is([aria-current],:hover) { color:var(--wajhat-accent); font-weight:700; box-shadow:0 2px var(--wajhat-accent); }
@@ -101,7 +88,7 @@
 .wj-grid-options .wajhat-catalog__count { margin:0; }
 .wj-density { display:flex; gap:.35rem; }
 .wj-density button { background:none; color:var(--wajhat-muted); font:700 .85rem var(--wajhat-font); border:0; padding:.5rem .8rem; border-radius:2rem; cursor:pointer; min-height:38px; }
-.wj-density [aria-pressed=true] { color:var(--wajhat-accent); background:#f3e5e5; }
+.wj-density [aria-pressed=true] { color:var(--wajhat-accent); background:var(--wajhat-blush); }
 .wajhat-catalog .wj-more { display:flex; margin:2rem auto; border-radius:2rem; }
 @media(min-width:768px) {
  .has-drawer .wajhat-filter-dialog { margin:auto 0 auto auto; width:min(95%,26rem); inset:0; height:100dvh; max-height:100dvh; border-radius:0; }

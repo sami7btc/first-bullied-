@@ -1,8 +1,11 @@
 .wajhat-notice { background:#542337; color:#fff9f6; text-align:center; padding:.37rem .5rem; font:500 .89rem/1.45 var(--wajhat-font); }
 .wajhat-notice span { color:#edc990; margin-inline:.5em; }
-.wajhat-occasion__image { display:block; flex:none; overflow:hidden; background:var(--wajhat-ivory) url('../brand/wajhat-seal.svg') center/45% no-repeat; }
+.wajhat-occasion__image { display:block; flex:none; overflow:hidden; background:var(--wajhat-ivory) url('../brand/olive.svg') center/45% no-repeat; }
 .wajhat-occasion__image img { display:block; width:100%; height:100%; object-fit:cover; }
-.wajhat-occasion__image:is(.wajhat-occasion__image--wedding,.wajhat-occasion__image--graduation,.wajhat-occasion__image--newborn,.wajhat-occasion__image--eid) { background-image:url('../images/occasion-stationery.jpg'); background-size:300% 202%; }
+.wajhat-occasion__image.wajhat-occasion__image--wedding { background:white url('../images/olive-wedding.webp') center/contain no-repeat; }
+.wajhat-occasion__image.wajhat-occasion__image--graduation { background:white url('../images/olive-graduation.webp') center/contain no-repeat; }
+.wajhat-occasion__image.wajhat-occasion__image--newborn { background:white url('../images/olive-newborn.webp') center/contain no-repeat; }
+.wajhat-occasion__image.wajhat-occasion__image--eid { background:white url('../images/olive-eid.webp') center/contain no-repeat; }
 .wajhat-occasion__image:is(.wajhat-occasion__image--birthday,.wajhat-occasion__image--gatherings,.wajhat-occasion__image--congratulations,.wajhat-occasion__image--business) { background-image:url('../images/celebrations.jpg'); background-size:300% 202%; }
 .wajhat-occasion__image--wedding,.wajhat-occasion__image--birthday { background-position:12% top; }
 .wajhat-occasion__image--graduation,.wajhat-occasion__image--gatherings { background-position:88% top; }

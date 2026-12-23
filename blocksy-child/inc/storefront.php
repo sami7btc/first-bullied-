@@ -6,7 +6,7 @@ function wajhat_cart_count() {
 }
 
 function wajhat_cart_badge() {
-	return '<span class="wajhat-header__count--cart" data-wajhat-cart-count>' . esc_html( (string) wajhat_cart_count() ) . '</span>';
+	return '<span class="wajhat-header__count--cart" data-wajhat-cart-count>' . esc_html( (string) ( wajhat_cart_count() ?: '' ) ) . '</span>';
 }
 
 add_filter( 'woocommerce_add_to_cart_fragments', function ( $fragments ) {
